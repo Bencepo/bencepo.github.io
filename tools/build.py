@@ -196,6 +196,8 @@ TOOL_GOES = {
 def card(a, base, compact=False):
     video = "" if compact or a["key"] not in VIDEOS else f'<a class="btn sm ghost" href="{VIDEOS[a["key"]]}" target="_blank" rel="noopener">▶ Video</a>'
     open_btn = f'<a class="btn gold sm" href="{base}{a["key"]}/">{"Open the page" if a["tool"] else "Details & demo"}</a>'
+    if a["key"] == "vendorfloor":
+        open_btn += f'<a class="btn sm" href="{base}vendorfloor/share/">Share prices</a>'
     return f'''<div class="acard reveal" style="--glow:{a["glow"]}">
   <div class="head"><img src="{base}assets/icons/{a["key"]}-128.png" alt=""><div><h3>{a["name"]}</h3><div class="small">{esc(a["tag"])}</div></div></div>
   {"" if compact else f'<p>{esc(a["blurb"])}</p>'}
