@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share your prices – VendorFloor</title>
+<meta name="description" content="Share the auction prices VendorFloor has seen on your realm, with consent. They become the market values that ship with the addon.">
+<meta property="og:title" content="Share your prices – VendorFloor">
+<meta property="og:description" content="Share the auction prices VendorFloor has seen on your realm, with consent. They become the market values that ship with the addon.">
+<meta property="og:image" content="https://bencepo.github.io/assets/icons/vendorfloor-256.png">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" type="image/png" href="../../assets/icons/vendorfloor-64.png">
+<link rel="stylesheet" href="../../assets/site.css?v=d9d7bed5">
+<style>
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sumgrid div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(5,4,3,.4)}
+.sumgrid b{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--text)}
+.consent input{margin-top:4px;flex:none}
+#paste{min-height:140px}
+@media (max-width:700px){.sumgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--@header--><header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
+  <nav class="nav"><a href="../../leveltrail/"><img src="../../assets/icons/leveltrail-64.png" alt=""><span>LevelTrail</span></a><a href="../../vendorfloor/" class=on><img src="../../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../../procflare/"><img src="../../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../../swingcast/"><img src="../../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../../stattrim/"><img src="../../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../../transmogsweep/"><img src="../../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../../trinketdock/"><img src="../../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../../spikespotter/"><img src="../../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../../profcd/"><img src="../../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <div class="spacer"></div>
+  <a class="btn sm" href="../../#import">Import export</a>
+</div></header><!--/@header-->
+<main class="wrap" style="max-width:900px">
+  <section class="hero addonhero">
+    <img class="heroicon" src="../../assets/icons/vendorfloor-256.png" alt="VendorFloor">
+    <div>
+      <div class="eyebrow">VendorFloor · Community prices</div>
+      <h1><span class="goldtext">Share your prices</span></h1>
+      <p class="lead">Send the auction prices VendorFloor has seen on your realm. Together they become the market values that ship with the addon.</p>
+    </div>
+  </section>
+  <div class="steps">
+    <div class="step"><b>Copy the export</b><span>In the VendorFloor tab open Menu &gt; Share price data, then press Ctrl+C.</span></div>
+    <div class="step"><b>Paste it here</b><span>Ctrl+V below. The page reads it in your browser and shows what would be sent.</span></div>
+    <div class="step"><b>Agree and share</b><span>Nothing is sent before you tick the box and press Share. Once a day is enough.</span></div>
+  </div>
+  <section class="card" style="margin-top:22px">
+    <h2>Paste your price export</h2>
+    <textarea id="paste" placeholder='{"vfp":1,"realm":"…","faction":"…","items":[…]}' spellcheck="false"></textarea>
+    <div class="msg" id="msg"></div>
+    <div id="summary" hidden>
+      <div class="sumgrid">
+        <div><b>Realm</b><span id="sRealm"></span></div>
+        <div><b>Faction</b><span id="sFaction"></span></div>
+        <div><b>Date</b><span id="sDate"></span></div>
+        <div><b>Items</b><span id="sItems"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="card" style="margin-top:18px">
+    <h2>Share your prices with other VendorFloor players</h2>
+    <p>Every player who shares makes the market values better for everyone on your realm and faction. New players get usable values from day one, and quick rounds check the items that earn gold for others first.</p>
+    <p>What is sent: realm, faction, date, and per item the median price, the lowest price and the number of price readings, plus the items VendorFloor found most often with their number of finds, and the addon version. No character names, no account data, no gold or purchases.</p>
+    <label class="consent"><input type="checkbox" id="agree"><span>I agree that this price data is sent to bencepo.github.io and used anonymously as described in the <a href="../../privacy/">privacy policy</a>. Raw data is deleted after 30 days.</span></label>
+    <button class="primary" id="shareBtn" disabled>Share</button>
+    <div class="msg ok" id="done"></div>
+  </section>
+</main>
+<!--@footer--><footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it unless you choose to share prices.</p>
+      <a href="../../#community">Feedback, bugs and ideas</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Support on Ko-fi</a></div>
+    <div><h4>Addons</h4><a href="../../leveltrail/">LevelTrail</a><a href="../../vendorfloor/">VendorFloor</a><a href="../../procflare/">ProcFlare</a><a href="../../swingcast/">SwingCast</a><a href="../../stattrim/">StatTrim</a><a href="../../transmogsweep/">TransmogSweep</a><a href="../../trinketdock/">TrinketDock</a><a href="../../spikespotter/">SpikeSpotter</a><a href="../../profcd/">ProfCD</a></div>
+    <div><h4>Download</h4><a href="https://www.curseforge.com/wow/addons/leveltrail" target="_blank" rel="noopener">LevelTrail on CurseForge</a><a href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">VendorFloor on CurseForge</a><a href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">ProcFlare on CurseForge</a><a href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">SwingCast on CurseForge</a><a href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">StatTrim on CurseForge</a><a href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">TransmogSweep on CurseForge</a><a href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">TrinketDock on CurseForge</a><a href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">SpikeSpotter on CurseForge</a><a href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">ProfCD on CurseForge</a></div>
+  </div>
+  <div class="legal"><a href="../../privacy/" style="display:inline">Privacy</a> · <a href="../../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
+</div></footer><!--/@footer-->
+<script src="../../assets/site.js?v=d9d7bed5"></script>
+<script>
+(() => {
+  const PRICES_URL = "https://bencepo-prices-dev.benjaminrieckhoff.workers.dev";
+  const $ = id => document.getElementById(id);
+  const paste = $("paste"), msg = $("msg"), summary = $("summary"), agree = $("agree"), btn = $("shareBtn"), done = $("done");
+  let data = null, sending = false;
+
+  const localDay = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const lastShare = () => { try { return localStorage.getItem("vfShareLast"); } catch (e) { return null; } };
+  const sharedToday = () => lastShare() === localDay();
+  const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+  const say = (text, kind) => { msg.textContent = text; msg.className = "msg" + (kind ? " " + kind : ""); };
+
+  function check(text) {
+    let d;
+    try { d = JSON.parse(text); } catch (e) { return "This is not a VendorFloor price export. In the game open Menu > Share price data and copy the whole text."; }
+    if (!d || typeof d !== "object" || d.vfp !== 1) return "This is not a VendorFloor price export (format vfp 1). The ledger export for the VendorFloor page does not work here.";
+    if (typeof d.realm !== "string" || !d.realm.trim() || d.realm.length > 40) return "The export has no valid realm.";
+    if (d.faction !== "Alliance" && d.faction !== "Horde") return "The export must be from the Alliance or Horde auction house.";
+    if (typeof d.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return "The export has no valid date.";
+    const age = Math.abs(Date.parse(d.date + "T00:00:00Z") - Date.parse(new Date().toISOString().slice(0, 10) + "T00:00:00Z")) / 864e5;
+    if (!(age <= 2)) return "This export is from " + d.date + ". Make a fresh one in the game: only exports from the last two days are accepted.";
+    if (!Array.isArray(d.items) || !Array.isArray(d.hot)) return "The export is incomplete. Copy the whole text again.";
+    if (!d.items.every(r => Array.isArray(r) && r.length === 4 && r.every(v => isInt(v, 1, 1e10)))) return "The export is damaged. Copy the whole text again.";
+    if (!d.items.length && !d.hot.length) return "The export holds no prices yet. Scan the auction house with VendorFloor first.";
+    return d;
+  }
+
+  function refresh() {
+    const ready = data && agree.checked && !sending && !sharedToday();
+    btn.disabled = !ready;
+    if (sharedToday() && !done.textContent) say("You already shared today. Thank you!", "ok");
+  }
+
+  function read() {
+    done.textContent = "";
+    const text = paste.value.trim();
+    data = null; summary.hidden = true;
+    if (!text) { say(""); refresh(); return; }
+    const r = check(text);
+    if (typeof r === "string") { say(r, "err"); refresh(); return; }
+    data = r;
+    $("sRealm").textContent = r.realm; $("sFaction").textContent = r.faction; $("sDate").textContent = r.date;
+    $("sItems").textContent = r.items.length.toLocaleString("en") + (r.hot.length ? " + " + r.hot.length + " top finds" : "");
+    summary.hidden = false;
+    say(sharedToday() ? "You already shared today. Thank you!" : "Export read. Check the values, tick the box and press Share.", sharedToday() ? "ok" : "");
+    refresh();
+  }
+
+  paste.addEventListener("input", read);
+  agree.addEventListener("change", refresh);
+  btn.addEventListener("click", async () => {
+    if (btn.disabled || !data) return;
+    sending = true; refresh(); say("Sending…");
+    try {
+      const res = await fetch(PRICES_URL + "/v1/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      if (res.ok && body && body.ok) {
+        try { localStorage.setItem("vfShareLast", localDay()); } catch (e) {}
+        say(""); done.textContent = "Thanks! Your prices go into the next VendorFloor release.";
+      } else {
+        say((body && body.error) ? body.error : "The server did not accept the export (status " + res.status + "). Please try again later.", "err");
+      }
+    } catch (e) {
+      say("Could not reach the server. Check your connection and try again.", "err");
+    }
+    sending = false; refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
