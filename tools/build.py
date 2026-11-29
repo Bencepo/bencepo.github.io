@@ -1170,7 +1170,7 @@ def build():
         ("⚙", "Filters", "Usable by my class, slot, search, maximum price, hide items above your level. Right-click hides a look you never want."),
         ("✎", "Recipes too", "A second list with the recipes your character has not learned yet, for its own professions, cheapest first. \"Learnable now\" keeps it to what your skill allows today."),
     ], lst([
-        "Its own **settings window**: the gear in the tab or the addon menu at the minimap. Drag it anywhere, changes apply live.",
+        "Its own **settings window**: the gear in the tab or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Unique appearances**, **Usable by my class**, **Hide items above my level**, **Hide what I bought** (until you learn it).",
         "**Learnable now** for the recipe list: only recipes your skill, level and other requirements allow today.",
         "**Small tab**: follows VendorFloor or Auctionator when unset.",
@@ -1189,7 +1189,7 @@ def build():
         ("◈", "Light", "Bags are read only when the flyout opens. No work when you loot, none when combat starts or ends. Made as a slim replacement for ItemRack's trinket menu."),
         ("⚙", "Your layout", "Side by side or stacked, flyout up or down, any scale. Shift-drag to move, or lock it."),
     ], lst([
-        "Its own **settings window**: `/tdock` or the addon menu at the minimap. Drag it anywhere, changes apply live.",
+        "Its own **settings window**: `/tdock` or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Show the buttons**, **Lock position**, **Vertical**, **Tooltips**, **Scale**, flyout **upwards or downwards**, **Reset position**.",
         "**Keybindings** for both trinkets under Options > Keybindings > TrinketDock.",
     ]), ingame("trinketdock", "A real screenshot: the settings window with frame, background and opacity, and the dock with its flyout on the right."), ["spikespotter", "procflare", "swingcast"])
@@ -1203,7 +1203,7 @@ def build():
         ("⧉", "Copy report", "Ranking and the last 100 spikes as text, ready for a bug report to the addon at fault or a forum post."),
         ("⏻", "Off when you are done", "One switch stops all measuring; then SpikeSpotter costs nothing."),
     ], lst([
-        "Its own **window**: `/spike` or the addon menu at the minimap. The ranking refreshes live while you play.",
+        "Its own **window**: `/spike` or the **minimap button**. The ranking refreshes live while you play.",
         "**Watch for spikes**, **Chat message per spike**, **Spike threshold** (20 to 150 ms).",
         "**Reset** before a test, **Copy report** after it.",
         "How to use it: Reset, play a few minutes the way the stutter happens, look at the ranking, disable the top addon and test again.",
@@ -1218,7 +1218,7 @@ def build():
         ("◎", "Alts included", "Other characters show as of their last login. /pcd forget removes one."),
         ("⌘", "Macro instead of a button", "Turn the minimap button off and ProfCD creates a macro: one click opens the window, the next closes it."),
     ], lst([
-        "Its own **window**: the minimap button, `/pcd` or the addon menu at the minimap. Drag it anywhere, it stays open while you play.",
+        "Its own **window**: the minimap button or `/pcd`. Drag it anywhere, it stays open while you play.",
         "**Minimap button**, **Show other characters**, **Chat notice when ready**.",
         "`/pcd minimap` toggles the button, `/pcd forget <name>` removes a character.",
     ]), ingame("profcd", "A real screenshot: each transmute with its cooldown and whether the mats are in your bags."), ["trinketdock", "spikespotter", "vendorfloor"])
