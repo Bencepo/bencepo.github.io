@@ -942,7 +942,7 @@ def lst(items):
 
 # ---- legal pages and price sharing (texts: legal-texts.md, word for word) ----
 
-PRICES_URL = "https://bencepo-prices-dev.benjaminrieckhoff.workers.dev"
+PRICES_URL = "https://bencepo-prices.benjaminrieckhoff.workers.dev"
 
 SENT = ("realm, faction, date, and per item the median price, the lowest price and the number of price readings, "
         "plus the items VendorFloor found most often with their number of finds, and the addon version")
