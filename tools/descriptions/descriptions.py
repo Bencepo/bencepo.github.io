@@ -48,18 +48,21 @@ A["vendorfloor"] = dict(
         ("Continuous mode", "Rescans on its own and announces new finds with an optional sound."),
         ("Ready sound", "A short sound the moment the Check or Buy button can be clicked, so you are faster than the others."),
         ("Share", "Today's and all-time profit as a short text for Discord or chat; the website makes a share image from the export."),
+        ("Community prices", "Share the auction prices VendorFloor saw on your realm on the website, only if you agree there. Quick rounds also check the items other players on your realm and faction find most often, so a new character has quick rounds from the first visit."),
+        ("Purchase limits", "Optional: a maximum price per purchase and the units bought per click for stackable goods."),
     ],
     use=[
         "Open the auction house and click the VendorFloor tab. The first time, three short callouts show the way: Scan, Check, Buy.",
         "Pick a list and press Scan.",
         "Click a find to check it against the live auctions, then Buy. At the mailbox: Collect purchases; at a merchant: Sell purchases.",
-        "Menu (top right): statistics, watchlist, ignore list, export and settings.",
+        "Menu (top right): statistics, watchlist, ignore list, export, Share price data and settings.",
     ],
     good=[
         "The full scan reads every auction at once. The auction house allows it every 15 minutes, and only after your click.",
         "Market Flips are bought to post again on the auction house, so \"Sell\" never offers them to a merchant.",
         "All auction addons share one search channel: stop the scan before searching elsewhere.",
         "Export the ledger and paste it on the website for profit per day and per item.",
+        "VendorFloor itself sends nothing. Shared prices go through the website, with your consent, and come back with the next release as averages.",
     ],
     dev="""## Development
 
@@ -121,7 +124,7 @@ A["stattrim"] = dict(
     ],
     use=[
         "Open the character window and click the gear icon above the stats.",
-        "Right-click the gear icon, or use the addon menu at the minimap, for the list window: every stat with a checkbox and \"Default order\".",
+        "Right-click the gear icon, or click the minimap button, for the list window: every stat with a checkbox and \"Default order\".",
         "`/stt reset` shows everything again, `/stt order` restores the original order.",
     ],
     good=[
@@ -145,6 +148,7 @@ A["transmogsweep"] = dict(
     use=[
         "Open the auction house, click the TransmogSweep tab, pick Appearances or Recipes, press Scan.",
         "Ctrl+click previews an item, right-click hides a look, Alt+click shows a diagnosis for bug reports.",
+        "The minimap button opens the settings; it can be turned off there.",
     ],
     good=[
         "Nothing is ever bought without your click.",
@@ -165,7 +169,7 @@ A["trinketdock"] = dict(
         ("Your layout", "Side by side or stacked, flyout up or down, any scale, lock. Frame and background in colours of your choice, opacity from 0 to 100 %."),
     ],
     use=[
-        "`/tdock` or the addon menu at the minimap opens the settings.",
+        "`/tdock` or the minimap button opens the settings.",
         "Move the dock in the game's Edit Mode or shift-drag a button. Keybindings: Options > Keybindings > TrinketDock.",
     ],
     good=[
@@ -185,7 +189,7 @@ A["spikespotter"] = dict(
         ("Off when you are done", "One switch stops all measuring; then it costs nothing."),
     ],
     use=[
-        "`/spike` or the addon menu at the minimap opens the window.",
+        "`/spike` or the minimap button opens the window.",
         "Click Reset, play a few minutes the way the stutter happens, read the ranking. Disable the top addon and test again.",
     ],
     good=[

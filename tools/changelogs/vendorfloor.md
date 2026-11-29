@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0
+
+- New: Menu > Share price data. VendorFloor keeps the auction prices it sees on your realm and faction (your own faction's auction house only, plain items, last 14 days) and shows them as text to copy. Paste it at bencepo.github.io/vendorfloor/share to share them with other players, only if you agree there. The addon itself sends nothing. No character names, gold or purchases are in it.
+- New: community prices. Quick rounds also check the items other VendorFloor players on your realm and faction find most often, after your own: a new character gets quick rounds from the first visit to the auction house. The data comes with each release, from what players shared on the website.
+- New: Settings > Limits > "Max price per purchase" (off by default, 10 silver to 1,000 gold). Finds whose cheapest purchase costs more are hidden and never offered to buy; stackable goods are bought only up to that price. Thanks to laming for the suggestion.
+- New: Settings > Limits > "Units per purchase (stackable goods)" (default: all). Buys at most that many units of stackable goods per click instead of every unit below the price. Single auctions are sold whole by the auction house and stay as they are. Thanks to laming.
+- Faster sniping: a find whose item data was still loading when it was read is now checked as soon as the data arrives, not after the whole item list.
+- Fixed: the website export showed no realm on Forever (the realm is now taken from your character name).
+
+## 1.2.3
+
+- Faster sniping: a find above your minimum profit is checked the moment it is read, not after the whole item list. The progress bar no longer shows 'Checking 0%' while auctions are still being read.
+- Code cleanup, no change in behaviour.
+
 ## 1.2.2
 
 - Fixed: full scans dropped a large part of the auction house. For roughly a quarter of all auctions the client never marks the data as complete, although price, amount and item are there; VendorFloor waited for it, gave up after 20 seconds and left those auctions out. They are now read with the data that is there, so full scans see every auction again, find more and price items better.
