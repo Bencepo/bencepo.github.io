@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0
+
+- Minimap button (LibDBIcon), so minimap button collectors pick it up. It can be turned off in the settings.
+- Settings window: "More from Bencepo" button in the footer links to all Bencepo addons (BencepoUI 6).
+- Code cleanup, no change in behaviour.
+
+## 1.2.1
+
+- Fixed: Lua error "attempt to compare local 'lx' (a secret number value)" when the character window opens. WoW Forever sometimes hides frame positions and sizes as secret values; StatTrim now skips them instead of comparing them.
+
+## 1.2.0
+
+- Hidden categories/stats and custom stat order are now saved per character (`StatTrimCharDB`), so melee and caster characters keep their own setup. Existing settings from `StatTrimDB` are migrated once automatically.
+- Fixed: switching tabs in the character window (Reputation, Currency, Pet) no longer triggers continuous frame scans or mistakes another tab's list for the stats panel, and the gear icon hides on other tabs.
+- Fixed: closing the character window in edit mode now cleans up row controls and restores the ScrollBox when nothing is hidden or reordered; changes made in combat apply automatically once combat ends; row height stays accurate when the ScrollBox recycles rows.
+- Much smoother scrolling and lower memory churn: mouse-wheel scrolling repositions cached rows directly instead of rescanning and re-sorting all stats, with O(1) rank lookups and fewer temporary tables.
+- Shared settings window updated to BencepoUI 5.
+
 ## 1.1.0
 
 - The list window has the look of the other Bencepo addons (BencepoUI): it can be dragged anywhere, remembers its place, and "Report a bug" sits in its footer.

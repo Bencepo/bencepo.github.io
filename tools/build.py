@@ -130,18 +130,18 @@ def footer(base):
     cf = "".join(f'<a href="{cf_url(a)}" target="_blank" rel="noopener">{a["name"]} on CurseForge</a>' for a in ADDONS)
     return f'''<footer class="site"><div class="wrap">
   <div class="cols">
-    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it.</p>
+    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it unless you choose to share prices.</p>
       <a href="{base}#community">Feedback, bugs and ideas</a><a href="{PAYPAL}" target="_blank" rel="noopener">Support on Ko-fi</a></div>
     <div><h4>Addons</h4>{addons}</div>
     <div><h4>Download</h4>{cf}</div>
   </div>
-  <div class="legal">By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
+  <div class="legal"><a href="{base}privacy/" style="display:inline">Privacy</a> · <a href="{base}impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer>'''
 
 
-def page(title, desc, active, base, body, extra_head="", scripts="", icon="bencepo"):
+def page(title, desc, active, base, body, extra_head="", scripts="", icon="bencepo", lang="en"):
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -940,6 +940,175 @@ def lst(items):
     return '<ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">' + "".join(f'<li style="padding-left:22px;position:relative;margin:7px 0"><span style="position:absolute;left:2px;color:var(--gold);font-size:11px;top:4px">◆</span>{md_inline(x)}</li>' for x in items) + "</ul>"
 
 
+# ---- legal pages and price sharing (texts: legal-texts.md, word for word) ----
+
+PRICES_URL = "https://bencepo-prices.benjaminrieckhoff.workers.dev"
+
+SENT = ("realm, faction, date, and per item the median price, the lowest price and the number of price readings, "
+        "plus the items VendorFloor found most often with their number of finds, and the addon version")
+
+PRIVACY = [
+    ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
+    ("Hosting.", "The site is hosted on GitHub Pages (GitHub Inc., USA). When you open a page, GitHub processes your IP address and technical data (browser, time) to deliver it and to keep the service secure. I have no access to these logs. Legal basis: Art. 6 (1) (f) GDPR, my interest in a reliable website. GitHub is certified under the EU-US Data Privacy Framework."),
+    ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
+    ("Tools in your browser.", "The LevelTrail and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
+    ("Sharing price data (optional).", f"On the VendorFloor share page you can send price data from the addon. It is only sent if you tick the consent box and press \"Share\". What is sent: {SENT}. No character names, no account data, no gold or purchase history. The data is received by a service I run on Cloudflare (Cloudflare Inc., USA) as my processor; I do not store your IP address. Raw submissions are deleted after 30 days; only averages across all players remain, and these go into a data file that ships with VendorFloor. Legal basis: your consent, Art. 6 (1) (a) GDPR. You can withdraw it at any time for the future. Because submissions carry no name or ID, I cannot later tell which one was yours, so a single submission cannot be found and deleted afterwards. Cloudflare is certified under the EU-US Data Privacy Framework."),
+    ("Links.", "Links to CurseForge, Wago, GitHub, YouTube and Ko-fi lead to other sites with their own privacy policies. Nothing is loaded from them until you click."),
+    ("Your rights.", "You have the right to access, rectification, erasure, restriction of processing, data portability and to object (Art. 15–21 GDPR), and to lodge a complaint with a supervisory authority, for example Die Landesbeauftragte für den Datenschutz Niedersachsen. Write to me at bencepo.addons@gmail.com."),
+]
+PRIVACY_DATE = "As of 29 November 2026."
+
+
+def legal_doc(title, eyebrow, body):
+    return f'''<main class="wrap" style="max-width:820px">
+  <section class="section">
+    <div class="eyebrow">{eyebrow}</div>
+    <h1 class="goldtext" style="font-size:40px">{title}</h1>
+    <div class="panel" style="margin-top:18px">{body}</div>
+  </section>
+</main>'''
+
+
+def privacy_page():
+    paras = "".join(f'<p>{f"<b>{esc(h)}</b> " if h else ""}{esc(t)}</p>' for h, t in PRIVACY)
+    paras = paras.replace("bencepo.addons@gmail.com", '<a href="mailto:bencepo.addons@gmail.com">bencepo.addons@gmail.com</a>')
+    body = legal_doc("Privacy policy", "Bencepo · Addons", paras + f'<p class="small">{esc(PRIVACY_DATE)}</p>')
+    return page("Privacy policy – Bencepo Addons", "How bencepo.github.io handles your data.", None, "../", body)
+
+
+def impressum_page():
+    body = legal_doc("Impressum", "Bencepo · Addons", '''<p><b>Angaben gemäß § 5 DDG</b></p>
+<p>Benjamin Rieckhoff<br>Schaufelder Straße 5<br>30167 Hannover<br>Deutschland</p>
+<p>E-Mail: <a href="mailto:bencepo.addons@gmail.com">bencepo.addons@gmail.com</a></p>
+<p>Verantwortlich für den Inhalt: Benjamin Rieckhoff, Anschrift wie oben.</p>
+<p>Die Addons und diese Website sind ein privates Projekt. World of Warcraft ist eine Marke von Blizzard Entertainment; diese Seite steht in keiner Verbindung zu Blizzard.</p>''')
+    return page("Impressum – Bencepo Addons", "Impressum of bencepo.github.io.", None, "../", body, lang="de")
+
+
+SHARE_CSS = '''<style>
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sumgrid div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(5,4,3,.4)}
+.sumgrid b{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--text)}
+.consent input{margin-top:4px;flex:none}
+#paste{min-height:140px}
+@media (max-width:700px){.sumgrid{grid-template-columns:repeat(2,1fr)}}
+</style>'''
+
+SHARE_JS = '''<script>
+(() => {
+  const PRICES_URL = "__PRICES_URL__";
+  const $ = id => document.getElementById(id);
+  const paste = $("paste"), msg = $("msg"), summary = $("summary"), agree = $("agree"), btn = $("shareBtn"), done = $("done");
+  let data = null, sending = false;
+
+  const localDay = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const lastShare = () => { try { return localStorage.getItem("vfShareLast"); } catch (e) { return null; } };
+  const sharedToday = () => lastShare() === localDay();
+  const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+  const say = (text, kind) => { msg.textContent = text; msg.className = "msg" + (kind ? " " + kind : ""); };
+
+  function check(text) {
+    let d;
+    try { d = JSON.parse(text); } catch (e) { return "This is not a VendorFloor price export. In the game open Menu > Share price data and copy the whole text."; }
+    if (!d || typeof d !== "object" || d.vfp !== 1) return "This is not a VendorFloor price export (format vfp 1). The ledger export for the VendorFloor page does not work here.";
+    if (typeof d.realm !== "string" || !d.realm.trim() || d.realm.length > 40) return "The export has no valid realm.";
+    if (d.faction !== "Alliance" && d.faction !== "Horde") return "The export must be from the Alliance or Horde auction house.";
+    if (typeof d.date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(d.date)) return "The export has no valid date.";
+    const age = Math.abs(Date.parse(d.date + "T00:00:00Z") - Date.parse(new Date().toISOString().slice(0, 10) + "T00:00:00Z")) / 864e5;
+    if (!(age <= 2)) return "This export is from " + d.date + ". Make a fresh one in the game: only exports from the last two days are accepted.";
+    if (!Array.isArray(d.items) || !Array.isArray(d.hot)) return "The export is incomplete. Copy the whole text again.";
+    if (!d.items.every(r => Array.isArray(r) && r.length === 4 && r.every(v => isInt(v, 1, 1e10)))) return "The export is damaged. Copy the whole text again.";
+    if (!d.items.length && !d.hot.length) return "The export holds no prices yet. Scan the auction house with VendorFloor first.";
+    return d;
+  }
+
+  function refresh() {
+    const ready = data && agree.checked && !sending && !sharedToday();
+    btn.disabled = !ready;
+    if (sharedToday() && !done.textContent) say("You already shared today. Thank you!", "ok");
+  }
+
+  function read() {
+    done.textContent = "";
+    const text = paste.value.trim();
+    data = null; summary.hidden = true;
+    if (!text) { say(""); refresh(); return; }
+    const r = check(text);
+    if (typeof r === "string") { say(r, "err"); refresh(); return; }
+    data = r;
+    $("sRealm").textContent = r.realm; $("sFaction").textContent = r.faction; $("sDate").textContent = r.date;
+    $("sItems").textContent = r.items.length.toLocaleString("en") + (r.hot.length ? " + " + r.hot.length + " top finds" : "");
+    summary.hidden = false;
+    say(sharedToday() ? "You already shared today. Thank you!" : "Export read. Check the values, tick the box and press Share.", sharedToday() ? "ok" : "");
+    refresh();
+  }
+
+  paste.addEventListener("input", read);
+  agree.addEventListener("change", refresh);
+  btn.addEventListener("click", async () => {
+    if (btn.disabled || !data) return;
+    sending = true; refresh(); say("Sending…");
+    try {
+      const res = await fetch(PRICES_URL + "/v1/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      if (res.ok && body && body.ok) {
+        try { localStorage.setItem("vfShareLast", localDay()); } catch (e) {}
+        say(""); done.textContent = "Thanks! Your prices go into the next VendorFloor release.";
+      } else {
+        say((body && body.error) ? body.error : "The server did not accept the export (status " + res.status + "). Please try again later.", "err");
+      }
+    } catch (e) {
+      say("Could not reach the server. Check your connection and try again.", "err");
+    }
+    sending = false; refresh();
+  });
+  refresh();
+})();
+</script>'''.replace("__PRICES_URL__", PRICES_URL)
+
+
+def share_page():
+    body = f'''<main class="wrap" style="max-width:900px">
+  <section class="hero addonhero">
+    <img class="heroicon" src="../../assets/icons/vendorfloor-256.png" alt="VendorFloor">
+    <div>
+      <div class="eyebrow">VendorFloor · Community prices</div>
+      <h1><span class="goldtext">Share your prices</span></h1>
+      <p class="lead">Send the auction prices VendorFloor has seen on your realm. Together they become the market values that ship with the addon.</p>
+    </div>
+  </section>
+  <div class="steps">
+    <div class="step"><b>Copy the export</b><span>In the VendorFloor tab open Menu &gt; Share price data, then press Ctrl+C.</span></div>
+    <div class="step"><b>Paste it here</b><span>Ctrl+V below. The page reads it in your browser and shows what would be sent.</span></div>
+    <div class="step"><b>Agree and share</b><span>Nothing is sent before you tick the box and press Share. Once a day is enough.</span></div>
+  </div>
+  <section class="card" style="margin-top:22px">
+    <h2>Paste your price export</h2>
+    <textarea id="paste" placeholder='{{"vfp":1,"realm":"…","faction":"…","items":[…]}}' spellcheck="false"></textarea>
+    <div class="msg" id="msg"></div>
+    <div id="summary" hidden>
+      <div class="sumgrid">
+        <div><b>Realm</b><span id="sRealm"></span></div>
+        <div><b>Faction</b><span id="sFaction"></span></div>
+        <div><b>Date</b><span id="sDate"></span></div>
+        <div><b>Items</b><span id="sItems"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="card" style="margin-top:18px">
+    <h2>Share your prices with other VendorFloor players</h2>
+    <p>Every player who shares makes the market values better for everyone on your realm and faction. New players get usable values from day one, and quick rounds check the items that earn gold for others first.</p>
+    <p>What is sent: {esc(SENT)}. No character names, no account data, no gold or purchases.</p>
+    <label class="consent"><input type="checkbox" id="agree"><span>I agree that this price data is sent to bencepo.github.io and used anonymously as described in the <a href="../../privacy/">privacy policy</a>. Raw data is deleted after 30 days.</span></label>
+    <button class="primary" id="shareBtn" disabled>Share</button>
+    <div class="msg ok" id="done"></div>
+  </section>
+</main>'''
+    return page("Share your prices – VendorFloor", "Share the auction prices VendorFloor has seen on your realm, with consent. They become the market values that ship with the addon.", "vendorfloor", "../../", body, extra_head=SHARE_CSS, scripts=SHARE_JS, icon="vendorfloor")
+
+
+
 def build():
     (ROOT / "index.html").write_text(home(), encoding="utf-8")
 
@@ -1001,7 +1170,7 @@ def build():
         ("⚙", "Filters", "Usable by my class, slot, search, maximum price, hide items above your level. Right-click hides a look you never want."),
         ("✎", "Recipes too", "A second list with the recipes your character has not learned yet, for its own professions, cheapest first. \"Learnable now\" keeps it to what your skill allows today."),
     ], lst([
-        "Its own **settings window**: the gear in the tab or the addon menu at the minimap. Drag it anywhere, changes apply live.",
+        "Its own **settings window**: the gear in the tab or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Unique appearances**, **Usable by my class**, **Hide items above my level**, **Hide what I bought** (until you learn it).",
         "**Learnable now** for the recipe list: only recipes your skill, level and other requirements allow today.",
         "**Small tab**: follows VendorFloor or Auctionator when unset.",
@@ -1020,7 +1189,7 @@ def build():
         ("◈", "Light", "Bags are read only when the flyout opens. No work when you loot, none when combat starts or ends. Made as a slim replacement for ItemRack's trinket menu."),
         ("⚙", "Your layout", "Side by side or stacked, flyout up or down, any scale. Shift-drag to move, or lock it."),
     ], lst([
-        "Its own **settings window**: `/tdock` or the addon menu at the minimap. Drag it anywhere, changes apply live.",
+        "Its own **settings window**: `/tdock` or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Show the buttons**, **Lock position**, **Vertical**, **Tooltips**, **Scale**, flyout **upwards or downwards**, **Reset position**.",
         "**Keybindings** for both trinkets under Options > Keybindings > TrinketDock.",
     ]), ingame("trinketdock", "A real screenshot: the settings window with frame, background and opacity, and the dock with its flyout on the right."), ["spikespotter", "procflare", "swingcast"])
@@ -1034,7 +1203,7 @@ def build():
         ("⧉", "Copy report", "Ranking and the last 100 spikes as text, ready for a bug report to the addon at fault or a forum post."),
         ("⏻", "Off when you are done", "One switch stops all measuring; then SpikeSpotter costs nothing."),
     ], lst([
-        "Its own **window**: `/spike` or the addon menu at the minimap. The ranking refreshes live while you play.",
+        "Its own **window**: `/spike` or the **minimap button**. The ranking refreshes live while you play.",
         "**Watch for spikes**, **Chat message per spike**, **Spike threshold** (20 to 150 ms).",
         "**Reset** before a test, **Copy report** after it.",
         "How to use it: Reset, play a few minutes the way the stutter happens, look at the ranking, disable the top addon and test again.",
@@ -1049,11 +1218,14 @@ def build():
         ("◎", "Alts included", "Other characters show as of their last login. /pcd forget removes one."),
         ("⌘", "Macro instead of a button", "Turn the minimap button off and ProfCD creates a macro: one click opens the window, the next closes it."),
     ], lst([
-        "Its own **window**: the minimap button, `/pcd` or the addon menu at the minimap. Drag it anywhere, it stays open while you play.",
+        "Its own **window**: the minimap button or `/pcd`. Drag it anywhere, it stays open while you play.",
         "**Minimap button**, **Show other characters**, **Chat notice when ready**.",
         "`/pcd minimap` toggles the button, `/pcd forget <name>` removes a character.",
     ]), ingame("profcd", "A real screenshot: each transmute with its cooldown and whether the mats are in your bags."), ["trinketdock", "spikespotter", "vendorfloor"])
     (ROOT / "profcd").mkdir(exist_ok=True); (ROOT / "profcd" / "index.html").write_text(pc, encoding="utf-8")
+
+    for sub, html_ in (("privacy", privacy_page()), ("impressum", impressum_page()), ("vendorfloor/share", share_page())):
+        (ROOT / sub).mkdir(parents=True, exist_ok=True); (ROOT / sub / "index.html").write_text(html_, encoding="utf-8")
 
     # tool pages: replace marked blocks
     for key in ("leveltrail", "vendorfloor"):
