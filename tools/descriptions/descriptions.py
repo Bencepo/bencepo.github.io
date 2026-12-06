@@ -44,8 +44,9 @@ A["vendorfloor"] = dict(
         ("Disenchant basket", "Enchanters disenchant the bought items one click or one key at a time."),
         ("Crafting profits", "Which of your recipes make a profit right now, reagents from the cheapest source."),
         ("Realistic values", "Materials count at the cheapest listings and at what your auctions really sold for."),
-        ("Ledger", "Spent, sold and real profit per session, day and item."),
+        ("Ledger", "Spent, sold and real profit per session, day and item. The window shows today's result right away: \"Today: +X from Y buys\", what your purchases bring over their price."),
         ("Continuous mode", "Rescans on its own and announces new finds with an optional sound."),
+        ("Watchlist alert", "A sound of its own the moment a watched item turns up within your price limit."),
         ("Ready sound", "A short sound the moment the Check or Buy button can be clicked, so you are faster than the others."),
         ("Share", "Today's and all-time profit as a short text for Discord or chat; the website makes a share image from the export."),
         ("Community prices", "Share the auction prices VendorFloor saw on your realm on the website, only if you agree there. Quick rounds also check the items other players on your realm and faction find most often, so a new character has quick rounds from the first visit."),
@@ -64,6 +65,7 @@ A["vendorfloor"] = dict(
         "Export the ledger and paste it on the website for profit per day and per item.",
         "VendorFloor itself sends nothing. Shared prices go through the website, with your consent, and come back with the next release as averages.",
     ],
+    langs=("English, German (Deutsch) and Russian (Русский)", ["Russian by Nafancheg"]),
     dev="""## Development
 
 - Ledger page: `web/index.html`, published from `Bencepo/bencepo.github.io` (folder `vendorfloor/`).
@@ -228,6 +230,13 @@ def body(a, readme):
     out += ["## What it does", ""] + [f"- **{t}{'' if t[-1] in '?!' else '.'}** {d}" for t, d in a["what"]] + [""]
     out += ["## How to use", ""] + [f"- {u}" for u in a["use"]] + [""]
     out += ["## Good to know", ""] + [f"- {g}" for g in a["good"]] + [""]
+    if a.get("langs"):
+        names, credits = a["langs"]
+        guide = f"https://github.com/Bencepo/{a['repo']}/blob/main/CONTRIBUTING.md#translations"
+        thanks = f" Thanks to the translators: {', '.join(credits)}." if credits else ""
+        out += ["## Languages", "",
+                f"{names}, following your game client's language. Texts not yet translated stay English.{thanks}", "",
+                f"Your language is missing? Translations are welcome, and you do not need to code: [how to translate {a['name']}]({guide}).", ""]
     issues = f"https://github.com/Bencepo/{a['repo']}/issues/new/choose"
     if readme:
         fb = f"Found a bug or have an idea? [Open an issue]({issues}), it takes a minute. No GitHub account? Comment on [CurseForge](https://www.curseforge.com/wow/addons/{k}#comments). Every report gets read."
