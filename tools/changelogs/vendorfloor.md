@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.5.0
+
+- VendorFloor now speaks your language: German (Deutsch) and Russian (Русский), following your game client's language. Russian translation by Nafancheg, thank you! Texts not yet translated stay English.
+- Amounts in your client's coin letters: VendorFloor shows and reads them, for example "1g 20s 50k" in German and "1з 20с 50м" in Russian; "g", "s" and "c" always work too.
+- The addon list shows VendorFloor's description in German and Russian.
+- Watchlist and ignore list: buttons grow with their text and long input labels are cut off, so longer translations no longer run over the window edge or into the next field.
+- More languages welcome, no coding needed: see "Languages" on the addon page or CONTRIBUTING.md on GitHub.
+- Smoother full scan: the end of a full scan (prices and finds of every item) is now spread over several frames instead of freezing the game for a moment on a large auction house. Item data loading uses less of each frame as well (#49).
+- Faster full scan reading: the item key of plain items is made once per item instead of once per auction (#49).
+- Finds are saved at most every 2 seconds (and when the auction house closes or you log out) instead of after every single check (#49).
+
+## 1.4.0
+
+- Fixed: with "Units per purchase" set, a valid quote for stackable goods could be cancelled with "The price has risen meanwhile" because of the minimum profit per bag slot. The quote now follows the same rule as the check (#49).
+- Fixed: buying part of a stackable find (units per purchase, spending limit) removed the whole find from the list. The rest now stays and is checked again on the next click (#49).
+- Fixed: amounts like "1.5g" were read as 5 gold and "-5g" as 5 gold. Decimals are read correctly now; negative amounts and text left over (for example "1g 20" or "50k") are refused instead of half-read; the minimum profit field then goes back to its value from before the input (#49).
+- Fixed: a cheaper auction of a disenchant item already in the list did not move to the front, so the more expensive one was checked first (#49).
+- Fixed: a query dropped by the auction house is sent again at most three times (#49).
+- Starting a full scan ends a running price check of the crafting tab, so the two no longer compete for the auction house (#49).
+- Watch list entries without a find for 60 days are removed from the saved variables (#49).
+- Fixed: checking finds could stop with the Lua error "invalid order function for sorting" when finds restored from the last session were mixed with new ones (#49).
+- Fixed: one overpriced listing of a disenchant material could inflate every disenchant value (for example Greater Magic Essence stored at 44g made low-level greens worth ~50g). A material's low price more than three times its usual price is now replaced by the usual price. Thanks for the report (#44).
+- Fixed: the enchanter's wand Baguette branchonirique (new in Forever) is no longer listed as a disenchant find; it cannot be disenchanted (#44).
+- Crafting costs count reagents that merchants sell (thread, dyes, vials, flux, salt, spices and others) at the merchant price from the start, not only after a visit to that merchant; the auction house is taken only when it is cheaper. Until a merchant window has shown the exact price, it is estimated from the sell price.
+- Fixed: recipes appeared twice in the crafting tab. Older versions kept recipes read before the profession name was known under a nameless profession as well; those copies are removed, and a recipe read for one profession is taken out of any other.
+- New: choose the professions of the crafting tab. Its button "Professions (2 of 3)" lists the professions of your character with a checkbox each; unticked ones leave the list and the price check ("Prices" no longer looks up their reagents and products). Saved per character.
+- New: watchlist alert. When a watched item turns up within your price limit, VendorFloor plays a sound of its own (on the Master channel, so it is heard with game sounds turned down) and flashes the taskbar if that is on. It has its own minute, so an alert for a vendor find just before never swallows it. On by default, switch: Settings > Alerts > "Watchlist alert".
+- The line under the list shows today's result: "Today: +X from Y buys", what today's purchases bring over their price, right after buying instead of only once sold. The session and all-time figures are in its tooltip. The Share text uses the same number.
+- Disenchant values are fresher: before each disenchant scan, VendorFloor checks the prices of disenchant materials older than 15 minutes, instead of relying on the last full scan. Thanks to laming for the report.
+- The disenchant tooltip says that values are shown after the 5% auction house cut.
+- The export windows have a "Website link" button: it shows the page to paste the export on, ready to copy.
+
+## 1.3.1
+
+- Fixed: disenchant values could be far off. They now follow the item level, as the game does, instead of the level required to equip the item; dungeon drops, quest rewards and items without a level requirement were often valued with the wrong materials.
+- Fixed: a few lucky shards among your own disenchants could make an item look several times more valuable. Your own results are now blended with the disenchant table, weighted by how many disenchants there are, instead of replacing it after 3.
+- Fixed: low-level blue items (item level 15 and below) now have a disenchant value (Small Glimmering Shard); low-level greens use 80% dust, 20% essence.
+
 ## 1.3.0
 
 - New: Menu > Share price data. VendorFloor keeps the auction prices it sees on your realm and faction (your own faction's auction house only, plain items, last 14 days) and shows them as text to copy. Paste it at bencepo.github.io/vendorfloor/share to share them with other players, only if you agree there. The addon itself sends nothing. No character names, gold or purchases are in it.
