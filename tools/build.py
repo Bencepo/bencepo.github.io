@@ -130,7 +130,7 @@ def footer(base):
     cf = "".join(f'<a href="{cf_url(a)}" target="_blank" rel="noopener">{a["name"]} on CurseForge</a>' for a in ADDONS)
     return f'''<footer class="site"><div class="wrap">
   <div class="cols">
-    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it unless you choose to share prices.</p>
+    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it.</p>
       <a href="{base}#community">Feedback, bugs and ideas</a><a href="{PAYPAL}" target="_blank" rel="noopener">Support on Ko-fi</a></div>
     <div><h4>Addons</h4>{addons}</div>
     <div><h4>Download</h4>{cf}</div>
@@ -196,8 +196,6 @@ TOOL_GOES = {
 def card(a, base, compact=False):
     video = "" if compact or a["key"] not in VIDEOS else f'<a class="btn sm ghost" href="{VIDEOS[a["key"]]}" target="_blank" rel="noopener">▶ Video</a>'
     open_btn = f'<a class="btn gold sm" href="{base}{a["key"]}/">{"Open the page" if a["tool"] else "Details & demo"}</a>'
-    if a["key"] == "vendorfloor":
-        open_btn += f'<a class="btn sm" href="{base}vendorfloor/share/">Share prices</a>'
     return f'''<div class="acard reveal" style="--glow:{a["glow"]}">
   <div class="head"><img src="{base}assets/icons/{a["key"]}-128.png" alt=""><div><h3>{a["name"]}</h3><div class="small">{esc(a["tag"])}</div></div></div>
   {"" if compact else f'<p>{esc(a["blurb"])}</p>'}
@@ -946,15 +944,12 @@ def lst(items):
 
 PRICES_URL = "https://bencepo-prices.benjaminrieckhoff.workers.dev"
 
-SENT = ("realm, faction, date, and per item the median price, the lowest price and the number of price readings, "
-        "plus the items VendorFloor found most often with their number of finds, and the addon version")
-
 PRIVACY = [
     ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
     ("Hosting.", "The site is hosted on GitHub Pages (GitHub Inc., USA). When you open a page, GitHub processes your IP address and technical data (browser, time) to deliver it and to keep the service secure. I have no access to these logs. Legal basis: Art. 6 (1) (f) GDPR, my interest in a reliable website. GitHub is certified under the EU-US Data Privacy Framework."),
     ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
     ("Tools in your browser.", "The LevelTrail and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
-    ("Sharing price data (optional).", f"On the VendorFloor share page you can send price data from the addon. It is only sent if you tick the consent box and press \"Share\". What is sent: {SENT}. No character names, no account data, no gold or purchase history. The data is received by a service I run on Cloudflare (Cloudflare Inc., USA) as my processor; I do not store your IP address. Raw submissions are deleted after 30 days; only averages across all players remain, and these go into a data file that ships with VendorFloor. Legal basis: your consent, Art. 6 (1) (a) GDPR. You can withdraw it at any time for the future. Because submissions carry no name or ID, I cannot later tell which one was yours, so a single submission cannot be found and deleted afterwards. Cloudflare is certified under the EU-US Data Privacy Framework."),
+    ("Earlier price sharing through this website.", "Until 8 December 2026 VendorFloor prices could also be uploaded on a share page of this website to a service I ran on Cloudflare. That page and the service are switched off, and the data received was deleted."),
     ("Sharing prices in the VendorFloor addon (optional).", "VendorFloor can also exchange prices directly in the game, without this website. It only does so after you agree in the game (a question at the auction house, or Settings > \"Share prices in game\"), and you can switch it off there at any time. Then your game sends, over a hidden in-game addon channel of your faction, the auction prices you saw (item, median and lowest price, day) and the items VendorFloor found most often for you, and receives the same from other players. No gold, purchases or ledger. The messages travel through Blizzard's game servers like any addon message, and the receiving players' games see your character name as the sender. I run no server for this and receive nothing. VendorFloor keeps other players only as a scrambled code, not by name, and deletes their prices after 7 days and finds after 14 days. Legal basis: your consent, Art. 6 (1) (a) GDPR."),
     ("Links.", "Links to CurseForge, Wago, GitHub, YouTube and Ko-fi lead to other sites with their own privacy policies. Nothing is loaded from them until you click."),
     ("Your rights.", "You have the right to access, rectification, erasure, restriction of processing, data portability and to object (Art. 15–21 GDPR), and to lodge a complaint with a supervisory authority, for example Die Landesbeauftragte für den Datenschutz Niedersachsen. Write to me at bencepo.addons@gmail.com."),
@@ -988,87 +983,6 @@ def impressum_page():
     return page("Impressum – Bencepo Addons", "Impressum of bencepo.github.io.", None, "../", body, lang="de")
 
 
-SHARE_CSS = '''<style>
-.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.sumgrid div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(5,4,3,.4)}
-.sumgrid b{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--text)}
-.consent input{margin-top:4px;flex:none}
-#paste{min-height:140px}
-@media (max-width:700px){.sumgrid{grid-template-columns:repeat(2,1fr)}}
-</style>'''
-
-SHARE_JS = '''<script>
-(() => {
-  const PRICES_URL = "__PRICES_URL__";
-  const $ = id => document.getElementById(id);
-  const paste = $("paste"), msg = $("msg"), summary = $("summary"), agree = $("agree"), btn = $("shareBtn"), done = $("done");
-  let data = null, sending = false;
-
-  const localDay = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-  const lastShare = () => { try { return localStorage.getItem("vfShareLast"); } catch (e) { return null; } };
-  const sharedToday = () => lastShare() === localDay();
-  const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
-  const say = (text, kind) => { msg.textContent = text; msg.className = "msg" + (kind ? " " + kind : ""); };
-
-  function check(text) {
-    let d;
-    try { d = JSON.parse(text); } catch (e) { return "This is not a VendorFloor price export. In the game open Menu > Share price data and copy the whole text."; }
-    if (!d || typeof d !== "object" || d.vfp !== 1) return "This is not a VendorFloor price export (format vfp 1). The ledger export for the VendorFloor page does not work here.";
-    if (typeof d.realm !== "string" || !d.realm.trim() || d.realm.length > 40) return "The export has no valid realm.";
-    if (d.faction !== "Alliance" && d.faction !== "Horde") return "The export must be from the Alliance or Horde auction house.";
-    if (typeof d.date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(d.date)) return "The export has no valid date.";
-    const age = Math.abs(Date.parse(d.date + "T00:00:00Z") - Date.parse(new Date().toISOString().slice(0, 10) + "T00:00:00Z")) / 864e5;
-    if (!(age <= 2)) return "This export is from " + d.date + ". Make a fresh one in the game: only exports from the last two days are accepted.";
-    if (!Array.isArray(d.items) || !Array.isArray(d.hot)) return "The export is incomplete. Copy the whole text again.";
-    if (!d.items.every(r => Array.isArray(r) && r.length === 4 && r.every(v => isInt(v, 1, 1e10)))) return "The export is damaged. Copy the whole text again.";
-    if (!d.items.length && !d.hot.length) return "The export holds no prices yet. Scan the auction house with VendorFloor first.";
-    return d;
-  }
-
-  function refresh() {
-    const ready = data && agree.checked && !sending && !sharedToday();
-    btn.disabled = !ready;
-    if (sharedToday() && !done.textContent) say("You already shared today. Thank you!", "ok");
-  }
-
-  function read() {
-    done.textContent = "";
-    const text = paste.value.trim();
-    data = null; summary.hidden = true;
-    if (!text) { say(""); refresh(); return; }
-    const r = check(text);
-    if (typeof r === "string") { say(r, "err"); refresh(); return; }
-    data = r;
-    $("sRealm").textContent = r.realm; $("sFaction").textContent = r.faction; $("sDate").textContent = r.date;
-    $("sItems").textContent = r.items.length.toLocaleString("en") + (r.hot.length ? " + " + r.hot.length + " top finds" : "");
-    summary.hidden = false;
-    say(sharedToday() ? "You already shared today. Thank you!" : "Export read. Check the values, tick the box and press Share.", sharedToday() ? "ok" : "");
-    refresh();
-  }
-
-  paste.addEventListener("input", read);
-  agree.addEventListener("change", refresh);
-  btn.addEventListener("click", async () => {
-    if (btn.disabled || !data) return;
-    sending = true; refresh(); say("Sending…");
-    try {
-      const res = await fetch(PRICES_URL + "/v1/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      let body = null; try { body = await res.json(); } catch (e) {}
-      if (res.ok && body && body.ok) {
-        try { localStorage.setItem("vfShareLast", localDay()); } catch (e) {}
-        say(""); done.textContent = "Thanks! Your prices go into the next VendorFloor release.";
-      } else {
-        say((body && body.error) ? body.error : "The server did not accept the export (status " + res.status + "). Please try again later.", "err");
-      }
-    } catch (e) {
-      say("Could not reach the server. Check your connection and try again.", "err");
-    }
-    sending = false; refresh();
-  });
-  refresh();
-})();
-</script>'''.replace("__PRICES_URL__", PRICES_URL)
 
 
 def share_page():
@@ -1077,38 +991,14 @@ def share_page():
     <img class="heroicon" src="../../assets/icons/vendorfloor-256.png" alt="VendorFloor">
     <div>
       <div class="eyebrow">VendorFloor · Community prices</div>
-      <h1><span class="goldtext">Share your prices</span></h1>
-      <p class="lead">Send the auction prices VendorFloor has seen on your realm. Together they become the market values that ship with the addon.</p>
+      <h1><span class="goldtext">Prices are shared in game now</span></h1>
+      <p>Update VendorFloor and turn on <b>Settings &gt; Community prices &gt; Share prices in game</b>. Players of your faction swap the auction prices they see directly in the game, live and without this page. Uploads here are switched off.</p>
+      <p><a class="btn gold" href="../">Back to VendorFloor</a></p>
     </div>
-  </section>
-  <div class="steps">
-    <div class="step"><b>Copy the export</b><span>In the VendorFloor tab open Menu &gt; Share price data, then press Ctrl+C.</span></div>
-    <div class="step"><b>Paste it here</b><span>Ctrl+V below. The page reads it in your browser and shows what would be sent.</span></div>
-    <div class="step"><b>Agree and share</b><span>Nothing is sent before you tick the box and press Share. Once a day is enough.</span></div>
-  </div>
-  <section class="card" style="margin-top:22px">
-    <h2>Paste your price export</h2>
-    <textarea id="paste" placeholder='{{"vfp":1,"realm":"…","faction":"…","items":[…]}}' spellcheck="false"></textarea>
-    <div class="msg" id="msg"></div>
-    <div id="summary" hidden>
-      <div class="sumgrid">
-        <div><b>Realm</b><span id="sRealm"></span></div>
-        <div><b>Faction</b><span id="sFaction"></span></div>
-        <div><b>Date</b><span id="sDate"></span></div>
-        <div><b>Items</b><span id="sItems"></span></div>
-      </div>
-    </div>
-  </section>
-  <section class="card" style="margin-top:18px">
-    <h2>Share your prices with other VendorFloor players</h2>
-    <p>Every player who shares makes the market values better for everyone on your realm and faction. New players get usable values from day one, and quick rounds check the items that earn gold for others first.</p>
-    <p>What is sent: {esc(SENT)}. No character names, no account data, no gold or purchases.</p>
-    <label class="consent"><input type="checkbox" id="agree"><span>I agree that this price data is sent to bencepo.github.io and used anonymously as described in the <a href="../../privacy/">privacy policy</a>. Raw data is deleted after 30 days.</span></label>
-    <button class="primary" id="shareBtn" disabled>Share</button>
-    <div class="msg ok" id="done"></div>
   </section>
 </main>'''
-    return page("Share your prices – VendorFloor", "Share the auction prices VendorFloor has seen on your realm, with consent. They become the market values that ship with the addon.", "vendorfloor", "../../", body, extra_head=SHARE_CSS, scripts=SHARE_JS, icon="vendorfloor")
+    return page("Community prices – VendorFloor", "VendorFloor shares prices in game now.", "vendorfloor", "../../", body, icon="vendorfloor")
+
 
 
 
