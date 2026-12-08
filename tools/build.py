@@ -942,7 +942,6 @@ def lst(items):
 
 # ---- legal pages and price sharing (texts: legal-texts.md, word for word) ----
 
-PRICES_URL = "https://bencepo-prices.benjaminrieckhoff.workers.dev"
 
 PRIVACY = [
     ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
