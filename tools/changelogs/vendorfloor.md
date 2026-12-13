@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+
+- New: prices from Auctionator. With Auctionator installed, VendorFloor uses its latest auction prices (at most 3 days old) for items it has no prices of its own for yet: Market Flips show from the first day instead of after 3 days of history, and disenchant materials and the crafting tab get values without a VendorFloor scan. VendorFloor's own prices always come first; gear is left out, because Auctionator's item price does not tell item levels apart. Settings > Community prices > "Prices from Auctionator" switches it off. Thanks, Knightlife66 (#62).
+- Fixed: the neutral auction houses (Booty Bay, Gadgetzan, Everlook) and your faction's auction house mixed their data. Each now keeps its own price history, latest finds and full scan time, so finds from Stormwind no longer show in Booty Bay and the prices of one do not count for the other. Prices shared by other players come from your faction's auction house and are not used at the neutral one. Prices collected before this update count as your faction's. Thanks, Knightlife66 (#63).
+- Russian: the texts for price sharing in game and for prices from Auctionator are translated. Thanks, Nafancheg (#60).
+
 ## 1.6.0
 
 - New: share prices in game. VendorFloor players of one faction exchange the auction prices they see over a hidden addon channel, live, without the website: quick rounds start with the items other players find right now, and a new character has prices from the first visit. Only with your consent: VendorFloor asks once at the auction house, and Settings > Community prices > "Share prices in game" switches it on or off. Sent are item prices (item, price, day) and your most frequent finds, never a live find, gold, purchases or the ledger; others see your character name as the sender, as with any addon message. A shared price counts from 3 players, prices far from the others are left out, and each player only sends what they saw themselves. Pauses in combat and instances.
