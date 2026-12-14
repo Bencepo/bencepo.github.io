@@ -1,5 +1,7 @@
 """Bencepo addon logo family: dark tile, double gold ring (from the avatar),
-one clear gold glyph per addon, one accent colour per addon."""
+one clear gold glyph per addon, one accent colour per addon.
+Accent colours are taken from WoW itself (coins, item quality, cast bar, XP bar)
+and every colour is used only once. Dashed lines mark a threshold."""
 import math
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -10,9 +12,15 @@ BG0, BG1 = (11, 10, 9), (31, 26, 20)
 GOLD, GOLD2, GOLDD = (224, 180, 90), (245, 214, 138), (156, 122, 50)
 
 ACCENT = {
-    "leveltrail": (95, 176, 122), "vendorfloor": (224, 112, 60), "procflare": (240, 190, 90),
-    "swingcast": (90, 120, 230), "stattrim": (110, 160, 240), "transmogsweep": (163, 53, 238),
-    "trinketdock": (79, 195, 247), "spikespotter": (255, 138, 61), "profcd": (140, 204, 242),
+    "vendorfloor": (205, 120, 72),    # copper coin
+    "leveltrail": (140, 70, 200),     # XP bar
+    "procflare": (240, 200, 40),      # proc glow
+    "trinketdock": (40, 130, 235),    # rare
+    "swingcast": (240, 170, 30),      # cast bar
+    "stattrim": (215, 215, 220),      # common
+    "transmogsweep": (163, 53, 238),  # epic
+    "spikespotter": (225, 62, 52),    # alert red
+    "profcd": (30, 200, 60),          # uncommon
 }
 
 
@@ -59,7 +67,16 @@ def arc(d, cx, cy, r, a0, a1, col, w):
     d.arc([s(cx - r), s(cy - r), s(cx + r), s(cy + r)], a0, a1, fill=col, width=s(w))
 
 
-# ---------------------------------------------------------------- glyphs
+
+WHITE = (245, 240, 230)
+COINF = (186, 140, 56)
+SILVER, SILVERD = (205, 210, 218), (140, 146, 156)
+COPPER, COPPERD = (205, 120, 72), (150, 82, 46)
+GREEN, BLUE, PURPLE = (30, 200, 60), (40, 130, 235), (163, 53, 238)
+XPDARK = (60, 40, 80)
+
+
+# ---------------------------------------------------------------- helpers
 def star(d, cx, cy, r, col, pts=5, inner=0.42):
     p = []
     for i in range(pts * 2):
@@ -69,43 +86,97 @@ def star(d, cx, cy, r, col, pts=5, inner=0.42):
     d.polygon(P(p), fill=col)
 
 
-def leveltrail(d, a):
-    # a trail of steps climbing to a star
-    pts = [(132, 372), (180, 342), (214, 296), (262, 270), (300, 226)]
-    for i, (x, y) in enumerate(pts):
-        dot(d, x, y, 13 + i * 3, a)
-    star(d, 348, 168, 66, GOLD2)
+def dashed(d, x0, x1, y, col, w, dash=26, gap=16):
+    x = x0
+    while x < x1:
+        line(d, [(x, y), (min(x + dash, x1), y)], col, w)
+        x += dash + gap
 
 
+def pt(cx, cy, r, ang):
+    return cx + r * math.cos(math.radians(ang)), cy + r * math.sin(math.radians(ang))
+
+
+def coin(d, x, y, r, c, cd):
+    dot(d, x, y, r, c)
+    dot(d, x, y, r * 0.72, cd)
+    line(d, [(x, y - r * 0.36), (x, y + r * 0.36)], c, int(max(6, r * 0.18)))
+
+
+# ---------------------------------------------------------------- glyphs
 def vendorfloor(d, a):
-    dot(d, 256, 256, 80, GOLD)
-    dot(d, 256, 256, 58, (186, 140, 56))
-    line(d, [(256, 222), (256, 290)], GOLD2, 14)
-    arc(d, 256, 256, 134, 0, 360, a, 16)
-    for (x0, y0, x1, y1) in [(256, 92, 256, 150), (256, 362, 256, 420), (92, 256, 150, 256), (362, 256, 420, 256)]:
-        line(d, [(x0, y0), (x1, y1)], a, 16)
+    # coins fall through the vendor-price floor
+    dashed(d, 104, 196, 210, a, 14)
+    dashed(d, 316, 408, 210, a, 14)
+    line(d, [(256, 96), (256, 172)], GOLD2, 18)
+    d.polygon(P([(222, 166), (290, 166), (256, 202)]), fill=GOLD2)
+    coin(d, 176, 316, 44, SILVER, SILVERD)
+    coin(d, 336, 316, 44, COPPER, COPPERD)
+    coin(d, 256, 300, 56, GOLD, COINF)
+
+
+def leveltrail(d, a):
+    # leveling trail breaks through the next level, XP bar below
+    dashed(d, 104, 408, 200, a, 12)
+    pts = [(126, 300), (180, 284), (226, 256), (272, 236), (318, 192)]
+    line(d, pts, GOLD, 14)
+    for x, y in pts[:-1]:
+        dot(d, x, y, 11, GOLD2)
+    ang = math.atan2(192 - 236, 318 - 272)
+    tx, ty = 318 + 60 * math.cos(ang), 192 + 60 * math.sin(ang)
+    line(d, [(318, 192), (tx - 18 * math.cos(ang), ty - 18 * math.sin(ang))], GOLD2, 16)
+    bx, by = tx - 40 * math.cos(ang), ty - 40 * math.sin(ang)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    d.polygon(P([(tx, ty), (bx + 30 * nx, by + 30 * ny), (bx - 30 * nx, by - 30 * ny)]), fill=GOLD2)
+    d.rounded_rectangle([s(116), s(332), s(396), s(372)], radius=s(10), outline=GOLD, width=s(6))
+    for i in range(6):
+        x = 124 + i * 45
+        d.rounded_rectangle([s(x), s(340), s(x + 39), s(364)], radius=s(4), fill=a if i < 4 else XPDARK)
 
 
 def procflare(d, a):
-    star(d, 256, 262, 170, a, pts=4, inner=0.2)
-    star(d, 256, 262, 128, GOLD2, pts=4, inner=0.22)
-    dot(d, 256, 262, 28, (255, 246, 220))
-    star(d, 372, 146, 34, GOLD, pts=4, inner=0.3)
+    # spell icon with the proc glow border
+    for r, c in ((118, (255, 230, 120)), (104, a)):
+        d.rounded_rectangle([s(256 - r), s(256 - r), s(256 + r), s(256 + r)], radius=s(22), outline=c, width=s(8))
+    d.rounded_rectangle([s(168), s(168), s(344), s(344)], radius=s(14), fill=(30, 40, 70), outline=GOLD, width=s(8))
+    star(d, 256, 256, 64, (120, 190, 255), pts=4, inner=0.24)
+    dot(d, 256, 256, 12, WHITE)
+
+
+def trinketdock(d, a):
+    # two trinket slots in quality colours, swap arrows
+    for x, col in ((114, PURPLE), (270, a)):
+        d.rounded_rectangle([s(x), s(194), s(x + 128), s(322)], radius=s(16), fill=(28, 24, 22), outline=col, width=s(12))
+        gem = [(x + 64, 222), (x + 98, 248), (x + 86, 294), (x + 42, 294), (x + 30, 248)]
+        d.polygon(P(gem), fill=GOLD2)
+    arc(d, 256, 190, 100, 210, 330, GOLD2, 12)
+    d.polygon(P([(354, 156), (352, 196), (318, 176)]), fill=GOLD2)
+    arc(d, 256, 330, 100, 30, 150, GOLD2, 12)
+    d.polygon(P([(158, 364), (160, 324), (194, 344)]), fill=GOLD2)
 
 
 def swingcast(d, a):
-    arc(d, 256, 316, 150, 196, 334, GOLD, 18)
-    ex, ey = 256 + 150 * math.cos(math.radians(334)), 316 + 150 * math.sin(math.radians(334))
-    dot(d, ex, ey, 24, GOLD2)
-    d.rounded_rectangle([s(108), s(326), s(404), s(374)], radius=s(14), outline=GOLD, width=s(8))
-    d.rounded_rectangle([s(120), s(338), s(316), s(362)], radius=s(7), fill=a)
+    # cast bar with spark, swing bar below
+    d.rounded_rectangle([s(108), s(200), s(404), s(256)], radius=s(14), fill=(25, 20, 15), outline=GOLD, width=s(8))
+    d.rounded_rectangle([s(120), s(212), s(330), s(244)], radius=s(8), fill=a)
+    star(d, 330, 228, 34, WHITE, pts=4, inner=0.22)
+    d.rounded_rectangle([s(108), s(286), s(404), s(318)], radius=s(10), fill=(25, 20, 15), outline=GOLDD, width=s(6))
+    d.rounded_rectangle([s(116), s(294), s(232), s(310)], radius=s(5), fill=GOLD2)
 
 
 def stattrim(d, a):
-    for i, (w, col) in enumerate([(250, GOLD), (180, GOLD), (220, GOLDD), (150, GOLD)]):
-        y = 150 + i * 62
-        d.rounded_rectangle([s(132), s(y), s(132 + w), s(y + 30)], radius=s(15), fill=col)
-    line(d, [(120, 400), (396, 128)], a, 16)
+    # stat lines in tooltip colours, one line cut out
+    red = (225, 62, 52)
+    for i, (w, c) in enumerate([(240, a), (200, GREEN), (220, (110, 110, 110)), (170, GREEN)]):
+        y = 156 + i * 58
+        d.rounded_rectangle([s(126), s(y), s(126 + w), s(y + 26)], radius=s(13), fill=c)
+    y = 156 + 2 * 58 + 13
+    dashed(d, 110, 380, y, red, 8, 16, 10)
+    cx, cy = 372, y
+    arc(d, cx + 22, cy - 26, 18, 0, 360, GOLD, 9)
+    arc(d, cx + 22, cy + 26, 18, 0, 360, GOLD, 9)
+    line(d, [(cx - 40, cy - 10), (cx + 8, cy + 14)], GOLD2, 9)
+    line(d, [(cx - 40, cy + 10), (cx + 8, cy - 14)], GOLD2, 9)
 
 
 def transmogsweep(d, a):
@@ -115,25 +186,20 @@ def transmogsweep(d, a):
     star(d, 392, 128, 40, a, pts=4, inner=0.26)
 
 
-def trinketdock(d, a):
-    for x, col in ((106, GOLD), (266, a)):
-        d.rounded_rectangle([s(x), s(176), s(x + 140), s(316)], radius=s(22), outline=col, width=s(14))
-        gem = [(x + 70, 206), (x + 108, 236), (x + 94, 286), (x + 46, 286), (x + 32, 236)]
-        d.polygon(P(gem), fill=GOLD2 if col == GOLD else col)
-    line(d, [(126, 362), (386, 362)], GOLDD, 10)
-
-
 def spikespotter(d, a):
-    pts = [(96, 312), (160, 312), (188, 300), (216, 312), (240, 312), (262, 138), (286, 312), (340, 312), (416, 312)]
-    line(d, pts, GOLD, 16)
-    arc(d, 262, 178, 70, 0, 360, a, 16)
-    line(d, [(312, 228), (360, 276)], a, 20)
-    line(d, [(96, 370), (416, 370)], GOLDD, 8)
+    # one addon bar breaks the dashed limit
+    dashed(d, 104, 408, 200, a, 8, 16, 12)
+    for i, h in enumerate([70, 96, 60, 200, 84, 110]):
+        x = 124 + i * 46
+        d.rounded_rectangle([s(x), s(360 - h), s(x + 32), s(360)], radius=s(6), fill=a if h > 160 else GOLD)
+    line(d, [(110, 372), (402, 372)], GOLDD, 8)
 
 
 def profcd(d, a):
-    arc(d, 256, 256, 150, -90, 196, a, 20)
-    arc(d, 256, 256, 150, 206, 260, GOLD, 20)
+    # flask inside a segmented cooldown ring
+    for i in range(12):
+        a0 = -90 + i * 30
+        arc(d, 256, 256, 150, a0 + 4, a0 + 26, a if i < 9 else GOLDD, 20)
     fl = [(234, 160), (278, 160), (278, 222), (334, 334), (178, 334), (234, 222)]
     d.line(P(fl + [fl[0], fl[1]]), fill=GOLD, width=s(14), joint="curve")
     line(d, [(218, 160), (294, 160)], GOLD, 16)
