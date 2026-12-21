@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CL = ROOT / "tools" / "changelogs"
 
 ADDONS = [
-    dict(key="leveltrail", name="LevelTrail", cf=1798692, glow="rgba(95,176,122,.30)", tool=True,
-         tag="Your leveling run, analysed",
-         blurb="Records every level, death, XP source, gold day and dungeon visit. Paste the export into the page and see your run split by split, with records and a share image.",
-         wago="https://addons.wago.io/addons/leveltrail"),
+    dict(key="leveltrail", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
+         tag="Leveling and farming companion",
+         blurb="Formerly LevelTrail. Records every level, death, XP source, gold day and dungeon visit; paste the export into the page and see your run split by split. Farm spots and hyperspawns by level are next.",
+         wago="https://addons.wago.io/addons/bonanza"),
     dict(key="vendorfloor", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=True,
          tag="Auction house sniper",
          blurb="Finds auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. One click to buy, collect and sell. The page shows your real profit per day and item.",
@@ -60,7 +60,7 @@ import hashlib
 ASSET_V = hashlib.md5((ROOT / "assets" / "site.css").read_bytes() + (ROOT / "assets" / "site.js").read_bytes()).hexdigest()[:8]
 
 
-def cf_url(a): return f"https://www.curseforge.com/wow/addons/{a['key']}"
+def cf_url(a): return f"https://www.curseforge.com/wow/addons/{a.get('slug', a['key'])}"
 def badge(a): return f"https://img.shields.io/curseforge/dt/{a['cf']}?label=downloads&color=9c7a32&labelColor=1f1a14&style=flat-square"
 
 
@@ -213,8 +213,8 @@ def community(base):
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
       <div class="row" style="margin-bottom:8px">{"".join(f'<a class="btn sm gold" href="https://github.com/Bencepo/{a["name"]}/issues/new/choose" target="_blank" rel="noopener">{a["name"]}</a>' for a in ADDONS)}</div>
       <div class="row">{"".join(f'<a class="btn sm" href="{cf_url(a)}#comments" target="_blank" rel="noopener">{a["name"]}</a>' for a in ADDONS)}</div></div>
-    <div class="panel reveal"><h2>Share your run</h2><p class="small">LevelTrail turns your export into a share image for Discord or Reddit, VendorFloor does the same for your flips. Names can be hidden.</p>
-      <div class="row"><a class="btn sm gold" href="{base}leveltrail/#demo">LevelTrail demo</a><a class="btn sm gold" href="{base}vendorfloor/#demo">VendorFloor demo</a></div></div>
+    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit, VendorFloor does the same for your flips. Names can be hidden.</p>
+      <div class="row"><a class="btn sm gold" href="{base}leveltrail/#demo">Bonanza demo</a><a class="btn sm gold" href="{base}vendorfloor/#demo">VendorFloor demo</a></div></div>
     <div class="panel reveal"><h2>Suggest a feature</h2><p class="small">Ideas that make leveling faster or the UI calmer have the best chance. Comments on CurseForge reach me directly.</p>
       <div class="row"><a class="btn sm" href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">All projects on CurseForge</a></div></div>
   </div>
@@ -260,9 +260,9 @@ def home():
       <div>
         <div class="eyebrow">Import hub</div>
         <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste any export</h2>
-        <p class="lead">LevelTrail (<code>/trail</code>) or VendorFloor (Menu &gt; Export): paste it here and the right page opens with your data. Nothing is uploaded, the page reads it in your browser.</p>
+        <p class="lead">Bonanza (<code>/trail</code>) or VendorFloor (Menu &gt; Export): paste it here and the right page opens with your data. Nothing is uploaded, the page reads it in your browser.</p>
         <ul class="ticks">
-          <li><b>LevelTrail</b>: time per level, XP sources, deaths, gear, records and a share image.</li>
+          <li><b>Bonanza</b>: time per level, XP sources, deaths, gear, records and a share image.</li>
           <li><b>VendorFloor</b>: profit per day, best items, time to sale, cumulative profit and a share image.</li>
         </ul>
       </div>
@@ -318,7 +318,7 @@ def home():
     js = '''<script>
 (function(){
   const t = document.getElementById("hubText"), msg = document.getElementById("hubMsg"), kind = document.getElementById("hubKind"), hub = document.getElementById("hub");
-  const NAMES = { leveltrail: "LevelTrail", vendorfloor: "VendorFloor" };
+  const NAMES = { leveltrail: "Bonanza", vendorfloor: "VendorFloor" };
   function check() {
     const k = BENCEPO.detect(t.value);
     kind.textContent = k ? `Recognised: ${NAMES[k]} export.` : t.value.trim() ? "Not recognised yet." : "Detects the addon on its own.";
@@ -328,7 +328,7 @@ def home():
   function go() {
     const k = check();
     if (!t.value.trim()) { msg.textContent = "Paste an export first."; msg.className = "msg err"; return; }
-    if (!k) { msg.textContent = "This is not a LevelTrail or VendorFloor export. Copy it again with Ctrl+C in the addon's export window."; msg.className = "msg err"; return; }
+    if (!k) { msg.textContent = "This is not a Bonanza or VendorFloor export. Copy it again with Ctrl+C in the addon's export window."; msg.className = "msg err"; return; }
     BENCEPO.handoff(k, t.value, "");
   }
   t.addEventListener("input", check);
@@ -340,7 +340,7 @@ def home():
     if (f) f.text().then(x => { t.value = x; go(); }); else { t.value = ev.dataTransfer.getData("text"); go(); } });
 })();
 </script>'''
-    return page("Bencepo · Addons for WoW Forever", "LevelTrail, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with private web pages for your leveling run and auction flips.",
+    return page("Bencepo · Addons for WoW Forever", "Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with private web pages for your leveling run and auction flips.",
                 "", base, body, head, js)
 
 
@@ -947,7 +947,7 @@ PRIVACY = [
     ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
     ("Hosting.", "The site is hosted on GitHub Pages (GitHub Inc., USA). When you open a page, GitHub processes your IP address and technical data (browser, time) to deliver it and to keep the service secure. I have no access to these logs. Legal basis: Art. 6 (1) (f) GDPR, my interest in a reliable website. GitHub is certified under the EU-US Data Privacy Framework."),
     ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
-    ("Tools in your browser.", "The LevelTrail and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
+    ("Tools in your browser.", "The Bonanza and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
     ("Earlier price sharing through this website.", "Until 8 December 2026 VendorFloor prices could also be uploaded on a share page of this website to a service I ran on Cloudflare. That page and the service are switched off, and the data received was deleted."),
     ("Sharing prices in the VendorFloor addon (optional).", "VendorFloor can also exchange prices directly in the game, without this website. It only does so after you agree in the game (a question at the auction house, or Settings > \"Share prices in game\"), and you can switch it off there at any time. Then your game sends, over a hidden in-game addon channel of your faction, the auction prices you saw (item, median and lowest price, day) and the items VendorFloor found most often for you, and receives the same from other players. No gold, purchases or ledger. The messages travel through Blizzard's game servers like any addon message, and the receiving players' games see your character name as the sender. I run no server for this and receive nothing. VendorFloor keeps other players only as a scrambled code, not by name, and deletes their prices after 7 days and finds after 14 days. Legal basis: your consent, Art. 6 (1) (a) GDPR."),
     ("Links.", "Links to CurseForge, Wago, GitHub, YouTube and Ko-fi lead to other sites with their own privacy policies. Nothing is loaded from them until you click."),

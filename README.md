@@ -3,7 +3,7 @@
 Web pages for Bencepo's World of Warcraft: Forever addons.
 
 - [Home and import hub](https://bencepo.github.io/): all addons, paste any export and the right page opens.
-- [LevelTrail](https://bencepo.github.io/leveltrail/): paste the `/trail` export and see your leveling run, records, achievements and a share image.
+- [Bonanza](https://bencepo.github.io/leveltrail/) (formerly LevelTrail): paste the `/trail` export and see your leveling run, records, achievements and a share image.
 - [VendorFloor](https://bencepo.github.io/vendorfloor/): paste the VendorFloor export and see profit per day, cumulative profit, best weekdays, all items and a share image.
 - [ProcFlare](https://bencepo.github.io/procflare/), [SwingCast](https://bencepo.github.io/swingcast/), [StatTrim](https://bencepo.github.io/stattrim/), [TransmogSweep](https://bencepo.github.io/transmogsweep/), [TrinketDock](https://bencepo.github.io/trinketdock/), [SpikeSpotter](https://bencepo.github.io/spikespotter/), [ProfCD](https://bencepo.github.io/profcd/): addon pages with a live demo, features and changelog.
 
@@ -18,6 +18,6 @@ All pages run entirely in the browser; nothing is uploaded.
 
 After an addon release: copy its `CHANGELOG.md` to `tools/changelogs/`, run `python3 tools/build.py`, commit and push.
 
-The LevelTrail and VendorFloor pages are edited here directly; the addon repos keep a copy in `web/index.html`.
+The Bonanza (folder `leveltrail/`) and VendorFloor pages are edited here directly; the addon repos keep a copy in `web/index.html`.
 
 Copyright (c) 2026 Bencepo. All rights reserved. Source is visible for hosting only; no licence to copy, modify or redistribute is granted.
