@@ -402,7 +402,8 @@ INGAME_W = {"trinketdock": 570, "profcd": 620, "procflare": 920, "swingcast": 89
 
 
 def ingame(key, caption):
-    """Section with a real in-game screenshot (media/<key>/ingame.jpg)."""
+    """Section with a real in-game screenshot (media/<key>/ingame.jpg); left out once 2.0 footage exists."""
+    if any((ROOT / "media" / key).glob("v2-*")): return ""
     a = A[key]
     return f'''<section class="section" id="ingame">
     <div class="eyebrow">In game</div>
@@ -416,6 +417,14 @@ def looks(key, base="../"):
     imgs = [k for k in ("action", "menu") if (ROOT / "media" / key / f"v2-{k}.jpg").exists()]
     if not imgs: return ""
     figs = "".join(f'<img src="{base}media/{key}/v2-{k}.jpg" alt="{A[key]["name"]} 2.0, {"in game" if k == "action" else "settings"}" loading="lazy">' for k in imgs)
+    # real footage from the game: a short clip (muted loop) and a screenshot, where there are some
+    real = ""
+    for v in sorted((ROOT / "media" / key).glob("v2-*.mp4")):
+        real += f'<video src="{base}media/{key}/{v.name}" poster="{base}media/{key}/{v.stem}.jpg" autoplay muted loop playsinline></video>'
+    if (ROOT / "media" / key / "v2-ingame.jpg").exists():
+        real += f'<img src="{base}media/{key}/v2-ingame.jpg" alt="{A[key]["name"]} 2.0 in WoW Forever" loading="lazy">'
+    if real:
+        figs += f'<div class="real"><div class="small">Recorded in WoW Forever</div>{real}</div>'
     return f'''<section class="section" id="look">
     <div class="eyebrow">The look</div>
     <h2 class="goldtext">Version 2.0</h2>
