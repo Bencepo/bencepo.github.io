@@ -18,7 +18,7 @@ CL = ROOT / "tools" / "changelogs"
 ADDONS = [
     dict(key="leveltrail", accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
          tag="Leveling and farming companion",
-         blurb="Formerly LevelTrail. Records every level, death, XP source, gold day and dungeon visit; paste the export into the page and see your run split by split. Farm spots and hyperspawns by level are next.",
+         blurb="Formerly LevelTrail. One slim bar with gold, XP, level and kills per hour, a loot window and the best grinding spots for your level. Records your whole leveling run for this page, split by split.",
          wago="https://addons.wago.io/addons/bonanza"),
     dict(key="vendorfloor", accent="#e0b45a", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=True,
          tag="Auction house sniper",
