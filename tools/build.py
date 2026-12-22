@@ -411,11 +411,25 @@ def ingame(key, caption):
     <div class="panel reveal" style="padding:10px;max-width:{INGAME_W.get(key, 800) + 22}px"><img src="../media/{key}/ingame.jpg" alt="{a["name"]} in WoW Forever" loading="lazy" style="width:100%;display:block;border-radius:8px"></div>
   </section>'''
 
+def looks(key, base="../"):
+    """The 2.0 look: rendered pictures of the addon and its menu (media/<key>/v2-*.jpg)."""
+    imgs = [k for k in ("action", "menu") if (ROOT / "media" / key / f"v2-{k}.jpg").exists()]
+    if not imgs: return ""
+    figs = "".join(f'<img src="{base}media/{key}/v2-{k}.jpg" alt="{A[key]["name"]} 2.0, {"in game" if k == "action" else "settings"}" loading="lazy">' for k in imgs)
+    return f'''<section class="section" id="look">
+    <div class="eyebrow">The look</div>
+    <h2 class="goldtext">Version 2.0</h2>
+    <div class="looks">{figs}</div>
+  </section>'''
+
+
 def showcase(key, demo_html, demo_css, demo_js, features, settings, extra_sections, goes):
     a, base = A[key], "../"
     body = f'''<main>
 <div class="wrap">
   {crest(a, base)}
+
+  {looks(key)}
 
   <section class="section" id="demo">
     <div class="eyebrow">Live demo</div>
@@ -1175,6 +1189,9 @@ def build():
         s = re.sub(r"<!--@goes-->.*?<!--/@goes-->", lambda m: f"<!--@goes-->{goes_with(TOOL_GOES[key], '../')}<!--/@goes-->", s, flags=re.S)
         s = re.sub(r"<!--@community-->.*?<!--/@community-->", lambda m: f"<!--@community-->{community('../')}<!--/@community-->", s, flags=re.S)
         s = re.sub(r"<body[^>]*>", f'<body style="--accent:{A[key]["accent"]}">', s, count=1)
+        if "<!--@looks-->" not in s:
+            s = s.replace('<div id="introMore">', '<div id="introMore">\n    <!--@looks--><!--/@looks-->', 1)
+        s = re.sub(r"<!--@looks-->.*?<!--/@looks-->", lambda m: f"<!--@looks-->{looks(key)}<!--/@looks-->", s, flags=re.S)
         s = s.replace('<meta name="theme-color" content="#0b0a09">', '<meta name="theme-color" content="#110e0b">')
         p.write_text(menuize(s), encoding="utf-8")
     print("built")
