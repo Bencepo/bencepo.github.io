@@ -8,9 +8,9 @@
 <meta property="og:title" content="TransmogSweep · Collect transmogs from the auction house · WoW Forever addon">
 <meta property="og:description" content="Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/transmogsweep-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/transmogsweep-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d9d7bed5">
+<link rel="stylesheet" href="../assets/site.css?v=d794b891">
 <style>
 .tsdemo{background:linear-gradient(180deg,#210d33,#07040b);border-color:#5c3380}
 .tsdemo .tsbtn{background:#a335ee;border-color:#d58cff;color:#fff}
@@ -22,28 +22,27 @@
 .q1{color:#fff}.q2{color:#1eff00}
 </style>
 </head>
-<body>
+<body style="--accent:#a335ee">
 <!--@header--><header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" class=on><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep" class=on><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
   <div class="spacer"></div>
   <a class="btn sm" href="../#import">Import export</a>
 </div></header><!--/@header-->
 <main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="../assets/icons/transmogsweep-256.png" alt="TransmogSweep">
-    <div>
-      <div class="eyebrow">Collect transmogs from the auction house · v1.5.1</div>
-      <h1 class="goldtext">TransmogSweep</h1>
-      <p class="lead">Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.</p>
-      <div class="ctas"><a class="btn primary" href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn" href="https://addons.wago.io/addons/transmogsweep" target="_blank" rel="noopener">Wago</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
+  <section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/TransmogSweep/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
+    <img class="crest-logo" src="../assets/icons/transmogsweep-256.png" alt="TransmogSweep">
+    <h1>TransmogSweep</h1>
+    <div class="crest-sub">Collect transmogs from the auction house · v1.5.1</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.</p>
+    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/transmogsweep" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/transmogsweep" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
   </section>
 
   <section class="section" id="demo">
-    <div class="eyebrow">Live demo</div>
-    <h2 class="goldtext">See it in action</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     
 <div class="grid2">
@@ -65,9 +64,8 @@
   </section>
 
   <section class="section" id="features">
-    <div class="eyebrow">Features</div>
-    <h2 class="goldtext">What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi">◩</div><b>A tab of its own</b><span>Right in the auction house window. The tabs of Auctionator, VendorFloor and other addons stay where they are.</span></div><div class="feat reveal"><div class="fi">⚡</div><b>Fast scan</b><span>Asks the auction house for weapons and armor only, grouped by item: a few seconds, no 15-minute wait, repeat it any time.</span></div><div class="feat reveal"><div class="fi">✓</div><b>What the game says</b><span>Collected counts account-wide, exactly as the item tooltip shows it: &quot;You haven&#x27;t collected this appearance&quot;.</span></div><div class="feat reveal"><div class="fi">◈</div><b>Unique appearances</b><span>One row per look, the cheapest item that has it. Off: completionist mode, every source you lack.</span></div><div class="feat reveal"><div class="fi">▶</div><b>Buy top to bottom</b><span>&quot;Start buying&quot; checks the first item, the next click buys it, then the next row is checked by itself. One click per item.</span></div><div class="feat reveal"><div class="fi">⚙</div><b>Filters</b><span>Usable by my class, slot, search, maximum price, hide items above your level. Right-click hides a look you never want.</span></div><div class="feat reveal"><div class="fi">✎</div><b>Recipes too</b><span>A second list with the recipes your character has not learned yet, for its own professions, cheapest first. &quot;Learnable now&quot; keeps it to what your skill allows today.</span></div></div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
+    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/grid.png)"></span></div><b>A tab of its own</b><span>Right in the auction house window. The tabs of Auctionator, VendorFloor and other addons stay where they are.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/pulse.png)"></span></div><b>Fast scan</b><span>Asks the auction house for weapons and armor only, grouped by item: a few seconds, no 15-minute wait, repeat it any time.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/star.png)"></span></div><b>What the game says</b><span>Collected counts account-wide, exactly as the item tooltip shows it: &quot;You haven&#x27;t collected this appearance&quot;.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span></div><b>Unique appearances</b><span>One row per look, the cheapest item that has it. Off: completionist mode, every source you lack.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/play.png)"></span></div><b>Buy top to bottom</b><span>&quot;Start buying&quot; checks the first item, the next click buys it, then the next row is checked by itself. One click per item.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span></div><b>Filters</b><span>Usable by my class, slot, search, maximum price, hide items above your level. Right-click hides a look you never want.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/book.png)"></span></div><b>Recipes too</b><span>A second list with the recipes your character has not learned yet, for its own professions, cheapest first. &quot;Learnable now&quot; keeps it to what your skill allows today.</span></div></div>
   </section>
 
   <section class="section"><div class="note"><b style="color:var(--gold2)">Learning a look.</b> Bought items arrive in the mail. Wear one or sell it to a vendor and the appearance is yours on every character. Until then it stays hidden in the list.</div></section>
@@ -80,19 +78,18 @@
   </section>
 
   <section class="section">
-    <div class="eyebrow">Goes well with</div>
-    <h2 class="goldtext">More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--glow:rgba(224,112,60,.32)">
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
+    <div class="addons"><div class="acard reveal" style="--card:#e0b45a">
   <div class="head"><img src="../assets/icons/vendorfloor-128.png" alt=""><div><h3>VendorFloor</h3><div class="small">Auction house sniper</div></div></div>
   
   <div class="meta"><span class="tag">v1.7.0</span></div>
   <div class="links"><a class="btn gold sm" href="../vendorfloor/">Open the page</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/vendorfloor" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(110,160,240,.28)">
+</div><div class="acard reveal" style="--card:#1ec93c">
   <div class="head"><img src="../assets/icons/stattrim-128.png" alt=""><div><h3>StatTrim</h3><div class="small">A tidy character window</div></div></div>
   
   <div class="meta"><span class="tag">v1.3.1</span></div>
   <div class="links"><a class="btn gold sm" href="../stattrim/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(95,211,154,.28)">
+</div><div class="acard reveal" style="--card:#7fbf3f">
   <div class="head"><img src="../assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
   
   <div class="meta"><span class="tag">v1.6.0</span></div>
@@ -101,8 +98,7 @@
   </section>
 
   <section class="section" id="community">
-  <div class="eyebrow">Community</div>
-  <h2 class="goldtext">Feedback, bugs and ideas</h2>
+  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
   <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
   <div class="grid3">
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
@@ -129,7 +125,7 @@
   </div>
   <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d9d7bed5"></script>
+<script src="../assets/site.js?v=d794b891"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);

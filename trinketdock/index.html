@@ -8,9 +8,9 @@
 <meta property="og:title" content="TrinketDock · A light trinket menu · WoW Forever addon">
 <meta property="og:description" content="Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/trinketdock-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/trinketdock-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d9d7bed5">
+<link rel="stylesheet" href="../assets/site.css?v=d794b891">
 <style>
 .tddemo{background:linear-gradient(180deg,#0d1a24,#05090d);border-color:#24506a}
 .tdstage{position:relative;height:260px;display:flex;align-items:flex-end;justify-content:center}
@@ -24,28 +24,27 @@
 .tdfly .tdb.mark{box-shadow:0 0 0 2px #ffd100 inset}
 </style>
 </head>
-<body>
+<body style="--accent:#4fc2f7">
 <!--@header--><header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" class=on><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock" class=on><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
   <div class="spacer"></div>
   <a class="btn sm" href="../#import">Import export</a>
 </div></header><!--/@header-->
 <main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="../assets/icons/trinketdock-256.png" alt="TrinketDock">
-    <div>
-      <div class="eyebrow">A light trinket menu · v1.4.1</div>
-      <h1 class="goldtext">TrinketDock</h1>
-      <p class="lead">Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.</p>
-      <div class="ctas"><a class="btn primary" href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn" href="https://addons.wago.io/addons/trinketdock" target="_blank" rel="noopener">Wago</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
+  <section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/TrinketDock/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
+    <img class="crest-logo" src="../assets/icons/trinketdock-256.png" alt="TrinketDock">
+    <h1>TrinketDock</h1>
+    <div class="crest-sub">A light trinket menu · v1.4.1</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.</p>
+    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/trinketdock" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/trinketdock" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
   </section>
 
   <section class="section" id="demo">
-    <div class="eyebrow">Live demo</div>
-    <h2 class="goldtext">See it in action</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     
 <div class="grid2">
@@ -74,14 +73,12 @@
   </section>
 
   <section class="section" id="features">
-    <div class="eyebrow">Features</div>
-    <h2 class="goldtext">What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi">◧</div><b>Two use buttons</b><span>Your top and bottom trinket with their cooldowns. Click to use, or bind a key (Options &gt; Keybindings &gt; TrinketDock).</span></div><div class="feat reveal"><div class="fi">⇡</div><b>Flyout to swap</b><span>Hover a button and every trinket in your bags shows up. Left-click equips it to the top slot, right-click to the bottom slot.</span></div><div class="feat reveal"><div class="fi">⧗</div><b>Queue in combat and while casting</b><span>Trinkets cannot be swapped in combat, and a swap would cancel a cast such as your mount. The flyout queues it; it happens the moment combat or the cast ends, and a small icon on the button shows what is queued.</span></div><div class="feat reveal"><div class="fi">▢</div><b>Only what you wear</b><span>An empty trinket slot is hidden. With no trinket equipped the dock hides, and Edit Mode shows both slots to place it.</span></div><div class="feat reveal"><div class="fi">☰</div><b>Short tooltips</b><span>Only the trinket under the mouse, without the comparison tooltips of your equipped trinkets.</span></div><div class="feat reveal"><div class="fi">◈</div><b>Light</b><span>Bags are read only when the flyout opens. No work when you loot, none when combat starts or ends. Made as a slim replacement for ItemRack&#x27;s trinket menu.</span></div><div class="feat reveal"><div class="fi">⚙</div><b>Your layout</b><span>Side by side or stacked, flyout up or down, any scale. Shift-drag to move, or lock it.</span></div></div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
+    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/grid.png)"></span></div><b>Two use buttons</b><span>Your top and bottom trinket with their cooldowns. Click to use, or bind a key (Options &gt; Keybindings &gt; TrinketDock).</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/export.png)"></span></div><b>Flyout to swap</b><span>Hover a button and every trinket in your bags shows up. Left-click equips it to the top slot, right-click to the bottom slot.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/hourglass.png)"></span></div><b>Queue in combat and while casting</b><span>Trinkets cannot be swapped in combat, and a swap would cancel a cast such as your mount. The flyout queues it; it happens the moment combat or the cast ends, and a small icon on the button shows what is queued.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/eye_off.png)"></span></div><b>Only what you wear</b><span>An empty trinket slot is hidden. With no trinket equipped the dock hides, and Edit Mode shows both slots to place it.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/list.png)"></span></div><b>Short tooltips</b><span>Only the trinket under the mouse, without the comparison tooltips of your equipped trinkets.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span></div><b>Light</b><span>Bags are read only when the flyout opens. No work when you loot, none when combat starts or ends. Made as a slim replacement for ItemRack&#x27;s trinket menu.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span></div><b>Your layout</b><span>Side by side or stacked, flyout up or down, any scale. Shift-drag to move, or lock it.</span></div></div>
   </section>
 
   <section class="section" id="ingame">
-    <div class="eyebrow">In game</div>
-    <h2 class="goldtext">How it looks in WoW Forever</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/eye.png)"></span>How it looks in WoW Forever</h2>
     <p class="lead">A real screenshot: the settings window with frame, background and opacity, and the dock with its flyout on the right.</p>
     <div class="panel reveal" style="padding:10px;max-width:592px"><img src="../media/trinketdock/ingame.jpg" alt="TrinketDock in WoW Forever" loading="lazy" style="width:100%;display:block;border-radius:8px"></div>
   </section>
@@ -94,19 +91,18 @@
   </section>
 
   <section class="section">
-    <div class="eyebrow">Goes well with</div>
-    <h2 class="goldtext">More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--glow:rgba(255,138,61,.30)">
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
+    <div class="addons"><div class="acard reveal" style="--card:#e5392d">
   <div class="head"><img src="../assets/icons/spikespotter-128.png" alt=""><div><h3>SpikeSpotter</h3><div class="small">Find the addon behind the stutter</div></div></div>
   
   <div class="meta"><span class="tag">v1.1.1</span></div>
   <div class="links"><a class="btn gold sm" href="../spikespotter/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/spikespotter" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(240,190,90,.32)">
+</div><div class="acard reveal" style="--card:#4fb2ff">
   <div class="head"><img src="../assets/icons/procflare-128.png" alt=""><div><h3>ProcFlare</h3><div class="small">Never miss a proc</div></div></div>
   
   <div class="meta"><span class="tag">v1.2.2</span></div>
   <div class="links"><a class="btn gold sm" href="../procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(90,120,230,.32)">
+</div><div class="acard reveal" style="--card:#ff8c1a">
   <div class="head"><img src="../assets/icons/swingcast-128.png" alt=""><div><h3>SwingCast</h3><div class="small">Cast bar plus swing timer</div></div></div>
   
   <div class="meta"><span class="tag">v1.1.6</span></div>
@@ -115,8 +111,7 @@
   </section>
 
   <section class="section" id="community">
-  <div class="eyebrow">Community</div>
-  <h2 class="goldtext">Feedback, bugs and ideas</h2>
+  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
   <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
   <div class="grid3">
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
@@ -143,7 +138,7 @@
   </div>
   <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d9d7bed5"></script>
+<script src="../assets/site.js?v=d794b891"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);

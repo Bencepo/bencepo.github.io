@@ -16,44 +16,77 @@ ROOT = Path(__file__).resolve().parent.parent
 CL = ROOT / "tools" / "changelogs"
 
 ADDONS = [
-    dict(key="leveltrail", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
+    dict(key="leveltrail", accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
          tag="Leveling and farming companion",
          blurb="Formerly LevelTrail. Records every level, death, XP source, gold day and dungeon visit; paste the export into the page and see your run split by split. Farm spots and hyperspawns by level are next.",
          wago="https://addons.wago.io/addons/bonanza"),
-    dict(key="vendorfloor", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=True,
+    dict(key="vendorfloor", accent="#e0b45a", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=True,
          tag="Auction house sniper",
          blurb="Finds auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. One click to buy, collect and sell. The page shows your real profit per day and item.",
          wago="https://addons.wago.io/addons/vendorfloor"),
-    dict(key="procflare", name="ProcFlare", cf=1800929, glow="rgba(240,190,90,.32)", tool=False,
+    dict(key="procflare", accent="#4fb2ff", name="ProcFlare", cf=1800929, glow="rgba(240,190,90,.32)", tool=False,
          tag="Never miss a proc",
          blurb="A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.",
          wago="https://addons.wago.io/addons/procflare"),
-    dict(key="swingcast", name="SwingCast", cf=1800255, glow="rgba(90,120,230,.32)", tool=False,
+    dict(key="swingcast", accent="#ff8c1a", name="SwingCast", cf=1800255, glow="rgba(90,120,230,.32)", tool=False,
          tag="Cast bar plus swing timer",
          blurb="Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.",
          wago="https://addons.wago.io/addons/swingcast"),
-    dict(key="stattrim", name="StatTrim", cf=1801407, glow="rgba(110,160,240,.28)", tool=False,
+    dict(key="stattrim", accent="#1ec93c", name="StatTrim", cf=1801407, glow="rgba(110,160,240,.28)", tool=False,
          tag="A tidy character window",
          blurb="Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.",
          wago="https://addons.wago.io/addons/stattrim"),
-    dict(key="transmogsweep", name="TransmogSweep", cf=1816987, glow="rgba(163,53,238,.32)", tool=False,
+    dict(key="transmogsweep", accent="#a335ee", name="TransmogSweep", cf=1816987, glow="rgba(163,53,238,.32)", tool=False,
          tag="Collect transmogs from the auction house",
          blurb="Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.",
          wago="https://addons.wago.io/addons/transmogsweep"),
-    dict(key="trinketdock", name="TrinketDock", cf=1818466, glow="rgba(79,195,247,.30)", tool=False,
+    dict(key="trinketdock", accent="#4fc2f7", name="TrinketDock", cf=1818466, glow="rgba(79,195,247,.30)", tool=False,
          tag="A light trinket menu",
          blurb="Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.",
          wago="https://addons.wago.io/addons/trinketdock"),
-    dict(key="spikespotter", name="SpikeSpotter", cf=1818471, glow="rgba(255,138,61,.30)", tool=False,
+    dict(key="spikespotter", accent="#e5392d", name="SpikeSpotter", cf=1818471, glow="rgba(255,138,61,.30)", tool=False,
          tag="Find the addon behind the stutter",
          blurb="Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game's own addon profiler which addons used those frames and ranks them, with a copyable report.",
          wago="https://addons.wago.io/addons/spikespotter"),
-    dict(key="profcd", name="ProfCD", cf=1818860, glow="rgba(140,204,242,.30)", tool=False,
+    dict(key="profcd", accent="#1ec83c", name="ProfCD", cf=1818860, glow="rgba(140,204,242,.30)", tool=False,
          tag="Profession cooldowns at a glance",
          blurb="Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for.",
          wago="https://addons.wago.io/addons/profcd"),
 ]
 A = {a["key"]: a for a in ADDONS}
+GOLD = "#e0b45a"  # the Bencepo accent of the home page and the legal pages
+
+
+# ---------------------------------------------------------------- 2.0 menu look
+# Icons of the addons' own set (assets/ui, white, tinted by CSS) and the transforms that give
+# every page, also the hand-edited tool pages, the look of the in-game menus.
+def ic(name, base="/"):
+    return f'<span class="ic" style="--i:url({base}assets/ui/{name}.png)"></span>'
+
+
+# old feature glyphs -> icons of the set
+GLYPH_ICON = {"✦": "sparkle", "⚡": "pulse", "♫": "sound", "⚔": "sword", "◎": "target", "✕": "ban", "⚙": "gear",
+              "◈": "layers", "◧": "grid", "⧗": "hourglass", "▮": "chart", "◆": "coin", "☑": "list", "≡": "list",
+              "⇅": "move", "⛨": "key", "◩": "grid", "✓": "star", "▶": "play", "✎": "book", "⇡": "export",
+              "▢": "eye_off", "☰": "list", "⧉": "copy", "⏻": "stop", "◷": "clock", "⚗": "droplet", "⌘": "key",
+              "☠": "skull", "♛": "star", "⚒": "gavel", "⚖": "chart", "▤": "file"}
+
+# section eyebrows -> icon of their bar
+EYEBROW_ICON = [("demo", "play"), ("feature", "sparkle"), ("what you get", "sparkle"), ("the addon", "sparkle"),
+                ("in game", "eye"), ("goes well", "layers"), ("community", "users"), ("collection", "grid"),
+                ("watch", "play"), ("import", "export"), ("how they are built", "gear"), ("privacy", "key"),
+                ("legal", "file")]
+
+
+def menuize(html_):
+    def bar(m):
+        eb, title = m.group(1), m.group(2)
+        name = next((n for k, n in EYEBROW_ICON if k in eb.lower()), "star")
+        return f'<h2 class="sbar">{ic(name)}{title}</h2>'
+    html_ = re.sub(r'<div class="eyebrow">([^<]*)</div>\s*<h2 class="goldtext">(.*?)</h2>', bar, html_)
+    html_ = re.sub(r'<div class="fi">([^<]{1,2})</div>',
+                   lambda m: f'<div class="fi">{ic(GLYPH_ICON.get(m.group(1), "star"))}</div>', html_)
+    return html_
 
 # cache busting: changes whenever site.css or site.js change
 import hashlib
@@ -105,7 +138,7 @@ def latest(key):
 
 def header(active, base):
     links = "".join(
-        f'<a href="{base}{a["key"]}/"{" class=on" if a["key"] == active else ""}><img src="{base}assets/icons/{a["key"]}-64.png" alt=""><span>{a["name"]}</span></a>'
+        f'<a href="{base}{a["key"]}/" title="{a["name"]}"{" class=on" if a["key"] == active else ""}><img src="{base}assets/icons/{a["key"]}-64.png" alt=""><span>{a["name"]}</span></a>'
         for a in ADDONS)
     return f'''<header class="top"><div class="wrap">
   <a class="brand" href="{base}"><img src="{base}assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
@@ -140,7 +173,8 @@ def footer(base):
 
 
 def page(title, desc, active, base, body, extra_head="", scripts="", icon="bencepo", lang="en"):
-    return f'''<!doctype html>
+    accent = A[active]["accent"] if active in A else GOLD
+    return menuize(f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -150,12 +184,12 @@ def page(title, desc, active, base, body, extra_head="", scripts="", icon="bence
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/{icon}-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="{base}assets/icons/{icon}-64.png">
 <link rel="stylesheet" href="{base}assets/site.css?v={ASSET_V}">
 {extra_head}
 </head>
-<body>
+<body style="--accent:{accent}">
 <!--@header-->{header(active, base)}<!--/@header-->
 {body}
 <!--@footer-->{footer(base)}<!--/@footer-->
@@ -163,12 +197,30 @@ def page(title, desc, active, base, body, extra_head="", scripts="", icon="bence
 {scripts}
 </body>
 </html>
-'''
+''')
 
 
 def dl_buttons(a):
     return (f'<a class="btn primary" href="{cf_url(a)}" target="_blank" rel="noopener">Download on CurseForge</a>'
             f'<a class="btn" href="{a["wago"]}" target="_blank" rel="noopener">Wago</a>')
+
+
+def crest(a, base, tiles=None, sub=None):
+    """The crest header of the menus: round buttons, logo with glow, Cinzel name, divider, tiles."""
+    repo = a["name"]
+    tiles = tiles or [(cf_url(a), "download", "CurseForge", True), (a["wago"], "download", "Wago", False),
+                      ("#demo", "play", "Live demo", False)]
+    t = "".join(f'<a class="tile{" primary" if p else ""}" href="{h}"{"" if h.startswith("#") else " target=_blank rel=noopener"}>'
+                f'{ic(i, base)}{esc(l)}</a>' for h, i, l, p in tiles)
+    return f'''<section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/{repo}/issues/new/choose" target="_blank" rel="noopener" title="Report a bug">{ic("bug", base)}</a><a class="rbtn" href="{PAYPAL}" target="_blank" rel="noopener" title="Support on Ko-fi">{ic("kofi", base)}</a><a class="rbtn" href="{base}" title="All addons">{ic("compass", base)}</a></div>
+    <img class="crest-logo" src="{base}assets/icons/{a["key"]}-256.png" alt="{a["name"]}">
+    <h1>{a["name"]}</h1>
+    <div class="crest-sub">{esc(sub or a["tag"])} · v{esc(latest(a["key"]))}</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">{esc(a["blurb"])}</p>
+    <div class="tiles">{t}</div>
+  </section>'''
 
 
 def feats(items):
@@ -196,7 +248,7 @@ TOOL_GOES = {
 def card(a, base, compact=False):
     video = "" if compact or a["key"] not in VIDEOS else f'<a class="btn sm ghost" href="{VIDEOS[a["key"]]}" target="_blank" rel="noopener">▶ Video</a>'
     open_btn = f'<a class="btn gold sm" href="{base}{a["key"]}/">{"Open the page" if a["tool"] else "Details & demo"}</a>'
-    return f'''<div class="acard reveal" style="--glow:{a["glow"]}">
+    return f'''<div class="acard reveal" style="--card:{a["accent"]}">
   <div class="head"><img src="{base}assets/icons/{a["key"]}-128.png" alt=""><div><h3>{a["name"]}</h3><div class="small">{esc(a["tag"])}</div></div></div>
   {"" if compact else f'<p>{esc(a["blurb"])}</p>'}
   <div class="meta"><span class="tag">v{esc(latest(a["key"]))}</span></div>
@@ -363,15 +415,7 @@ def showcase(key, demo_html, demo_css, demo_js, features, settings, extra_sectio
     a, base = A[key], "../"
     body = f'''<main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="{base}assets/icons/{key}-256.png" alt="{a["name"]}">
-    <div>
-      <div class="eyebrow">{esc(a["tag"])} · v{esc(latest(key))}</div>
-      <h1 class="goldtext">{a["name"]}</h1>
-      <p class="lead">{esc(a["blurb"])}</p>
-      <div class="ctas">{dl_buttons(a)}<a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
-  </section>
+  {crest(a, base)}
 
   <section class="section" id="demo">
     <div class="eyebrow">Live demo</div>
@@ -1130,7 +1174,9 @@ def build():
         s = re.sub(r"<!--@version-->.*?<!--/@version-->", lambda m: f"<!--@version-->v{latest(key)}<!--/@version-->", s, flags=re.S)
         s = re.sub(r"<!--@goes-->.*?<!--/@goes-->", lambda m: f"<!--@goes-->{goes_with(TOOL_GOES[key], '../')}<!--/@goes-->", s, flags=re.S)
         s = re.sub(r"<!--@community-->.*?<!--/@community-->", lambda m: f"<!--@community-->{community('../')}<!--/@community-->", s, flags=re.S)
-        p.write_text(s, encoding="utf-8")
+        s = re.sub(r"<body[^>]*>", f'<body style="--accent:{A[key]["accent"]}">', s, count=1)
+        s = s.replace('<meta name="theme-color" content="#0b0a09">', '<meta name="theme-color" content="#110e0b">')
+        p.write_text(menuize(s), encoding="utf-8")
     print("built")
 
 

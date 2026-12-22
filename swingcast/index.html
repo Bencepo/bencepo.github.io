@@ -8,9 +8,9 @@
 <meta property="og:title" content="SwingCast · Cast bar plus swing timer · WoW Forever addon">
 <meta property="og:description" content="Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/swingcast-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/swingcast-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d9d7bed5">
+<link rel="stylesheet" href="../assets/site.css?v=d794b891">
 <style>
 .scstage{height:300px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,#1d2433 0%,#0d1018 55%,#07080b 80%)}
 .scwrap{width:min(560px,88%)}
@@ -27,28 +27,27 @@
 .scswing span{position:absolute;right:0;top:12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 </style>
 </head>
-<body>
+<body style="--accent:#ff8c1a">
 <!--@header--><header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" class=on><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast" class=on><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
   <div class="spacer"></div>
   <a class="btn sm" href="../#import">Import export</a>
 </div></header><!--/@header-->
 <main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="../assets/icons/swingcast-256.png" alt="SwingCast">
-    <div>
-      <div class="eyebrow">Cast bar plus swing timer · v1.1.6</div>
-      <h1 class="goldtext">SwingCast</h1>
-      <p class="lead">Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.</p>
-      <div class="ctas"><a class="btn primary" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
+  <section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/SwingCast/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
+    <img class="crest-logo" src="../assets/icons/swingcast-256.png" alt="SwingCast">
+    <h1>SwingCast</h1>
+    <div class="crest-sub">Cast bar plus swing timer · v1.1.6</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.</p>
+    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/swingcast" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/swingcast" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
   </section>
 
   <section class="section" id="demo">
-    <div class="eyebrow">Live demo</div>
-    <h2 class="goldtext">See it in action</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     
 <div class="panel" style="padding:0;overflow:hidden">
@@ -73,14 +72,12 @@
   </section>
 
   <section class="section" id="features">
-    <div class="eyebrow">Features</div>
-    <h2 class="goldtext">What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi">◧</div><b>Spell icon</b><span>Inside the cast bar at its left end, or left of it, so you see what you are casting at a glance.</span></div><div class="feat reveal"><div class="fi">⧗</div><b>Remaining cast time</b><span>Counted down right on the bar.</span></div><div class="feat reveal"><div class="fi">▮</div><b>Latency zone</b><span>Red end of the bar: once the bar reaches it, the next spell can be pressed.</span></div><div class="feat reveal"><div class="fi">⚔</div><b>Swing timer</b><span>A thin strip right under the cast bar, with the seconds to the next swing. It follows your attack speed: forms, haste buffs and slows count, also mid-swing.</span></div><div class="feat reveal"><div class="fi">◆</div><b>Queued swing</b><span>Orange while Maul, Heroic Strike or Raptor Strike is queued, blue for Cleave.</span></div><div class="feat reveal"><div class="fi">⚙</div><b>Your look</b><span>Height, font, font size and every colour, with the game&#x27;s colour picker.</span></div></div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
+    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/grid.png)"></span></div><b>Spell icon</b><span>Inside the cast bar at its left end, or left of it, so you see what you are casting at a glance.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/hourglass.png)"></span></div><b>Remaining cast time</b><span>Counted down right on the bar.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/chart.png)"></span></div><b>Latency zone</b><span>Red end of the bar: once the bar reaches it, the next spell can be pressed.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sword.png)"></span></div><b>Swing timer</b><span>A thin strip right under the cast bar, with the seconds to the next swing. It follows your attack speed: forms, haste buffs and slows count, also mid-swing.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/coin.png)"></span></div><b>Queued swing</b><span>Orange while Maul, Heroic Strike or Raptor Strike is queued, blue for Cleave.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span></div><b>Your look</b><span>Height, font, font size and every colour, with the game&#x27;s colour picker.</span></div></div>
   </section>
 
   <section class="section" id="ingame">
-    <div class="eyebrow">In game</div>
-    <h2 class="goldtext">How it looks in WoW Forever</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/eye.png)"></span>How it looks in WoW Forever</h2>
     <p class="lead">A real screenshot: the settings window and the swing strip under the cast bar, shown as a preview while the window is open.</p>
     <div class="panel reveal" style="padding:10px;max-width:917px"><img src="../media/swingcast/ingame.jpg" alt="SwingCast in WoW Forever" loading="lazy" style="width:100%;display:block;border-radius:8px"></div>
   </section><section class="section"><div class="note"><b style="color:var(--gold2)">How it works.</b> The strip times each swing from the game's own swing event (main hand, off hand, ranged), so Forever's swing timer option is not needed. The off-hand strip shows only with a weapon in the off hand. If the strip ever fails, it switches itself off and the built-in bar comes back.</div></section>
@@ -93,19 +90,18 @@
   </section>
 
   <section class="section">
-    <div class="eyebrow">Goes well with</div>
-    <h2 class="goldtext">More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--glow:rgba(240,190,90,.32)">
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
+    <div class="addons"><div class="acard reveal" style="--card:#4fb2ff">
   <div class="head"><img src="../assets/icons/procflare-128.png" alt=""><div><h3>ProcFlare</h3><div class="small">Never miss a proc</div></div></div>
   
   <div class="meta"><span class="tag">v1.2.2</span></div>
   <div class="links"><a class="btn gold sm" href="../procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(110,160,240,.28)">
+</div><div class="acard reveal" style="--card:#1ec93c">
   <div class="head"><img src="../assets/icons/stattrim-128.png" alt=""><div><h3>StatTrim</h3><div class="small">A tidy character window</div></div></div>
   
   <div class="meta"><span class="tag">v1.3.1</span></div>
   <div class="links"><a class="btn gold sm" href="../stattrim/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(95,211,154,.28)">
+</div><div class="acard reveal" style="--card:#7fbf3f">
   <div class="head"><img src="../assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
   
   <div class="meta"><span class="tag">v1.6.0</span></div>
@@ -114,8 +110,7 @@
   </section>
 
   <section class="section" id="community">
-  <div class="eyebrow">Community</div>
-  <h2 class="goldtext">Feedback, bugs and ideas</h2>
+  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
   <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
   <div class="grid3">
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
@@ -142,7 +137,7 @@
   </div>
   <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d9d7bed5"></script>
+<script src="../assets/site.js?v=d794b891"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);

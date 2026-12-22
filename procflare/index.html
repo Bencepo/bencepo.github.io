@@ -8,9 +8,9 @@
 <meta property="og:title" content="ProcFlare · Never miss a proc · WoW Forever addon">
 <meta property="og:description" content="A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/procflare-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/procflare-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d9d7bed5">
+<link rel="stylesheet" href="../assets/site.css?v=d794b891">
 <style>
 .pfgrid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
 @media(max-width:900px){.pfgrid{grid-template-columns:1fr}}
@@ -52,28 +52,27 @@
 .wslide b{color:#fff;font-weight:400;font-size:13px;width:28px;text-align:right}
 </style>
 </head>
-<body>
+<body style="--accent:#4fb2ff">
 <!--@header--><header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" class=on><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare" class=on><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
   <div class="spacer"></div>
   <a class="btn sm" href="../#import">Import export</a>
 </div></header><!--/@header-->
 <main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="../assets/icons/procflare-256.png" alt="ProcFlare">
-    <div>
-      <div class="eyebrow">Never miss a proc · v1.2.2</div>
-      <h1 class="goldtext">ProcFlare</h1>
-      <p class="lead">A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.</p>
-      <div class="ctas"><a class="btn primary" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
+  <section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/ProcFlare/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
+    <img class="crest-logo" src="../assets/icons/procflare-256.png" alt="ProcFlare">
+    <h1>ProcFlare</h1>
+    <div class="crest-sub">Never miss a proc · v1.2.2</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.</p>
+    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/procflare" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/procflare" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
   </section>
 
   <section class="section" id="demo">
-    <div class="eyebrow">Live demo</div>
-    <h2 class="goldtext">See it in action</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     
 <div class="pfgrid">
@@ -106,14 +105,12 @@
   </section>
 
   <section class="section" id="features">
-    <div class="eyebrow">Features</div>
-    <h2 class="goldtext">What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi">✦</div><b>Clearcasting you cannot miss</b><span>Big pulsing icon above your character while the buff is up, with the seconds left, a sound and a short flash at the screen edges. Omen of Clarity, Arcane Concentration and Elemental Focus, and Shadow Trance from Nightfall for warlocks.</span></div><div class="feat reveal"><div class="fi">⚡</div><b>Reactive abilities</b><span>Overpower and Revenge (warrior), Riposte (rogue), Mongoose Bite and Counterattack (hunter) show for the few seconds after a dodge, parry or block opens them. Only your class&#x27;s ones.</span></div><div class="feat reveal"><div class="fi">♫</div><b>Sound packs of its own</b><span><b>Melee</b>: war drums, war horn, axe clash, beast roar. <b>Caster</b>: arcane surge, mana burst, frost shatter, fire burst. Picked from your class, with volume and sound channel.</span></div><div class="feat reveal"><div class="fi">⚔</div><b>Weapon, trinket and talent procs</b><span>Small icons with a countdown and a softer sound. Crusader, trinkets and talent procs are picked up on their own, nothing to set up.</span></div><div class="feat reveal"><div class="fi">◎</div><b>Procs on your target</b><span>Debuffs your weapon or talents put on your target, such as Icy Chill or Spell Vulnerability.</span></div><div class="feat reveal"><div class="fi">✕</div><b>Mute what you do not need</b><span>In move mode your recent procs are shown: right-click one to mute or unmute it.</span></div><div class="feat reveal"><div class="fi">⚙</div><b>Works in combat</b><span>Forever hides buff details in combat. ProcFlare still finds Clearcasting by spell, by the game&#x27;s own proc glow or by your abilities becoming free or instant, and asks for your class&#x27;s known procs (Flurry, Enrage, Vengeance, Nature&#x27;s Grace and more) by spell.</span></div><div class="feat reveal"><div class="fi">◈</div><b>Light</b><span>Classes without Clearcasting do not rescan their buffs on every resource change; with Clearcasting at most five times a second.</span></div></div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
+    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span></div><b>Clearcasting you cannot miss</b><span>Big pulsing icon above your character while the buff is up, with the seconds left, a sound and a short flash at the screen edges. Omen of Clarity, Arcane Concentration and Elemental Focus, and Shadow Trance from Nightfall for warlocks.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/pulse.png)"></span></div><b>Reactive abilities</b><span>Overpower and Revenge (warrior), Riposte (rogue), Mongoose Bite and Counterattack (hunter) show for the few seconds after a dodge, parry or block opens them. Only your class&#x27;s ones.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sound.png)"></span></div><b>Sound packs of its own</b><span><b>Melee</b>: war drums, war horn, axe clash, beast roar. <b>Caster</b>: arcane surge, mana burst, frost shatter, fire burst. Picked from your class, with volume and sound channel.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sword.png)"></span></div><b>Weapon, trinket and talent procs</b><span>Small icons with a countdown and a softer sound. Crusader, trinkets and talent procs are picked up on their own, nothing to set up.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/target.png)"></span></div><b>Procs on your target</b><span>Debuffs your weapon or talents put on your target, such as Icy Chill or Spell Vulnerability.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/ban.png)"></span></div><b>Mute what you do not need</b><span>In move mode your recent procs are shown: right-click one to mute or unmute it.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span></div><b>Works in combat</b><span>Forever hides buff details in combat. ProcFlare still finds Clearcasting by spell, by the game&#x27;s own proc glow or by your abilities becoming free or instant, and asks for your class&#x27;s known procs (Flurry, Enrage, Vengeance, Nature&#x27;s Grace and more) by spell.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span></div><b>Light</b><span>Classes without Clearcasting do not rescan their buffs on every resource change; with Clearcasting at most five times a second.</span></div></div>
   </section>
 
   <section class="section" id="ingame">
-    <div class="eyebrow">In game</div>
-    <h2 class="goldtext">How it looks in WoW Forever</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/eye.png)"></span>How it looks in WoW Forever</h2>
     <p class="lead">A real screenshot: the Clearcasting alert above the character, proc icons with their countdowns, and the settings window.</p>
     <div class="panel reveal" style="padding:10px;max-width:942px"><img src="../media/procflare/ingame.jpg" alt="ProcFlare in WoW Forever" loading="lazy" style="width:100%;display:block;border-radius:8px"></div>
   </section><section class="section"><div class="note"><b style="color:var(--gold2)">Limits.</b> Procs that only deal damage (Fiery Weapon, Lifestealing) or grant an extra attack (Hand of Justice, Windfury) cannot be shown: Forever keeps the combat log from addons. In restricted content (some boss encounters, battlegrounds) only Clearcasting is shown.</div></section>
@@ -126,19 +123,18 @@
   </section>
 
   <section class="section">
-    <div class="eyebrow">Goes well with</div>
-    <h2 class="goldtext">More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--glow:rgba(90,120,230,.32)">
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
+    <div class="addons"><div class="acard reveal" style="--card:#ff8c1a">
   <div class="head"><img src="../assets/icons/swingcast-128.png" alt=""><div><h3>SwingCast</h3><div class="small">Cast bar plus swing timer</div></div></div>
   
   <div class="meta"><span class="tag">v1.1.6</span></div>
   <div class="links"><a class="btn gold sm" href="../swingcast/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(110,160,240,.28)">
+</div><div class="acard reveal" style="--card:#1ec93c">
   <div class="head"><img src="../assets/icons/stattrim-128.png" alt=""><div><h3>StatTrim</h3><div class="small">A tidy character window</div></div></div>
   
   <div class="meta"><span class="tag">v1.3.1</span></div>
   <div class="links"><a class="btn gold sm" href="../stattrim/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(95,211,154,.28)">
+</div><div class="acard reveal" style="--card:#7fbf3f">
   <div class="head"><img src="../assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
   
   <div class="meta"><span class="tag">v1.6.0</span></div>
@@ -147,8 +143,7 @@
   </section>
 
   <section class="section" id="community">
-  <div class="eyebrow">Community</div>
-  <h2 class="goldtext">Feedback, bugs and ideas</h2>
+  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
   <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
   <div class="grid3">
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
@@ -175,7 +170,7 @@
   </div>
   <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d9d7bed5"></script>
+<script src="../assets/site.js?v=d794b891"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);

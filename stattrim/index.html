@@ -8,9 +8,9 @@
 <meta property="og:title" content="StatTrim · A tidy character window · WoW Forever addon">
 <meta property="og:description" content="Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/stattrim-256.png">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/stattrim-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d9d7bed5">
+<link rel="stylesheet" href="../assets/site.css?v=d794b891">
 <style>
 .stpanel{background:rgba(0,0,0,.55);border:1px solid #4a3d26;border-radius:6px;padding:6px 8px;font-size:13px}
 .stcat{margin:6px 0 2px}
@@ -25,28 +25,27 @@
 .hidenm>.h .t{display:none}.edit .hidenm>.h .t{display:inline;opacity:.4}
 </style>
 </head>
-<body>
+<body style="--accent:#1ec93c">
 <!--@header--><header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" class=on><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
+  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim" class=on><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD"><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
   <div class="spacer"></div>
   <a class="btn sm" href="../#import">Import export</a>
 </div></header><!--/@header-->
 <main>
 <div class="wrap">
-  <section class="hero addonhero">
-    <img class="heroicon" src="../assets/icons/stattrim-256.png" alt="StatTrim">
-    <div>
-      <div class="eyebrow">A tidy character window · v1.3.1</div>
-      <h1 class="goldtext">StatTrim</h1>
-      <p class="lead">Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.</p>
-      <div class="ctas"><a class="btn primary" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
-    </div>
+  <section class="crest">
+    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/StatTrim/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
+    <img class="crest-logo" src="../assets/icons/stattrim-256.png" alt="StatTrim">
+    <h1>StatTrim</h1>
+    <div class="crest-sub">A tidy character window · v1.3.1</div>
+    <div class="crest-div"><i></i></div>
+    <p class="lead">Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.</p>
+    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/stattrim" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/stattrim" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
   </section>
 
   <section class="section" id="demo">
-    <div class="eyebrow">Live demo</div>
-    <h2 class="goldtext">See it in action</h2>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     
 <div class="grid2">
@@ -64,9 +63,8 @@
   </section>
 
   <section class="section" id="features">
-    <div class="eyebrow">Features</div>
-    <h2 class="goldtext">What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi">☑</div><b>Hide categories or stats</b><span>A checkbox on every row, right in the character window.</span></div><div class="feat reveal"><div class="fi">≡</div><b>Merge categories</b><span>Hide only a category&#x27;s name: its stats join the category above, for one compact list.</span></div><div class="feat reveal"><div class="fi">⇅</div><b>Reorder</b><span>Move categories and stats up and down with arrows.</span></div><div class="feat reveal"><div class="fi">⚙</div><b>Edit in place</b><span>Gear icon above the stats panel. Rows you turned off stay faded until you leave edit mode.</span></div><div class="feat reveal"><div class="fi">⛨</div><b>Safe in combat</b><span>StatTrim never touches Blizzard&#x27;s stat list, it only moves and fades the finished rows.</span></div><div class="feat reveal"><div class="fi">◈</div><b>Does nothing when idle</b><span>Without hidden or moved stats StatTrim does no work at all.</span></div></div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
+    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/list.png)"></span></div><b>Hide categories or stats</b><span>A checkbox on every row, right in the character window.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/list.png)"></span></div><b>Merge categories</b><span>Hide only a category&#x27;s name: its stats join the category above, for one compact list.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/move.png)"></span></div><b>Reorder</b><span>Move categories and stats up and down with arrows.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span></div><b>Edit in place</b><span>Gear icon above the stats panel. Rows you turned off stay faded until you leave edit mode.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/key.png)"></span></div><b>Safe in combat</b><span>StatTrim never touches Blizzard&#x27;s stat list, it only moves and fades the finished rows.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span></div><b>Does nothing when idle</b><span>Without hidden or moved stats StatTrim does no work at all.</span></div></div>
   </section>
 
   
@@ -79,19 +77,18 @@
   </section>
 
   <section class="section">
-    <div class="eyebrow">Goes well with</div>
-    <h2 class="goldtext">More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--glow:rgba(90,120,230,.32)">
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
+    <div class="addons"><div class="acard reveal" style="--card:#ff8c1a">
   <div class="head"><img src="../assets/icons/swingcast-128.png" alt=""><div><h3>SwingCast</h3><div class="small">Cast bar plus swing timer</div></div></div>
   
   <div class="meta"><span class="tag">v1.1.6</span></div>
   <div class="links"><a class="btn gold sm" href="../swingcast/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(240,190,90,.32)">
+</div><div class="acard reveal" style="--card:#4fb2ff">
   <div class="head"><img src="../assets/icons/procflare-128.png" alt=""><div><h3>ProcFlare</h3><div class="small">Never miss a proc</div></div></div>
   
   <div class="meta"><span class="tag">v1.2.2</span></div>
   <div class="links"><a class="btn gold sm" href="../procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--glow:rgba(95,211,154,.28)">
+</div><div class="acard reveal" style="--card:#7fbf3f">
   <div class="head"><img src="../assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
   
   <div class="meta"><span class="tag">v1.6.0</span></div>
@@ -100,8 +97,7 @@
   </section>
 
   <section class="section" id="community">
-  <div class="eyebrow">Community</div>
-  <h2 class="goldtext">Feedback, bugs and ideas</h2>
+  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
   <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
   <div class="grid3">
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
@@ -128,7 +124,7 @@
   </div>
   <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d9d7bed5"></script>
+<script src="../assets/site.js?v=d794b891"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
