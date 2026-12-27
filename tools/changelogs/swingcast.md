@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.0.0
+
+SwingCast 2.0: a new look for the cast bar, the swing strip and the settings, a latency zone on the swing strip, strip presets, Edit Mode with snapping, and many fixes.
+
+### New
+
+- Latency zone on the swing strip: the end of the strip shows your latency, so you see how early you can start a cast before the swing. On the ranged strip it also includes the wind-up of Auto Shot and wands (shorter with ranged haste): stop moving once the strip reaches it. On by default.
+- The latency zone uses your world latency, which is what delays casts and swings.
+- Strip presets: Compact, Standard, Large and Detached set width, height, font size, seconds and attach in one go (Strip look > Size, the Edit Mode panel or /swc preset).
+- Edit Mode: the strip snaps to the grid and to other frames, and a click on it opens a panel with preset, width and height. Dragging after /swc unlock snaps too when Snap is on.
+- Settings in tabs: Bars, Strip look and Look, with Export and Import at the bottom.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Accent colour of your own (Look tab).
+- Short commands: /sc, /swc menu, /swc settings.
+
+### Look
+
+- Cast bar and swing strip in a new flat look: dark background, thin frame, the cast bar coloured by the kind of cast. Style "Blizzard (game look)" keeps the game's cast bar.
+- New settings window in SwingCast orange (styles Logo, Slate, Graphite), with tiles, icons and switches. No text is cut off any more.
+- Colour picker in the look of the settings window, with presets and a hex field.
+
+### Fixes
+
+- The swing strip keeps its place after logging in, also with a different screen size or UI scale, and sits under the cast bar from the start instead of jumping there with the first cast.
+- The strip under the cast bar starts below the spell name, so neither covers the other.
+- No more taint: opening SwingCast from the game's options no longer closes them, and the game's popups and Escape menu stay untouched (no more blocked actions).
+- The spell icon no longer vanishes from a running cast when you change icon settings or leave Edit Mode.
+- The strip preview (right-click on the minimap button, /swc test) runs its full 8 seconds.
+- Opening Edit Mode while the strip is unlocked no longer shows two labels on top of each other.
+- The "Hide built-in swing bars" option is gone: SwingCast no longer changes the game's frames. If you switched on the game's own "Swing Timer" option, switch it off again (Esc > Options, search "Swing Timer").
+
 ## 1.1.6
 
 - Code cleanup, no change in behaviour.

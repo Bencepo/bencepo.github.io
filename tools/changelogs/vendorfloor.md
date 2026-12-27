@@ -1,5 +1,91 @@
 # Changelog
 
+## 2.0.0
+
+VendorFloor 2.0: VendorFloor becomes a full auction house addon. Three sides, Buy, Profit and Sell, a Waylaid tab with a goal planner, shopping lists, price history, statistics, cheapest bag items, a new look, and many fixes.
+
+### Buy
+
+- The Buy side is the auction house itself: the game's categories, a search box with suggestions, the game's filters (level, usable, exact match, rarity), and results with what is on sale, the usual price and the cheapest price. Click an item for its auctions, cheapest first. A fresh install opens here.
+- Buying: one auction per click, or stackable goods by amount ("Buy 5 for 12g 40s"). A question comes only when the price is far over the usual price.
+- Search history: every search with its filters; click to run it again.
+- Shopping lists: named lists of search terms with price limit, level, quality and quantity. Search a whole list in one go; import and export as text.
+- Price history: a chart of the last 21 days and a table of the days.
+- Waylaid: Waylaid Crates, Craftsman's Writs and a Goal planner. Every crate and writ with what it asks for and gives, the cost per Merchant's Favor or per reputation, and the net cost after cashback and coin pouches. The planner finds the cheapest way to an amount of favor or a reputation rank, takes each writ once, groups the turn-ins into a short route and buys the materials one click at a time. Legacy talents count. Replaces WaylaidCost.
+
+### Profit
+
+- The former Buy side (Vendor, Disenchant, Market Flips, Crafting, Watchlist) with Scan, Full scan and Continuous.
+- Big finds at once: a vendor find with a large profit is checked first and shown the moment it is confirmed, with sound, ready for your click.
+- Full scan button in the header with its progress; it updates prices, weapon DPS and Waylaid prices.
+- Market Flips are stricter: the whole listing is looked at, falling markets are followed, thin listings are skipped, and only as many units as sell in a few days are bought. New settings for the minimum days, auctions and the market value window (thanks, BKMorpheus). "Check an item" checks one item on demand.
+- Disenchant finds are valued more carefully: their own margin, materials at what they really sell for, deposits counted, at most 5 of an item until you know its results.
+- Crafting: click a recipe to choose how many to craft; compare buying the product ready-made with crafting it, then buy the missing reagents one after the other. Ignore recipes with a right-click.
+- Crafting info in the game's profession window: what the reagents cost, the profit, and a Search button. Merchant reagents show whether the auction house or the merchant is cheaper.
+- Profit column in two: per unit and net (thanks, user_ca09ncaifdyo4ji5). New "Minimum net profit" filter.
+
+### Sell
+
+- Sell tab: everything in your bags the auction house takes, your flips first. Click to search the current low, then post with one click; on WoW Forever the newest auction at the lowest price sells first, so no undercut is needed. Below your break-even or floor an item is held. Flips and crafts remember the price you counted with. "Post next" goes on to the next item.
+- Your auctions: your running auctions with the lowest price of others; undercut ones in red. "Check for undercuts", then cancel them one click each. A summary bar shows what is on sale and what is in the mail.
+- Statistics: today, week, month or all; net profit, sold, bought, margin per flip, profit per day and your five best items.
+- Cheapest bag items: for full bags, your stacks cheapest first by vendor, auction or disenchant value, with Sell, Delete and Ignore. "Inventory is full" names your cheapest stack in chat.
+- The "Sell purchases" button at merchants can be switched off (thanks, BKMorpheus).
+
+### General
+
+- Item tooltips: Vendor, Auction (the latest price with its age) and Disenchant, each switchable.
+- Settings in tabs: General, Buying, Profit, Selling, Flips, Alerts, Prices and Look, long tabs in pages, with Export and Import at the bottom.
+- Menu and settings in one window. Buy with one key: set the "Buy next find" key or create a buy macro.
+- Choose the sounds for finds, watchlist finds and the ready cue, including SharedMedia sounds.
+- Choose the side and page VendorFloor opens on.
+- Import Auctionator's price history once, so Market Flips keep their days without Auctionator.
+- Other addons (TransmogSweep, Bonanza, ProfCD) use VendorFloor's full scan and prices.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Window look: opacity, background colour (or none) and an accent colour of your own.
+- Commands: /vf shows or hides VendorFloor at the auction house, /vf menu opens the menu.
+
+### Look
+
+- Every window in VendorFloor gold (styles Logo, Slate, Graphite, Copper; "Auction house (Blizzard)" keeps the game's look): its own header with the logo, the sides as a switch, symbols on the buttons.
+- Amounts always in gold, silver and copper colours, with at most one small arrow: green up for cheaper than usual or a profit, red down for more expensive or a loss.
+- Drag the header (or the game's title bar) to move the whole auction house; right-click the header puts it back.
+- The disenchant basket appears in Edit Mode and snaps.
+- No text is cut off any more.
+
+### Translations
+
+- German and Russian are complete for 2.0. Thanks, Nafancheg, for the Russian translation.
+
+### Fixes
+
+- No more taint: the game's popups and Escape menu stay untouched (no more blocked actions).
+- No more short stutters while the auction house loads item data or after crafting.
+- Prices of items that do not stack are no longer divided by the number of auctions.
+- One price per item: duplicate price records are merged once after the update.
+- Crafting costs and profits add up, on one price basis, with a breakdown in the tooltip. Merchant prices are read on WoW Forever again.
+- Sell tab: prices in copper instead of whole silver; items worth only the vendor price say "Vendor it".
+- Your auctions: cancelling is fast, "In the mail" counts each sale once, no empty names.
+- Several auctions of an item at the same price can be bought one after the other.
+- Auctions are posted for 2 hours by default (lowest deposit).
+- The window opened from the profession window closes with its X and Esc.
+- Waylaid: costs name their source, and the planner no longer makes the game stutter.
+
+## 1.9.0
+
+- Market Flips use Auctionator's price history. With "Prices from Auctionator" on, VendorFloor reads the lowest price of each day Auctionator scanned and takes the median of the last 14 days as the market value, from 3 days on. If you have scanned with Auctionator for weeks, Market Flips work from the first visit with that history, not just with the price of a single scan. VendorFloor uses whichever history covers more days, its own or Auctionator's (a tie keeps its own); the tooltip of a flip says which one and how many days. Disenchant materials and the crafting tab still use Auctionator's latest price. Gear is still left out. Thanks, BKMorpheus.
+- Russian and German: the new texts are translated.
+- Russian: the texts for the price sharing status line, the neutral and faction auction house and the buy summaries are translated; the Russian translation is complete again. Thanks, Nafancheg (#66).
+
+## 1.8.0
+
+- New: the line under the list shows how many VendorFloor players of your faction share prices right now ("Sharing prices: 4 players online"). Its tooltip adds the players of the last 7 days; with sharing off it says so and a click opens the settings.
+- Fixed: Blinding Powder was listed as a vendor find, although merchants refuse it. VendorFloor now knows it in advance. Thanks, Warclak (#65).
+- New: items a merchant refused are shared with price sharing in game. When two VendorFloor players of your faction had an item refused, it is no longer listed as a vendor find for anyone, before you buy it. Only the item is sent, as with prices. Thanks, Warclak (#65).
+- Statistics: watchlist purchases and Market Flips now count. Menu > Statistics and the ledger tooltip show their buys and spending next to the disenchant purchases, apart from the vendor profit (watchlist items are yours to keep and are never sold to a merchant). Counting starts with this update; earlier watchlist purchases were not recorded. Thanks, Norajs-code (#64).
+
 ## 1.7.0
 
 - New: prices from Auctionator. With Auctionator installed, VendorFloor uses its latest auction prices (at most 3 days old) for items it has no prices of its own for yet: Market Flips show from the first day instead of after 3 days of history, and disenchant materials and the crafting tab get values without a VendorFloor scan. VendorFloor's own prices always come first; gear is left out, because Auctionator's item price does not tell item levels apart. Settings > Community prices > "Prices from Auctionator" switches it off. Thanks, Knightlife66 (#62).

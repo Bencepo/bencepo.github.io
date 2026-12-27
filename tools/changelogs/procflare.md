@@ -1,5 +1,48 @@
 # Changelog
 
+## 2.0.0
+
+ProcFlare 2.0: a consumables bar with warnings and a potion rotation, Rebuff for every class, settings per proc, a new look for the alerts and the settings, and fixes for taint and the rebuff icon.
+
+### New
+
+- Consumables bar (off by default): one button per kind of consumable (food, water, buff food, healing and mana potions, Healthstone, runes, other and protection potions, flask, elixir, Juju, scroll, bandage, weapon oil or stone, explosive, quest item, Hearthstone) and up to four slots of your own. Each shows the best usable item in your bags for your role, with count, cooldown and buff time left. A key binding per button.
+- Picker: right-click a bar button for the items of that kind, with what they do and for how long. A click pins one to the button; "Auto best" goes back to the automatic choice.
+- Potion rotation: the Other potion, Protection potion and Elixir buttons step through your buff potions, strongest first, and skip those whose buff (or a stronger one of the same kind) is up or that are on cooldown. One switch per kind; a pinned item stops the rotation.
+- Consumables warnings: in dungeons and raids and after a ready check, the buttons for a missing flask, elixir, Well Fed food, chili, drink or weapon oil glow, following WoW Forever's stacking rules for your role. With none in your bags the button shows greyed out, so you know what to buy. Buffs about to run out get a red edge, low potions and reagents a red count.
+- Ready check alert (off by default): one large line names what your role is missing, with a sound of your choice.
+- Bar layout: direction, buttons per row, size, spacing, colours, opacity in and out of combat, and when it shows (always, in or out of combat, in dungeons and raids, in a group). Dropped next to your action buttons with Snap on, it lines up with them exactly.
+- Consumables profiles: every character has its own; share one between characters, or export and import it as a line of text.
+- Rebuff for every class: paladin blessings, auras and Righteous Fury, druid Thorns on your tanks, priest Fear Ward, mage armors, warlock Soul Link and weapon stones, shaman weapon imbues (pick which one), hunter aspects and rogue poisons. In groups paladins give every player a fitting blessing. Durations follow WoW Forever.
+- Settings per proc: each proc you have seen can get its own sound, icon size and the big pulsing icon.
+- Your own sounds: sounds of SharedMedia addons appear in the sound lists.
+- Edit Mode: proc icons, rebuff icon, proc counter and consumables bar appear in the game's Edit Mode and snap to its grid and to other frames. "Move icons" snaps the same way.
+- New characters: ProcFlare offers to copy the consumables settings and imbue choice from another character.
+- Settings in tabs: Alerts, Procs, Rebuff, Consumables and Look, long tabs in pages, Export and Import at the bottom.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Window look: opacity, background colour (or none) and an accent colour of your own.
+- Short commands: /pf, /pfl menu, /pfl settings.
+
+### Look
+
+- Alerts in a new look: a soft glow and the name on the big proc icon, thin frames on dark backgrounds for the small icons and the rebuff icon. Style "Blizzard (game look)" keeps the old look.
+- New settings window in ProcFlare blue (styles Logo, Slate, Graphite), with tiles, icons and switches. No text is cut off any more.
+- Classes without a Clearcasting-like proc no longer see the Clearcasting options.
+- Changing the alert size keeps the proc icons centred on their spot.
+
+### Fixes
+
+- No more taint: opening ProcFlare from the game's options no longer closes them, and the game's popups and Escape menu stay untouched (no more blocked actions).
+- Less CPU: Rebuff checks the group at most twice a second in raids and battlegrounds, and the consumables bar no longer causes short stutters while spell data loads.
+- Items used on a target or that place an object (Really Sticky Glue, Basic Campfire Kit) no longer count as potions.
+- The rebuff icon and the bar buttons react to the mouse on the whole icon, also on top of action bars.
+- The rebuff icon stays where you drop it at any size, comes back after a /reload in combat, and no longer causes a Lua error when the game hides who cast a blessing.
+- In "Move icons" the big icon no longer disappears, and the tile follows /pfl move.
+- "Procs on the target" no longer alerts at once for debuffs already on the target.
+- Copying settings to a new character no longer writes into the other character's profile.
+
 ## 1.2.2
 
 - Rebuff: less work out of combat (buff changes of nameplates and other non-group units are ignored, known spell ranks are cached) and code cleanup without behaviour changes.

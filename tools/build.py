@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds the static site.
 
-- index.html, procflare/, swingcast/, stattrim/, transmogsweep/, trinketdock/, spikespotter/, profcd/ are generated completely.
-- leveltrail/ and vendorfloor/ are hand-written tool pages; only the parts between
+- index.html, vendorfloor/, procflare/, swingcast/, stattrim/, transmogsweep/, trinketdock/, spikespotter/, profcd/ are generated completely.
+- leveltrail/ and vendorfloor/ledger/ are hand-written tool pages; only the parts between
   <!--@header-->...<!--/@header-->, <!--@footer-->...<!--/@footer--> and
   <!--@changelog-->...<!--/@changelog--> are replaced.
 
@@ -18,15 +18,15 @@ CL = ROOT / "tools" / "changelogs"
 ADDONS = [
     dict(key="leveltrail", accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
          tag="Leveling and farming companion",
-         blurb="Formerly LevelTrail. Records every level, death, XP source, gold day and dungeon visit; paste the export into the page and see your run split by split. Farm spots and hyperspawns by level are next.",
+         blurb="Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.",
          wago="https://addons.wago.io/addons/bonanza"),
-    dict(key="vendorfloor", accent="#e0b45a", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=True,
-         tag="Auction house sniper",
-         blurb="Finds auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. One click to buy, collect and sell. The page shows your real profit per day and item.",
+    dict(key="vendorfloor", accent="#e0b45a", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=False,
+         tag="Buy, profit and sell at the auction house",
+         blurb="A full auction house addon. Buy: search, shopping lists, price history and a Waylaid planner. Profit: auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. Sell: post at the right price, watch your auctions, see your statistics.",
          wago="https://addons.wago.io/addons/vendorfloor"),
     dict(key="procflare", accent="#4fb2ff", name="ProcFlare", cf=1800929, glow="rgba(240,190,90,.32)", tool=False,
          tag="Never miss a proc",
-         blurb="A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.",
+         blurb="A big pulsing Clearcasting alert with sound and screen flash, small icons with a countdown for weapon, trinket and talent procs, one icon for missing class buffs and an optional consumables bar.",
          wago="https://addons.wago.io/addons/procflare"),
     dict(key="swingcast", accent="#ff8c1a", name="SwingCast", cf=1800255, glow="rgba(90,120,230,.32)", tool=False,
          tag="Cast bar plus swing timer",
@@ -34,23 +34,23 @@ ADDONS = [
          wago="https://addons.wago.io/addons/swingcast"),
     dict(key="stattrim", accent="#1ec93c", name="StatTrim", cf=1801407, glow="rgba(110,160,240,.28)", tool=False,
          tag="A tidy character window",
-         blurb="Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.",
+         blurb="Hide, merge and reorder categories and stats right inside the character window, with item levels on your gear and profiles per character or spec. Works in combat.",
          wago="https://addons.wago.io/addons/stattrim"),
     dict(key="transmogsweep", accent="#a335ee", name="TransmogSweep", cf=1816987, glow="rgba(163,53,238,.32)", tool=False,
          tag="Collect transmogs from the auction house",
-         blurb="Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.",
+         blurb="Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also completes transmog sets and finds the recipes, pets, mounts and toys you are missing. Buy them top to bottom with one button.",
          wago="https://addons.wago.io/addons/transmogsweep"),
     dict(key="trinketdock", accent="#4fc2f7", name="TrinketDock", cf=1818466, glow="rgba(79,195,247,.30)", tool=False,
          tag="A light trinket menu",
-         blurb="Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.",
+         blurb="Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Swap rules for mounted and rested put the right trinket on by themselves.",
          wago="https://addons.wago.io/addons/trinketdock"),
     dict(key="spikespotter", accent="#e5392d", name="SpikeSpotter", cf=1818471, glow="rgba(255,138,61,.30)", tool=False,
          tag="Find the addon behind the stutter",
-         blurb="Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game's own addon profiler which addons used those frames and ranks them, with a copyable report.",
+         blurb="Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game's own addon profiler which addons used those frames and ranks them, with a report and plain tips for each addon.",
          wago="https://addons.wago.io/addons/spikespotter"),
     dict(key="profcd", accent="#1ec83c", name="ProfCD", cf=1818860, glow="rgba(140,204,242,.30)", tool=False,
          tag="Profession cooldowns at a glance",
-         blurb="Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for.",
+         blurb="Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for, get an alert when one is ready, and a shopping list for the rest.",
          wago="https://addons.wago.io/addons/profcd"),
 ]
 A = {a["key"]: a for a in ADDONS}
@@ -108,7 +108,7 @@ def md_inline(s):
     return s
 
 
-def changelog(key, show=5):
+def changelog(key, show=1):
     p = CL / f"{key}.md"
     if not p.exists():
         return '<div class="empty">No changelog yet.</div>'
@@ -205,11 +205,11 @@ def dl_buttons(a):
             f'<a class="btn" href="{a["wago"]}" target="_blank" rel="noopener">Wago</a>')
 
 
-def crest(a, base, tiles=None, sub=None):
+def crest(a, base, tiles=None, sub=None, demo=True):
     """The crest header of the menus: round buttons, logo with glow, Cinzel name, divider, tiles."""
     repo = a["name"]
     tiles = tiles or [(cf_url(a), "download", "CurseForge", True), (a["wago"], "download", "Wago", False),
-                      ("#demo", "play", "Live demo", False)]
+                      ("#demo", "play", "Live demo", False) if demo else (VIDEO_20, "play", "Video", False)]
     t = "".join(f'<a class="tile{" primary" if p else ""}" href="{h}"{"" if h.startswith("#") else " target=_blank rel=noopener"}>'
                 f'{ic(i, base)}{esc(l)}</a>' for h, i, l, p in tiles)
     return f'''<section class="crest">
@@ -232,27 +232,21 @@ def goes_with(keys, base):
     return '<div class="addons">' + "".join(card(A[k], base, compact=True) for k in keys) + "</div>"
 
 
-VIDEOS = {
-    "vendorfloor": "https://youtu.be/_CKO9z5iTYE",
-    "procflare": "https://youtube.com/shorts/WF2kPiWWzdE",
-    "swingcast": "https://youtube.com/shorts/zE11MGQ7QIY",
-}
+VIDEO_20 = "https://youtu.be/xLLpcn3PRtI"  # Bencepo Addons 2.0, all nine addons in 2 minutes
 
 # "More from Bencepo" on the two tool pages: hand-picked, like the showcase pages
 TOOL_GOES = {
-    "vendorfloor": ["transmogsweep", "profcd", "leveltrail"],  # same auction-house / gold audience
     "leveltrail": ["vendorfloor", "procflare", "swingcast"],
 }
 
 
 def card(a, base, compact=False):
-    video = "" if compact or a["key"] not in VIDEOS else f'<a class="btn sm ghost" href="{VIDEOS[a["key"]]}" target="_blank" rel="noopener">▶ Video</a>'
-    open_btn = f'<a class="btn gold sm" href="{base}{a["key"]}/">{"Open the page" if a["tool"] else "Details & demo"}</a>'
+    open_btn = f'<a class="btn gold sm" href="{base}{a["key"]}/">{"Open the page" if a["tool"] else "Details" if a["key"] == "vendorfloor" else "Details & demo"}</a>'
     return f'''<div class="acard reveal" style="--card:{a["accent"]}">
   <div class="head"><img src="{base}assets/icons/{a["key"]}-128.png" alt=""><div><h3>{a["name"]}</h3><div class="small">{esc(a["tag"])}</div></div></div>
   {"" if compact else f'<p>{esc(a["blurb"])}</p>'}
   <div class="meta"><span class="tag">v{esc(latest(a["key"]))}</span></div>
-  <div class="links">{open_btn}<a class="btn sm" href="{cf_url(a)}" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="{a["wago"]}" target="_blank" rel="noopener">Wago</a>{video}</div>
+  <div class="links">{open_btn}<a class="btn sm" href="{cf_url(a)}" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="{a["wago"]}" target="_blank" rel="noopener">Wago</a></div>
 </div>'''
 
 
@@ -265,8 +259,8 @@ def community(base):
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
       <div class="row" style="margin-bottom:8px">{"".join(f'<a class="btn sm gold" href="https://github.com/Bencepo/{a["name"]}/issues/new/choose" target="_blank" rel="noopener">{a["name"]}</a>' for a in ADDONS)}</div>
       <div class="row">{"".join(f'<a class="btn sm" href="{cf_url(a)}#comments" target="_blank" rel="noopener">{a["name"]}</a>' for a in ADDONS)}</div></div>
-    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit, VendorFloor does the same for your flips. Names can be hidden.</p>
-      <div class="row"><a class="btn sm gold" href="{base}leveltrail/#demo">Bonanza demo</a><a class="btn sm gold" href="{base}vendorfloor/#demo">VendorFloor demo</a></div></div>
+    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit. Names can be hidden.</p>
+      <div class="row"><a class="btn sm gold" href="{base}leveltrail/#demo">Bonanza demo</a></div></div>
     <div class="panel reveal"><h2>Suggest a feature</h2><p class="small">Ideas that make leveling faster or the UI calmer have the best chance. Comments on CurseForge reach me directly.</p>
       <div class="row"><a class="btn sm" href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">All projects on CurseForge</a></div></div>
   </div>
@@ -297,13 +291,9 @@ def home():
 
   <section class="section" id="videos">
     <div class="eyebrow">Watch them in action</div>
-    <h2 class="goldtext">25-second demos</h2>
-    <p class="lead">Short clips straight from the game. They open on YouTube; nothing from YouTube loads on this page.</p>
-    <div class="vids">
-      <a class="vid reveal" href="https://youtube.com/shorts/PKxT8-Vhkis" target="_blank" rel="noopener"><img src="assets/video/vendorfloor-short.jpg" alt="VendorFloor demo" loading="lazy"><span class="play">▶</span><b>VendorFloor</b><span class="small">Auctions below vendor price</span></a>
-      <a class="vid reveal" href="https://youtube.com/shorts/WF2kPiWWzdE" target="_blank" rel="noopener"><img src="assets/video/procflare-short.jpg" alt="ProcFlare demo" loading="lazy"><span class="play">▶</span><b>ProcFlare</b><span class="small">Sound on: proc alerts with sound packs</span></a>
-      <a class="vid reveal" href="https://youtube.com/shorts/zE11MGQ7QIY" target="_blank" rel="noopener"><img src="assets/video/swingcast-short.jpg" alt="SwingCast demo" loading="lazy"><span class="play">▶</span><b>SwingCast</b><span class="small">Bear tanks: stop wasting your Maul</span></a>
-    </div>
+    <h2 class="goldtext">All nine addons in 2 minutes</h2>
+    <p class="lead">What is new in version 2.0. The video opens on YouTube; nothing from YouTube loads on this page.</p>
+    <a class="vidwide reveal" href="{VIDEO_20}" target="_blank" rel="noopener"><img src="assets/video/addons-2-0.jpg" alt="Bencepo Addons 2.0: nine addons, one update" width="1280" height="720" loading="lazy"><span class="play">▶</span><span class="dur">2:01</span></a>
     <div style="text-align:center;margin-top:18px"><a class="btn" href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">More videos on YouTube</a></div>
   </section>
 
@@ -311,12 +301,14 @@ def home():
     <div class="split">
       <div>
         <div class="eyebrow">Import hub</div>
-        <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste any export</h2>
-        <p class="lead">Bonanza (<code>/trail</code>) or VendorFloor (Menu &gt; Export): paste it here and the right page opens with your data. Nothing is uploaded, the page reads it in your browser.</p>
+        <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste your leveling run</h2>
+        <p class="lead">Type <code>/trail</code> in game, copy the export and paste it here. Nothing is uploaded, the page reads it in your browser.</p>
         <ul class="ticks">
-          <li><b>Bonanza</b>: time per level, XP sources, deaths, gear, records and a share image.</li>
-          <li><b>VendorFloor</b>: profit per day, best items, time to sale, cumulative profit and a share image.</li>
+          <li>Time per level, XP sources, deaths, gear and records.</li>
+          <li>Compare your characters side by side.</li>
+          <li>A share image for Discord.</li>
         </ul>
+        <p class="small">A VendorFloor export works here too and opens the <a href="vendorfloor/ledger/">ledger page</a>.</p>
       </div>
       <div class="panel dropzone" id="hub">
         <h2>Your export <span class="small">paste or drop a text file</span></h2>
@@ -359,13 +351,12 @@ def home():
 .ticks{list-style:none;padding:0;margin:0;color:var(--muted)}
 .ticks li{padding-left:24px;position:relative;margin:8px 0}
 .ticks li::before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:12px;top:3px}
-.vids{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:20px}
-.vid{position:relative;display:flex;flex-direction:column;gap:4px;width:220px;text-decoration:none;color:var(--text);text-align:center}
-.vid img{width:220px;height:391px;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6);transition:transform .25s}
-.vid:hover img{transform:scale(1.03)}
-.vid .play{position:absolute;left:50%;top:195px;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.65);color:var(--gold);font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold)}
-.vid b{margin-top:6px;color:var(--gold)}
-@media(max-width:860px){.homehero h1{font-size:36px}.iconrow img{width:64px;height:64px}}
+.vidwide{position:relative;display:block;max-width:860px;margin:20px auto 0}
+.vidwide img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6)}
+.vidwide .play{position:absolute;left:26%;top:84%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.65);color:var(--gold);font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold);transition:transform .2s}
+.vidwide:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.vidwide .dur{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.75);color:var(--text);font-size:13px;padding:2px 8px;border-radius:6px}
+@media(max-width:860px){.vidwide .play{width:40px;height:40px;font-size:16px;top:87%}.homehero h1{font-size:36px}.iconrow img{width:64px;height:64px}}
 </style>'''
     js = '''<script>
 (function(){
@@ -392,7 +383,7 @@ def home():
     if (f) f.text().then(x => { t.value = x; go(); }); else { t.value = ev.dataTransfer.getData("text"); go(); } });
 })();
 </script>'''
-    return page("Bencepo · Addons for WoW Forever", "Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with private web pages for your leveling run and auction flips.",
+    return page("Bencepo · Addons for WoW Forever", "Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with a private web page for your leveling run.",
                 "", base, body, head, js)
 
 
@@ -421,7 +412,8 @@ def looks(key, base="../"):
     real = ""
     for v in sorted((ROOT / "media" / key).glob("v2-*.mp4")):
         real += f'<video src="{base}media/{key}/{v.name}" poster="{base}media/{key}/{v.stem}.jpg" autoplay muted loop playsinline></video>'
-    if (ROOT / "media" / key / "v2-ingame.jpg").exists():
+    # VendorFloor's screenshot still shows a 1.9 test build: left out until there is one of 2.0
+    if key != "vendorfloor" and (ROOT / "media" / key / "v2-ingame.jpg").exists():
         real += f'<img src="{base}media/{key}/v2-ingame.jpg" alt="{A[key]["name"]} 2.0 in WoW Forever" loading="lazy">'
     if real:
         figs += f'<div class="real"><div class="small">Recorded in WoW Forever</div>{real}</div>'
@@ -434,18 +426,19 @@ def looks(key, base="../"):
 
 def showcase(key, demo_html, demo_css, demo_js, features, settings, extra_sections, goes):
     a, base = A[key], "../"
-    body = f'''<main>
-<div class="wrap">
-  {crest(a, base)}
-
-  {looks(key)}
-
-  <section class="section" id="demo">
+    demo_section = f'''<section class="section" id="demo">
     <div class="eyebrow">Live demo</div>
     <h2 class="goldtext">See it in action</h2>
     <p class="lead">A recreation in your browser, close to what you see in game.</p>
     {demo_html}
-  </section>
+  </section>''' if demo_html else ""
+    body = f'''<main>
+<div class="wrap">
+  {crest(a, base, demo=bool(demo_html))}
+
+  {looks(key)}
+
+  {demo_section}
 
   <section class="section" id="features">
     <div class="eyebrow">Features</div>
@@ -1058,7 +1051,7 @@ def share_page():
     <div>
       <div class="eyebrow">VendorFloor · Community prices</div>
       <h1><span class="goldtext">Prices are shared in game now</span></h1>
-      <p>Update VendorFloor and turn on <b>Settings &gt; Community prices &gt; Share prices in game</b>. Players of your faction swap the auction prices they see directly in the game, live and without this page. Uploads here are switched off.</p>
+      <p>Update VendorFloor and turn on <b>Settings &gt; Prices &gt; Share prices in game</b>. Players of your faction swap the auction prices they see directly in the game, live and without this page. Uploads here are switched off.</p>
       <p><a class="btn gold" href="../">Back to VendorFloor</a></p>
     </div>
   </section>
@@ -1183,22 +1176,43 @@ def build():
     ]), ingame("profcd", "A real screenshot: each transmute with its cooldown and whether the mats are in your bags."), ["trinketdock", "spikespotter", "vendorfloor"])
     (ROOT / "profcd").mkdir(exist_ok=True); (ROOT / "profcd" / "index.html").write_text(pc, encoding="utf-8")
 
+    vf = showcase("vendorfloor", "", "", "", [
+        ("◩", "Buy", "The game's categories and filters, a search box with suggestions, and each item with its usual and its cheapest price. One auction per click, or stackable goods by amount."),
+        ("☰", "Shopping lists", "Named lists with price limit, level, quality and quantity. Search a whole list in one go."),
+        ("⚖", "Price history", "A chart of the last 21 days and a table of the days."),
+        ("◎", "Waylaid planner", "Every crate and writ with what it asks for, what it gives and what it costs. The planner finds the cheapest way to your favor or reputation goal."),
+        ("◆", "Profit finds", "Auctions below vendor price, below disenchant value or far below their usual price. Continuous mode keeps looking and calls you with a sound."),
+        ("⚒", "Crafting", "Which of your recipes make a profit right now, and whether buying the product ready-made is cheaper."),
+        ("⇡", "Sell", "Everything in your bags the auction house takes. Click to see the current low, post with one click. Items below your break-even are held back."),
+        ("◷", "Your auctions", "Your running auctions next to the lowest price of others, with undercut ones in red."),
+        ("▤", "Statistics", "Net profit, margin and your best items for today, the week, the month or all time, right in the game."),
+    ], lst([
+        "**Menu and settings in one window**: the button at the top right of the VendorFloor tab.",
+        "**Buy with one key**: set a key binding or create a macro.",
+        "**Item tooltips**: vendor, auction and disenchant value, each switchable.",
+        "**Share prices in game**: optional, item prices only, never your gold or purchases.",
+        "`/vf` shows or hides VendorFloor at the auction house, `/vf menu` opens the menu.",
+    ]), '''<section class="section"><div class="note"><b style="color:var(--gold2)">Every purchase is your own click.</b> VendorFloor never buys, posts or cancels on its own. In English, Deutsch and Русский; <a href="https://github.com/Bencepo/VendorFloor/blob/main/CONTRIBUTING.md#translations">translations are welcome</a>.</div>
+    <p class="small" style="margin-top:14px;text-align:center">Copied a ledger export in game? <a href="ledger/">Open the ledger page</a>.</p></section>''',
+        ["transmogsweep", "profcd", "leveltrail"])
+    (ROOT / "vendorfloor" / "index.html").write_text(vf, encoding="utf-8")
+
     for sub, html_ in (("privacy", privacy_page()), ("impressum", impressum_page()), ("vendorfloor/share", share_page())):
         (ROOT / sub).mkdir(parents=True, exist_ok=True); (ROOT / sub / "index.html").write_text(html_, encoding="utf-8")
 
     # tool pages: replace marked blocks
-    for key in ("leveltrail", "vendorfloor"):
-        p = ROOT / key / "index.html"
+    for key, folder, base in (("leveltrail", "leveltrail", "../"), ("vendorfloor", "vendorfloor/ledger", "../../")):
+        p = ROOT / folder / "index.html"
         s = p.read_text(encoding="utf-8")
         s = re.sub(r'assets/site\.(css|js)(\?v=\w+)?"', lambda m: f'assets/site.{m.group(1)}?v={ASSET_V}"', s)
-        s = re.sub(r"<!--@header-->.*?<!--/@header-->", lambda m: f"<!--@header-->{header(key, '../')}<!--/@header-->", s, flags=re.S)
-        s = re.sub(r"<!--@footer-->.*?<!--/@footer-->", lambda m: f"<!--@footer-->{footer('../')}<!--/@footer-->", s, flags=re.S)
+        s = re.sub(r"<!--@header-->.*?<!--/@header-->", lambda m: f"<!--@header-->{header(key, base)}<!--/@header-->", s, flags=re.S)
+        s = re.sub(r"<!--@footer-->.*?<!--/@footer-->", lambda m: f"<!--@footer-->{footer(base)}<!--/@footer-->", s, flags=re.S)
         s = re.sub(r"<!--@changelog-->.*?<!--/@changelog-->", lambda m: f"<!--@changelog-->{changelog(key)}<!--/@changelog-->", s, flags=re.S)
         s = re.sub(r"<!--@version-->.*?<!--/@version-->", lambda m: f"<!--@version-->v{latest(key)}<!--/@version-->", s, flags=re.S)
-        s = re.sub(r"<!--@goes-->.*?<!--/@goes-->", lambda m: f"<!--@goes-->{goes_with(TOOL_GOES[key], '../')}<!--/@goes-->", s, flags=re.S)
-        s = re.sub(r"<!--@community-->.*?<!--/@community-->", lambda m: f"<!--@community-->{community('../')}<!--/@community-->", s, flags=re.S)
+        s = re.sub(r"<!--@goes-->.*?<!--/@goes-->", lambda m: f"<!--@goes-->{goes_with(TOOL_GOES.get(key, []), base)}<!--/@goes-->", s, flags=re.S)
+        s = re.sub(r"<!--@community-->.*?<!--/@community-->", lambda m: f"<!--@community-->{community(base)}<!--/@community-->", s, flags=re.S)
         s = re.sub(r"<body[^>]*>", f'<body style="--accent:{A[key]["accent"]}">', s, count=1)
-        if "<!--@looks-->" not in s:
+        if key == "leveltrail" and "<!--@looks-->" not in s:
             s = s.replace('<div id="introMore">', '<div id="introMore">\n    <!--@looks--><!--/@looks-->', 1)
         s = re.sub(r"<!--@looks-->.*?<!--/@looks-->", lambda m: f"<!--@looks-->{looks(key)}<!--/@looks-->", s, flags=re.S)
         s = s.replace('<meta name="theme-color" content="#0b0a09">', '<meta name="theme-color" content="#110e0b">')

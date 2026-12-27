@@ -1,5 +1,40 @@
 # Changelog
 
+## 2.0.0
+
+TrinketDock 2.0: swap rules for mounted and rested, a Button look with shapes, a new look for the buttons and the flyout, Edit Mode with snapping, and fixes for taint, swaps while dead and drags into combat.
+
+### New
+
+- Swap rules: a trinket of your choice per slot while mounted (Carrot on a Stick is preselected when you have it) or while rested in a city or inn; the one worn before goes back afterwards. Swaps wait for the end of combat, a cast or death, and a trinket you put on yourself meanwhile stays on.
+- Button look: shape (square, rounded, round), spacing, frame line and its colour, hover colour, dark well and cooldown numbers. The dock frame follows the button shape, with a Padding slider.
+- Edit Mode: the dock snaps to the grid and to other frames, and a click opens a panel with its scale. Shift-drag snaps too when Snap is on.
+- Settings in tabs: Dock, Swap rules and Look, with Export and Import at the bottom.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Accent colour of your own (Look tab).
+- Short commands: /td, /tdock menu.
+
+### Look
+
+- Buttons and flyout in a new look: trimmed icons in a thin frame on a dark background, the accent colour on hover. Style "Blizzard (game look)" keeps the old buttons.
+- New settings window in TrinketDock blue (styles Logo, Slate, Graphite), with tiles, icons and switches. No text is cut off any more.
+- Colour picker in the look of the settings window, with an opacity slider for the background.
+
+### Fixes
+
+- No more taint: the Key bindings tile tells you where to set the keys instead of opening the game's options, opening TrinketDock from the game's options no longer closes them, and the game's popups and Escape menu stay untouched.
+- Swapping while dead: a click in the flyout queues the trinket and swaps it once you are alive again.
+- A Shift-drag that runs into combat now saves the new place when combat ends.
+- No Lua error when the game hides a trinket's cooldown.
+
+## 1.5.0
+
+- The flyout now opens in two columns, centred over the whole dock, so it stays low with many trinkets. New setting "Columns" (1 to 4) in the Flyout section; 1 is the old single column over the hovered button.
+- With two or more columns the flyout stays open while the mouse is on the dock, so you can move from one slot to the other.
+- With the opacity below 100 %, the trinket button under the mouse (and the one whose flyout is open) is shown at full opacity.
+
 ## 1.4.1
 
 - Code cleanup, no change in behaviour.
