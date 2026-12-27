@@ -1,5 +1,45 @@
 # Changelog
 
+## 2.0.0
+
+Bonanza 2.0: LevelTrail is now Bonanza, a leveling and farming companion. The Bonanza bar, Spots and Loot windows, measured respawns and hyperspawns, opt-in spot sharing with a leaderboard, rested XP of all your characters, and a new look.
+
+### New
+
+- New name: LevelTrail is now Bonanza, with a new logo and its own addon folder. Your runs and settings come along at the first login; afterwards Bonanza tells you that the old LevelTrail folder can be deleted. /trail still opens the export.
+- The Bonanza bar: farm spot and respawn, gold and XP per hour, level with a bar to the next one, time to the level, kills per hour, farming time, and buttons for Start / Stop, Loot, Spots and the settings. Switch every part on or off and move it; layout bar or list, size, background and opacity. /bz or right-click on the minimap button shows and hides it.
+- Farming sessions start by themselves with the first kill, loot or XP (can be switched off). Gold and XP per hour count only while you farm; quest XP is left out.
+- Loot window: the session's loot by value with each item's share, or the mobs by XP. Loot is counted with fast auto loot too. Items are valued at the auction price from VendorFloor or Auctionator, else the vendor price.
+- Respawn measurement: with enemy nameplates on, Bonanza times how fast mobs come back at your spot. A median of 45 seconds or less marks a hyperspawn.
+- Spots window: grinding spots for your level with respawn, gold and XP per hour, your own, other players' and a starting list of 48 known spots. Towns, camps and quest hubs are left out; right-click hides a spot. Click for a map pin.
+- Spots for you: the default sort ranks spots by XP per hour while leveling and gold per hour at max level, with level fit, data, hyperspawns and travel. Each row says why.
+- Spot sharing (opt-in): Bonanza players exchange their measured spots (respawn, gold and XP per hour, mob levels, position) over a hidden addon channel. Nothing about your gold, items or character.
+- Leaderboard: this week's best gold and XP per hour at spots for your level. Your name shows only if you allow it.
+- Rested: a window with the rested XP of all your characters: level, XP and rested bars with percentages, time until full, and the rest icon for those in an inn or city. Counts the Legacy talent Well Rested and learns the real rate from the game. Sort by any column. Open it from the bar's hourglass button or /bz rested. Replaces Rested XP / RestedAlts.
+- Small card (optional): a round radar card with rings for gold per hour and level progress, or a square or simple card.
+- Edit Mode: bar and card appear in the game's Edit Mode and snap to its grid and to other frames.
+- Settings in tabs: Bar, Farming and Look, long tabs in pages, with Export and Import at the bottom.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Window look: opacity, background colour (or none) and an accent colour of your own.
+- /bz debug writes a log of loot, money and XP events for bug reports.
+
+### Look
+
+- New look in Bonanza green (styles Logo, Slate, Graphite), with symbols instead of text in the bar and the windows, details on hover.
+- Every part of the bar keeps a fixed width, so the bar no longer grows and shrinks while values change.
+- Readable without a background: texts get an outline. No text is cut off any more.
+- Spots and Loot windows: text size slider at the bottom.
+
+### Fixes
+
+- No more taint: the game's popups and Escape menu stay untouched (no more blocked actions).
+- Respawn and kill tracking no longer breaks in combat when the game hides a mob's type.
+- No more short stutters after each craft.
+- Rested: characters logged out in an inn or capital are counted as resting.
+- XP from a quest reward that never arrived no longer swallows the XP of your next kills.
+
 ## 1.6.0
 
 - Fixed: gear the game had not loaded yet right after login was saved without name and item level, so the viewer showed "?" for those slots until you changed gear. LevelTrail now reads such items again on the next snapshot (reload, logout or any update).

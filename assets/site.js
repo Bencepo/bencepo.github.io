@@ -18,7 +18,7 @@
   const HANDOFF = "bencepo.handoff";
   B.handoff = function (kind, text, base) {
     try { sessionStorage.setItem(HANDOFF, JSON.stringify({ kind, text })); } catch (e) {}
-    location.href = (base || "") + kind + "/#imported";
+    location.href = (base || "") + (kind === "vendorfloor" ? "vendorfloor/ledger" : kind) + "/#imported";
   };
   B.takeHandoff = function (kind) {
     try {

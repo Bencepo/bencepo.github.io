@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.0.0
+
+SpikeSpotter 2.0: an addon report per addon with a chart and tips, the ranking always in view, a new look, and fixes for taint and long addon names.
+
+### New
+
+- Addon report: one addon at a time, opened with the Addon report tile or a click on a row of the ranking. Its spikes per day as a chart, the game events just before them, plain tips on what to try, and a button that copies a short summary for the addon's author.
+- The ranking, Reset and Copy report stay in view; "Watch for spikes" sits right above the ranking. The settings below open and close.
+- Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.
+- What's new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.
+- Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).
+- Window look: opacity, background colour (or none) and an accent colour of your own.
+- Short commands: /ss, /spike menu, /spike settings.
+
+### Look
+
+- New window in SpikeSpotter red (styles Logo, Slate, Graphite), with tiles, icons and switches. No text is cut off any more.
+- The copy window has the same look; its text stays selected, so Ctrl+C always copies the whole report.
+
+### Fixes
+
+- No more taint: opening SpikeSpotter from the game's options no longer closes them, and the game's popups and Escape menu stay untouched (no more blocked actions).
+- Long addon names no longer run into the numbers of the ranking.
+- On a client without the addon profiler the window says so instead of waiting for spikes.
+- The copied summary shows "dev" instead of a placeholder for addons installed from source.
+
 ## 1.1.1
 
 - Code cleanup, no change in behaviour: unknown events are classified once per name, the minimap setting lives only in LibDBIcon's own `minimap.hide`.

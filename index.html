@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bencepo · Addons for WoW Forever</title>
-<meta name="description" content="Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with private web pages for your leveling run and auction flips.">
+<meta name="description" content="Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with a private web page for your leveling run.">
 <meta property="og:title" content="Bencepo · Addons for WoW Forever">
-<meta property="og:description" content="Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with private web pages for your leveling run and auction flips.">
+<meta property="og:description" content="Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with a private web page for your leveling run.">
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/bencepo-256.png">
 <meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="assets/icons/bencepo-64.png">
-<link rel="stylesheet" href="assets/site.css?v=41e111c5">
+<link rel="stylesheet" href="assets/site.css?v=ddcd3371">
 <style>
 .homehero{text-align:center;padding-top:84px}
 .homehero h1{margin-left:auto;margin-right:auto;font-size:46px;max-width:900px}
@@ -26,13 +26,12 @@
 .ticks{list-style:none;padding:0;margin:0;color:var(--muted)}
 .ticks li{padding-left:24px;position:relative;margin:8px 0}
 .ticks li::before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:12px;top:3px}
-.vids{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:20px}
-.vid{position:relative;display:flex;flex-direction:column;gap:4px;width:220px;text-decoration:none;color:var(--text);text-align:center}
-.vid img{width:220px;height:391px;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6);transition:transform .25s}
-.vid:hover img{transform:scale(1.03)}
-.vid .play{position:absolute;left:50%;top:195px;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.65);color:var(--gold);font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold)}
-.vid b{margin-top:6px;color:var(--gold)}
-@media(max-width:860px){.homehero h1{font-size:36px}.iconrow img{width:64px;height:64px}}
+.vidwide{position:relative;display:block;max-width:860px;margin:20px auto 0}
+.vidwide img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6)}
+.vidwide .play{position:absolute;left:26%;top:84%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.65);color:var(--gold);font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold);transition:transform .2s}
+.vidwide:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.vidwide .dur{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.75);color:var(--text);font-size:13px;padding:2px 8px;border-radius:6px}
+@media(max-width:860px){.vidwide .play{width:40px;height:40px;font-size:16px;top:87%}.homehero h1{font-size:36px}.iconrow img{width:64px;height:64px}}
 </style>
 </head>
 <body style="--accent:#e0b45a">
@@ -57,60 +56,56 @@
     <p class="lead">All of them are free, all of them work together, and none of them needs a configuration marathon.</p>
     <div class="addons"><div class="acard reveal" style="--card:#7fbf3f">
   <div class="head"><img src="assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
-  <p>Formerly LevelTrail. Records every level, death, XP source, gold day and dungeon visit; paste the export into the page and see your run split by split. Farm spots and hyperspawns by level are next.</p>
-  <div class="meta"><span class="tag">v1.6.0</span></div>
+  <p>Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="leveltrail/">Open the page</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/bonanza" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/bonanza" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#e0b45a">
-  <div class="head"><img src="assets/icons/vendorfloor-128.png" alt=""><div><h3>VendorFloor</h3><div class="small">Auction house sniper</div></div></div>
-  <p>Finds auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. One click to buy, collect and sell. The page shows your real profit per day and item.</p>
-  <div class="meta"><span class="tag">v1.7.0</span></div>
-  <div class="links"><a class="btn gold sm" href="vendorfloor/">Open the page</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/vendorfloor" target="_blank" rel="noopener">Wago</a><a class="btn sm ghost" href="https://youtu.be/_CKO9z5iTYE" target="_blank" rel="noopener">▶ Video</a></div>
+  <div class="head"><img src="assets/icons/vendorfloor-128.png" alt=""><div><h3>VendorFloor</h3><div class="small">Buy, profit and sell at the auction house</div></div></div>
+  <p>A full auction house addon. Buy: search, shopping lists, price history and a Waylaid planner. Profit: auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. Sell: post at the right price, watch your auctions, see your statistics.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
+  <div class="links"><a class="btn gold sm" href="vendorfloor/">Details</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/vendorfloor" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#4fb2ff">
   <div class="head"><img src="assets/icons/procflare-128.png" alt=""><div><h3>ProcFlare</h3><div class="small">Never miss a proc</div></div></div>
-  <p>A big pulsing Clearcasting alert with sound and screen flash, and small icons with a countdown for weapon, trinket and talent procs. Nothing to set up.</p>
-  <div class="meta"><span class="tag">v1.2.2</span></div>
-  <div class="links"><a class="btn gold sm" href="procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a><a class="btn sm ghost" href="https://youtube.com/shorts/WF2kPiWWzdE" target="_blank" rel="noopener">▶ Video</a></div>
+  <p>A big pulsing Clearcasting alert with sound and screen flash, small icons with a countdown for weapon, trinket and talent procs, one icon for missing class buffs and an optional consumables bar.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
+  <div class="links"><a class="btn gold sm" href="procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#ff8c1a">
   <div class="head"><img src="assets/icons/swingcast-128.png" alt=""><div><h3>SwingCast</h3><div class="small">Cast bar plus swing timer</div></div></div>
   <p>Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.</p>
-  <div class="meta"><span class="tag">v1.1.6</span></div>
-  <div class="links"><a class="btn gold sm" href="swingcast/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a><a class="btn sm ghost" href="https://youtube.com/shorts/zE11MGQ7QIY" target="_blank" rel="noopener">▶ Video</a></div>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
+  <div class="links"><a class="btn gold sm" href="swingcast/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#1ec93c">
   <div class="head"><img src="assets/icons/stattrim-128.png" alt=""><div><h3>StatTrim</h3><div class="small">A tidy character window</div></div></div>
-  <p>Hide, merge and reorder categories and stats right inside the character window. Edit with checkboxes and arrows, works in combat.</p>
-  <div class="meta"><span class="tag">v1.3.1</span></div>
+  <p>Hide, merge and reorder categories and stats right inside the character window, with item levels on your gear and profiles per character or spec. Works in combat.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="stattrim/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#a335ee">
   <div class="head"><img src="assets/icons/transmogsweep-128.png" alt=""><div><h3>TransmogSweep</h3><div class="small">Collect transmogs from the auction house</div></div></div>
-  <p>Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also finds the recipes your character has not learned yet. Buy them top to bottom with one button.</p>
-  <div class="meta"><span class="tag">v1.5.1</span></div>
+  <p>Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also completes transmog sets and finds the recipes, pets, mounts and toys you are missing. Buy them top to bottom with one button.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="transmogsweep/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/transmogsweep" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#4fc2f7">
   <div class="head"><img src="assets/icons/trinketdock-128.png" alt=""><div><h3>TrinketDock</h3><div class="small">A light trinket menu</div></div></div>
-  <p>Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Nothing runs in the background.</p>
-  <div class="meta"><span class="tag">v1.4.1</span></div>
+  <p>Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Swap rules for mounted and rested put the right trinket on by themselves.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="trinketdock/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/trinketdock" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#e5392d">
   <div class="head"><img src="assets/icons/spikespotter-128.png" alt=""><div><h3>SpikeSpotter</h3><div class="small">Find the addon behind the stutter</div></div></div>
-  <p>Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game&#x27;s own addon profiler which addons used those frames and ranks them, with a copyable report.</p>
-  <div class="meta"><span class="tag">v1.1.1</span></div>
+  <p>Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game&#x27;s own addon profiler which addons used those frames and ranks them, with a report and plain tips for each addon.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="spikespotter/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/spikespotter" target="_blank" rel="noopener">Wago</a></div>
 </div><div class="acard reveal" style="--card:#1ec83c">
   <div class="head"><img src="assets/icons/profcd-128.png" alt=""><div><h3>ProfCD</h3><div class="small">Profession cooldowns at a glance</div></div></div>
-  <p>Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for.</p>
-  <div class="meta"><span class="tag">v1.1.2</span></div>
+  <p>Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for, get an alert when one is ready, and a shopping list for the rest.</p>
+  <div class="meta"><span class="tag">v2.0.0</span></div>
   <div class="links"><a class="btn gold sm" href="profcd/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/profcd" target="_blank" rel="noopener">Wago</a></div>
 </div></div>
   </section>
 
   <section class="section" id="videos">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>25-second demos</h2>
-    <p class="lead">Short clips straight from the game. They open on YouTube; nothing from YouTube loads on this page.</p>
-    <div class="vids">
-      <a class="vid reveal" href="https://youtube.com/shorts/PKxT8-Vhkis" target="_blank" rel="noopener"><img src="assets/video/vendorfloor-short.jpg" alt="VendorFloor demo" loading="lazy"><span class="play">▶</span><b>VendorFloor</b><span class="small">Auctions below vendor price</span></a>
-      <a class="vid reveal" href="https://youtube.com/shorts/WF2kPiWWzdE" target="_blank" rel="noopener"><img src="assets/video/procflare-short.jpg" alt="ProcFlare demo" loading="lazy"><span class="play">▶</span><b>ProcFlare</b><span class="small">Sound on: proc alerts with sound packs</span></a>
-      <a class="vid reveal" href="https://youtube.com/shorts/zE11MGQ7QIY" target="_blank" rel="noopener"><img src="assets/video/swingcast-short.jpg" alt="SwingCast demo" loading="lazy"><span class="play">▶</span><b>SwingCast</b><span class="small">Bear tanks: stop wasting your Maul</span></a>
-    </div>
+    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>All nine addons in 2 minutes</h2>
+    <p class="lead">What is new in version 2.0. The video opens on YouTube; nothing from YouTube loads on this page.</p>
+    <a class="vidwide reveal" href="https://youtu.be/xLLpcn3PRtI" target="_blank" rel="noopener"><img src="assets/video/addons-2-0.jpg" alt="Bencepo Addons 2.0: nine addons, one update" width="1280" height="720" loading="lazy"><span class="play">▶</span><span class="dur">2:01</span></a>
     <div style="text-align:center;margin-top:18px"><a class="btn" href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">More videos on YouTube</a></div>
   </section>
 
@@ -118,12 +113,14 @@
     <div class="split">
       <div>
         <div class="eyebrow">Import hub</div>
-        <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste any export</h2>
-        <p class="lead">Bonanza (<code>/trail</code>) or VendorFloor (Menu &gt; Export): paste it here and the right page opens with your data. Nothing is uploaded, the page reads it in your browser.</p>
+        <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste your leveling run</h2>
+        <p class="lead">Type <code>/trail</code> in game, copy the export and paste it here. Nothing is uploaded, the page reads it in your browser.</p>
         <ul class="ticks">
-          <li><b>Bonanza</b>: time per level, XP sources, deaths, gear, records and a share image.</li>
-          <li><b>VendorFloor</b>: profit per day, best items, time to sale, cumulative profit and a share image.</li>
+          <li>Time per level, XP sources, deaths, gear and records.</li>
+          <li>Compare your characters side by side.</li>
+          <li>A share image for Discord.</li>
         </ul>
+        <p class="small">A VendorFloor export works here too and opens the <a href="vendorfloor/ledger/">ledger page</a>.</p>
       </div>
       <div class="panel dropzone" id="hub">
         <h2>Your export <span class="small">paste or drop a text file</span></h2>
@@ -154,8 +151,8 @@
     <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
       <div class="row" style="margin-bottom:8px"><a class="btn sm gold" href="https://github.com/Bencepo/Bonanza/issues/new/choose" target="_blank" rel="noopener">Bonanza</a><a class="btn sm gold" href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm gold" href="https://github.com/Bencepo/ProcFlare/issues/new/choose" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm gold" href="https://github.com/Bencepo/SwingCast/issues/new/choose" target="_blank" rel="noopener">SwingCast</a><a class="btn sm gold" href="https://github.com/Bencepo/StatTrim/issues/new/choose" target="_blank" rel="noopener">StatTrim</a><a class="btn sm gold" href="https://github.com/Bencepo/TransmogSweep/issues/new/choose" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm gold" href="https://github.com/Bencepo/TrinketDock/issues/new/choose" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm gold" href="https://github.com/Bencepo/SpikeSpotter/issues/new/choose" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm gold" href="https://github.com/Bencepo/ProfCD/issues/new/choose" target="_blank" rel="noopener">ProfCD</a></div>
       <div class="row"><a class="btn sm" href="https://www.curseforge.com/wow/addons/bonanza#comments" target="_blank" rel="noopener">Bonanza</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor#comments" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare#comments" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast#comments" target="_blank" rel="noopener">SwingCast</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim#comments" target="_blank" rel="noopener">StatTrim</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/transmogsweep#comments" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock#comments" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter#comments" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/profcd#comments" target="_blank" rel="noopener">ProfCD</a></div></div>
-    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit, VendorFloor does the same for your flips. Names can be hidden.</p>
-      <div class="row"><a class="btn sm gold" href="leveltrail/#demo">Bonanza demo</a><a class="btn sm gold" href="vendorfloor/#demo">VendorFloor demo</a></div></div>
+    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit. Names can be hidden.</p>
+      <div class="row"><a class="btn sm gold" href="leveltrail/#demo">Bonanza demo</a></div></div>
     <div class="panel reveal"><h2>Suggest a feature</h2><p class="small">Ideas that make leveling faster or the UI calmer have the best chance. Comments on CurseForge reach me directly.</p>
       <div class="row"><a class="btn sm" href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">All projects on CurseForge</a></div></div>
   </div>
@@ -175,7 +172,7 @@
   </div>
   <div class="legal"><a href="privacy/" style="display:inline">Privacy</a> · <a href="impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
 </div></footer><!--/@footer-->
-<script src="assets/site.js?v=41e111c5"></script>
+<script src="assets/site.js?v=ddcd3371"></script>
 <script>
 (function(){
   const t = document.getElementById("hubText"), msg = document.getElementById("hubMsg"), kind = document.getElementById("hubKind"), hub = document.getElementById("hub");
