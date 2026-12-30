@@ -328,6 +328,7 @@ textarea:focus,input:focus{border-color:var(--accent);box-shadow:none}
 .cl{border-left:1px solid var(--line)}
 .cl::before{background:var(--accent);box-shadow:none;border-radius:2px;transform:rotate(45deg);width:8px;height:8px;left:-5px}
 .cl b{color:var(--text)}
+.cl li b{font-family:inherit}
 .tag{border-color:var(--line);color:var(--muted);border-radius:var(--r)}
 .chip.on{border-color:var(--accent);color:var(--text);box-shadow:none}
 .sectabs{background:rgba(17,14,11,.94)}

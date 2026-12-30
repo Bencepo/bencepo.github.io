@@ -122,18 +122,32 @@ def changelog(key, show=1):
             cur[1].append(m.group(1))
     def block(v):
         return f'<div class="cl"><b>{esc(v[0])}</b><ul>' + "".join(f"<li>{md_inline(x)}</li>" for x in v[1]) + "</ul></div>"
+    if beta(key): show += 1  # the beta and the newest release
     out = '<div class="changelog">' + "".join(block(v) for v in vers[:show]) + "</div>"
     if len(vers) > show:
         out += f'<details><summary>{len(vers) - show} older versions</summary><div class="changelog" style="margin-top:12px">' + "".join(block(v) for v in vers[show:]) + "</div></details>"
     return out
 
 
-def latest(key):
+def versions(key):
     p = CL / f"{key}.md"
-    if p.exists():
-        m = re.search(r"^##\s+(\S+)", p.read_text(encoding="utf-8"), re.M)
-        if m: return m.group(1)
-    return ""
+    return re.findall(r"^##\s+(\d\S*)", p.read_text(encoding="utf-8"), re.M) if p.exists() else []
+
+
+def latest(key):
+    """The newest release; a beta only when there is nothing else."""
+    v = versions(key)
+    return next((x for x in v if "-" not in x), v[0] if v else "")
+
+
+def beta(key):
+    """The version of a beta newer than the newest release, or an empty string."""
+    v = versions(key)
+    return v[0] if v and "-" in v[0] else ""
+
+
+def version_label(key):
+    return f"v{latest(key)}" + (f" · beta {beta(key).split('-')[0]}" if beta(key) else "")
 
 
 def header(active, base):
@@ -216,7 +230,7 @@ def crest(a, base, tiles=None, sub=None, demo=True):
     <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/{repo}/issues/new/choose" target="_blank" rel="noopener" title="Report a bug">{ic("bug", base)}</a><a class="rbtn" href="{PAYPAL}" target="_blank" rel="noopener" title="Support on Ko-fi">{ic("kofi", base)}</a><a class="rbtn" href="{base}" title="All addons">{ic("compass", base)}</a></div>
     <img class="crest-logo" src="{base}assets/icons/{a["key"]}-256.png" alt="{a["name"]}">
     <h1>{a["name"]}</h1>
-    <div class="crest-sub">{esc(sub or a["tag"])} · v{esc(latest(a["key"]))}</div>
+    <div class="crest-sub">{esc(sub or a["tag"])} · {esc(version_label(a["key"]))}</div>
     <div class="crest-div"><i></i></div>
     <p class="lead">{esc(a["blurb"])}</p>
     <div class="tiles">{t}</div>
@@ -245,7 +259,7 @@ def card(a, base, compact=False):
     return f'''<div class="acard reveal" style="--card:{a["accent"]}">
   <div class="head"><img src="{base}assets/icons/{a["key"]}-128.png" alt=""><div><h3>{a["name"]}</h3><div class="small">{esc(a["tag"])}</div></div></div>
   {"" if compact else f'<p>{esc(a["blurb"])}</p>'}
-  <div class="meta"><span class="tag">v{esc(latest(a["key"]))}</span></div>
+  <div class="meta"><span class="tag">{esc(version_label(a["key"]))}</span></div>
   <div class="links">{open_btn}<a class="btn sm" href="{cf_url(a)}" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="{a["wago"]}" target="_blank" rel="noopener">Wago</a></div>
 </div>'''
 
@@ -277,7 +291,7 @@ def home():
   <section class="hero homehero">
     <div class="wordmark"><span class="orn"></span><h1 class="goldtext">Bencepo</h1><span class="orn r"></span></div>
     <div class="tagline">Lightweight addons for WoW Forever</div>
-    <p class="lead">Small addons for proc alerts, the cast bar, the character window, the auction house, transmog collecting and your leveling run. Light on memory, set up with buttons, never with walls of chat commands.</p>
+    <p class="lead">Small addons for proc alerts, the cast bar, trinkets, the character window, the auction house, transmogs, profession cooldowns, farming and leveling. Light on memory, set up with buttons, never with walls of chat commands.</p>
     <div class="ctas"><a class="btn primary" href="#addons">Browse the addons</a><a class="btn" href="#import">Paste an export</a></div>
     <div class="iconrow">{icons}</div>
   </section>
@@ -383,7 +397,7 @@ def home():
     if (f) f.text().then(x => { t.value = x; go(); }); else { t.value = ev.dataTransfer.getData("text"); go(); } });
 })();
 </script>'''
-    return page("Bencepo · Addons for WoW Forever", "Bonanza, VendorFloor, ProcFlare, SwingCast, StatTrim and TransmogSweep: small, fast addons for World of Warcraft: Forever, with a private web page for your leveling run.",
+    return page("Bencepo · Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns and more.",
                 "", base, body, head, js)
 
 
@@ -785,7 +799,7 @@ PC_DEMO = '''
     <ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">
       <li style="margin:7px 0">Hover the minimap button: every cooldown of every character, with the time left.</li>
       <li style="margin:7px 0">Click it: the window lists each craft with its mats, in bags, in the bank or missing.</li>
-      <li style="margin:7px 0">Every transmute has its own cooldown in Forever, so each gets its own row.</li>
+      <li style="margin:7px 0">Every transmute gets its own row, with the cooldown the game reports for it.</li>
       <li style="margin:7px 0">Alts show as of their last login.</li>
       <li style="margin:7px 0">No minimap button? ProfCD makes a macro: one click opens the window, the next closes it.</li>
     </ul>
@@ -1067,9 +1081,11 @@ def build():
     pf = showcase("procflare", PROC_DEMO, PROC_CSS, PROC_JS, [
         ("✦", "Clearcasting you cannot miss", "Big pulsing icon above your character while the buff is up, with the seconds left, a sound and a short flash at the screen edges. Omen of Clarity, Arcane Concentration and Elemental Focus, and Shadow Trance from Nightfall for warlocks."),
         ("⚡", "Reactive abilities", "Overpower and Revenge (warrior), Riposte (rogue), Mongoose Bite and Counterattack (hunter) show for the few seconds after a dodge, parry or block opens them. Only your class's ones."),
-        ("♫", "Sound packs of its own", "**Melee**: war drums, war horn, axe clash, beast roar. **Caster**: arcane surge, mana burst, frost shatter, fire burst. Picked from your class, with volume and sound channel."),
+        ("♫", "Sound packs of its own", "Melee: war drums, war horn, axe clash, beast roar. Caster: arcane surge, mana burst, frost shatter, fire burst. Picked from your class, with volume and sound channel."),
         ("⚔", "Weapon, trinket and talent procs", "Small icons with a countdown and a softer sound. Crusader, trinkets and talent procs are picked up on their own, nothing to set up."),
         ("◎", "Procs on your target", "Debuffs your weapon or talents put on your target, such as Icy Chill or Spell Vulnerability."),
+        ("⛨", "Rebuff", "Out of combat, one icon shows the class buffs missing on you and your group. Each click or key press casts the next one, with the right rank for lower levels."),
+        ("⚗", "Consumables bar", "One button per kind: food, flask, elixirs, potions, oils and more, with the best item in your bags, count, cooldown and buff time. In dungeons and raids, what your role is missing glows."),
         ("✕", "Mute what you do not need", "In move mode your recent procs are shown: right-click one to mute or unmute it."),
         ("⚙", "Works in combat", "Forever hides buff details in combat. ProcFlare still finds Clearcasting by spell, by the game's own proc glow or by your abilities becoming free or instant, and asks for your class's known procs (Flurry, Enrage, Vengeance, Nature's Grace and more) by spell."),
         ("◈", "Light", "Classes without Clearcasting do not rescan their buffs on every resource change; with Clearcasting at most five times a second."),
@@ -1089,7 +1105,8 @@ def build():
         ("▮", "Latency zone", "Red end of the bar: once the bar reaches it, the next spell can be pressed."),
         ("⚔", "Swing timer", "A thin strip right under the cast bar, with the seconds to the next swing. It follows your attack speed: forms, haste buffs and slows count, also mid-swing."),
         ("◆", "Queued swing", "Orange while Maul, Heroic Strike or Raptor Strike is queued, blue for Cleave."),
-        ("⚙", "Your look", "Height, font, font size and every colour, with the game's colour picker."),
+        ("⚡", "Latency on the swing strip", "See how early you can start a cast before the swing. For Auto Shot and wands it includes the wind-up: stop moving once the strip reaches it."),
+        ("⚙", "Your look", "Four presets (Compact, Standard, Large, Detached), then height, width, font, font size and colours."),
     ], lst([
         "Its own **settings window**: drag it anywhere, it stays open while you play and every change shows live. `/swc`, or the **minimap button**: left-click the window, right-click an 8 s preview.",
         "**Move the swing strip** in the game's Edit Mode or with \"Move strip\" in the window, or keep it under the cast bar.",
@@ -1103,6 +1120,9 @@ def build():
         ("☑", "Hide categories or stats", "A checkbox on every row, right in the character window."),
         ("≡", "Merge categories", "Hide only a category's name: its stats join the category above, for one compact list."),
         ("⇅", "Reorder", "Move categories and stats up and down with arrows."),
+        ("◎", "Role templates", "Tank, Healer, Melee, Caster or Hunter: only the stats that role needs."),
+        ("⧉", "Profiles", "Per character or per spec, or copy another character's setup."),
+        ("◆", "Item levels", "On every equipped slot in the quality colour, with an average item level row. Optional on inspect, in bags, at merchants and on loot."),
         ("⚙", "Edit in place", "Gear icon above the stats panel. Rows you turned off stay faded until you leave edit mode."),
         ("⛨", "Safe in combat", "StatTrim never touches Blizzard's stat list, it only moves and fades the finished rows."),
         ("◈", "Does nothing when idle", "Without hidden or moved stats StatTrim does no work at all."),
@@ -1121,6 +1141,10 @@ def build():
         ("▶", "Buy top to bottom", "\"Start buying\" checks the first item, the next click buys it, then the next row is checked by itself. One click per item."),
         ("⚙", "Filters", "Usable by my class, slot, search, maximum price, hide items above your level. Right-click hides a look you never want."),
         ("✎", "Recipes too", "A second list with the recipes your character has not learned yet, for its own professions, cheapest first. \"Learnable now\" keeps it to what your skill allows today."),
+        ("♛", "Sets", "Per transmog set: what you have, what you miss, what is on sale and what completing it costs."),
+        ("☰", "Pets, mounts and toys", "A list of the collectibles your account is missing, cheapest first."),
+        ("◧", "Gallery or list", "Large icons with name and price, or one compact row per item."),
+        ("☑", "Known items everywhere", "At merchants, in bags, bank, mail and guild bank: green for known, amber for later, red for never. Works with Baganator."),
     ], lst([
         "Its own **settings window**: the gear in the tab or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Unique appearances**, **Usable by my class**, **Hide items above my level**, **Hide what I bought** (until you learn it).",
@@ -1136,10 +1160,11 @@ def build():
         ("◧", "Two use buttons", "Your top and bottom trinket with their cooldowns. Click to use, or bind a key (Options > Keybindings > TrinketDock)."),
         ("⇡", "Flyout to swap", "Hover a button and every trinket in your bags shows up. Left-click equips it to the top slot, right-click to the bottom slot."),
         ("⧗", "Queue in combat and while casting", "Trinkets cannot be swapped in combat, and a swap would cancel a cast such as your mount. The flyout queues it; it happens the moment combat or the cast ends, and a small icon on the button shows what is queued."),
+        ("⇅", "Swap rules", "A trinket of your choice while mounted or while rested. The one worn before goes back afterwards."),
         ("▢", "Only what you wear", "An empty trinket slot is hidden. With no trinket equipped the dock hides, and Edit Mode shows both slots to place it."),
         ("☰", "Short tooltips", "Only the trinket under the mouse, without the comparison tooltips of your equipped trinkets."),
         ("◈", "Light", "Bags are read only when the flyout opens. No work when you loot, none when combat starts or ends. Made as a slim replacement for ItemRack's trinket menu."),
-        ("⚙", "Your layout", "Side by side or stacked, flyout up or down, any scale. Shift-drag to move, or lock it."),
+        ("⚙", "Your layout", "Side by side or stacked, flyout up or down with 1 to 4 columns, any scale. Move it in Edit Mode or Shift-drag it, or lock it."),
     ], lst([
         "Its own **settings window**: `/tdock` or the **minimap button**. Drag it anywhere, changes apply live.",
         "**Show the buttons**, **Lock position**, **Vertical**, **Tooltips**, **Scale**, flyout **upwards or downwards**, **Reset position**.",
@@ -1152,6 +1177,7 @@ def build():
         ("☰", "Ranking of the culprits", "Every addon that took part in a spike, with total time, how often and its worst frame, read from the game's own addon profiler."),
         ("◎", "Game or addon?", "Spikes where no addon took a notable share are counted apart: then the game itself is the cause, and disabling addons will not help."),
         ("✎", "Context", "Each spike is logged with the game events that fired just before (loot window, quest log update, combat start), so you see when an addon gets expensive."),
+        ("▮", "Addon report", "One addon at a time: its spikes per day as a chart, the events just before them, plain tips on what to try, and a summary to send to its author."),
         ("⧉", "Copy report", "Ranking and the last 100 spikes as text, ready for a bug report to the addon at fault or a forum post."),
         ("⏻", "Off when you are done", "One switch stops all measuring; then SpikeSpotter costs nothing."),
     ], lst([
@@ -1165,7 +1191,10 @@ def build():
     pc = showcase("profcd", PC_DEMO, PC_CSS, PC_JS, [
         ("◷", "Timers on hover", "Hover the minimap button: every tracked cooldown of every character, with the time left or \"Ready\"."),
         ("⚗", "Mats check", "Click it: each craft shows \"Mats in bags\", \"Mats in bank\" or what is missing, and how many crafts the mats are enough for."),
-        ("⧗", "Forever cooldowns", "Every transmute on its own cooldown (Arcanite, Truesilver, Gold, the elemental ones), plus Mooncloth and the Salt Shaker. Durations come from the game."),
+        ("⧗", "Forever cooldowns", "All transmutes (Arcanite, Truesilver, Gold, the elemental ones), plus Mooncloth and the Salt Shaker. Durations come from the game."),
+        ("♫", "Ready alert", "A message on screen with a sound when a cooldown is ready, also for alts. At login one list of what became ready while you were away."),
+        ("◆", "Shopping list", "What to buy for one craft of each recipe that lacks mats, with prices from VendorFloor or Auctionator and the profit after the auction house cut."),
+        ("⧉", "Two accounts at once", "Link a second account you play at the same time: each sees the cooldowns and mats of the other's characters."),
         ("☰", "Recipes from the game", "Reagents are read from the profession window, so recipe changes in Forever show up on their own."),
         ("◎", "Alts included", "Other characters show as of their last login. /pcd forget removes one."),
         ("⌘", "Macro instead of a button", "Turn the minimap button off and ProfCD creates a macro: one click opens the window, the next closes it."),
@@ -1192,7 +1221,17 @@ def build():
         "**Item tooltips**: vendor, auction and disenchant value, each switchable.",
         "**Share prices in game**: optional, item prices only, never your gold or purchases.",
         "`/vf` shows or hides VendorFloor at the auction house, `/vf menu` opens the menu.",
-    ]), '''<section class="section"><div class="note"><b style="color:var(--gold2)">Every purchase is your own click.</b> VendorFloor never buys, posts or cancels on its own. In English, Deutsch and Русский; <a href="https://github.com/Bencepo/VendorFloor/blob/main/CONTRIBUTING.md#translations">translations are welcome</a>.</div>
+    ]), '''<section class="section" id="beta"><h2 class="sbar">''' + ic("sparkle") + '''Try the 2.1 beta</h2>
+    <p class="lead">A page just for sniping, groups that tell you what is worth buying, and a Sell side that knows what you paid. The beta is on CurseForge and Wago next to the 2.0 release.</p>
+    ''' + feats([
+        ("◎", "Snipe", "Auctions below what a merchant pays, the best one large on top. It goes on in a small window while you buy or sell."),
+        ("◈", "Groups", "Name what you want, such as weapons of the Monkey or a list of materials. A full scan shows what is on sale clearly below its value."),
+        ("⚖", "Item card", "Right-click an item: what is left of it at the auction house, disenchanted or at a merchant, next to what you paid."),
+        ("⇡", "Smarter selling", "The price counts what you paid and the deposits you lost. It says when a merchant or disenchanting brings more."),
+        ("▤", "Mailbox", "Sold, bought, expired and cancelled auctions with the profit of every sale, collected with one click."),
+        ("◷", "Today", "What is worth doing now, the most gold first."),
+    ]) + '''<p class="small" style="margin-top:14px">It is a beta: please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report what goes wrong</a>. Profit is called Snipe there; watchlist and Market Flips are in Buy &gt; Groups.</p></section>
+  <section class="section"><div class="note"><b style="color:var(--gold2)">Every purchase is your own click.</b> VendorFloor never buys, posts or cancels on its own. In English, Deutsch and Русский; <a href="https://github.com/Bencepo/VendorFloor/blob/main/CONTRIBUTING.md#translations">translations are welcome</a>.</div>
     <p class="small" style="margin-top:14px;text-align:center">Copied a ledger export in game? <a href="ledger/">Open the ledger page</a>.</p></section>''',
         ["transmogsweep", "profcd", "leveltrail"])
     (ROOT / "vendorfloor" / "index.html").write_text(vf, encoding="utf-8")
