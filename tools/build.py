@@ -21,8 +21,8 @@ ADDONS = [
          blurb="Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.",
          wago="https://addons.wago.io/addons/bonanza"),
     dict(key="vendorfloor", accent="#e0b45a", name="VendorFloor", cf=1797826, glow="rgba(224,112,60,.32)", tool=False,
-         tag="Buy, profit and sell at the auction house",
-         blurb="A full auction house addon. Buy: search, shopping lists, price history and a Waylaid planner. Profit: auctions below vendor price, below disenchant value or far below their usual price, plus profitable crafts. Sell: post at the right price, watch your auctions, see your statistics.",
+         tag="Snipe, buy and sell at the auction house",
+         blurb="A full auction house addon. Snipe: auctions below what a merchant pays. Buy: search, groups of what sells again, profitable crafts, shopping lists and a Waylaid planner. Sell: post at a price that knows what you paid, watch your auctions, see your statistics.",
          wago="https://addons.wago.io/addons/vendorfloor"),
     dict(key="procflare", accent="#4fb2ff", name="ProcFlare", cf=1800929, glow="rgba(240,190,90,.32)", tool=False,
          tag="Never miss a proc",
@@ -1210,9 +1210,10 @@ def build():
         ("☰", "Shopping lists", "Named lists with price limit, level, quality and quantity. Search a whole list in one go."),
         ("⚖", "Price history", "A chart of the last 21 days and a table of the days."),
         ("◎", "Waylaid planner", "Every crate and writ with what it asks for, what it gives and what it costs. The planner finds the cheapest way to your favor or reputation goal."),
-        ("◆", "Profit finds", "Auctions below vendor price, below disenchant value or far below their usual price. Continuous mode keeps looking and calls you with a sound."),
+        ("◆", "Snipe", "Auctions below what a merchant pays, the best one large on top. It goes on in a small window while you buy or sell, and calls you with a sound."),
+        ("◈", "Groups", "Name what you want to sell again, such as weapons of the Monkey or a list of materials. A full scan shows what is on sale clearly below its value. Disenchant finds, watchlist and Market Flips are groups of their own."),
         ("⚒", "Crafting", "Which of your recipes make a profit right now, and whether buying the product ready-made is cheaper."),
-        ("⇡", "Sell", "Everything in your bags the auction house takes. Click to see the current low, post with one click. Items below your break-even are held back."),
+        ("⇡", "Sell", "Everything in your bags the auction house takes. Click to see the current low, post with one click. The price counts what you paid and the deposits you lost, and it says when a merchant or disenchanting brings more."),
         ("◷", "Your auctions", "Your running auctions next to the lowest price of others, with undercut ones in red."),
         ("▤", "Statistics", "Net profit, margin and your best items for today, the week, the month or all time, right in the game."),
     ], lst([
@@ -1221,8 +1222,8 @@ def build():
         "**Item tooltips**: vendor, auction and disenchant value, each switchable.",
         "**Share prices in game**: optional, item prices only, never your gold or purchases.",
         "`/vf` shows or hides VendorFloor at the auction house, `/vf menu` opens the menu.",
-    ]), '''<section class="section" id="beta"><h2 class="sbar">''' + ic("sparkle") + '''Try the 2.1 beta</h2>
-    <p class="lead">A page just for sniping, groups that tell you what is worth buying, and a Sell side that knows what you paid. The beta is on CurseForge and Wago next to the 2.0 release.</p>
+    ]), '''<section class="section" id="new"><h2 class="sbar">''' + ic("sparkle") + '''New in 2.1</h2>
+    <p class="lead">A page just for sniping, groups that tell you what is worth buying, and a Sell side that knows what you paid. Out now for everyone on CurseForge and Wago.</p>
     ''' + feats([
         ("◎", "Snipe", "Auctions below what a merchant pays, the best one large on top. It goes on in a small window while you buy or sell."),
         ("◈", "Groups", "Name what you want, such as weapons of the Monkey or a list of materials. A full scan shows what is on sale clearly below its value."),
@@ -1230,7 +1231,7 @@ def build():
         ("⇡", "Smarter selling", "The price counts what you paid and the deposits you lost. It says when a merchant or disenchanting brings more."),
         ("▤", "Mailbox", "Sold, bought, expired and cancelled auctions with the profit of every sale, collected with one click."),
         ("◷", "Today", "What is worth doing now, the most gold first."),
-    ]) + '''<p class="small" style="margin-top:14px">It is a beta: please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report what goes wrong</a>. Profit is called Snipe there; watchlist and Market Flips are in Buy &gt; Groups.</p></section>
+    ]) + '''<p class="small" style="margin-top:14px">Coming from 2.0? Profit is called Snipe now, Crafting moved to Buy, watchlist and Market Flips to Buy &gt; Groups. Your entries and limits are kept. Something wrong? Please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report it</a>.</p></section>
   <section class="section"><div class="note"><b style="color:var(--gold2)">Every purchase is your own click.</b> VendorFloor never buys, posts or cancels on its own. In English, Deutsch and Русский; <a href="https://github.com/Bencepo/VendorFloor/blob/main/CONTRIBUTING.md#translations">translations are welcome</a>.</div>
     <p class="small" style="margin-top:14px;text-align:center">Copied a ledger export in game? <a href="ledger/">Open the ledger page</a>.</p></section>''',
         ["transmogsweep", "profcd", "leveltrail"])
