@@ -1224,6 +1224,7 @@ def build():
         "`/vf` shows or hides VendorFloor at the auction house, `/vf menu` opens the menu.",
     ]), '''<section class="section" id="new"><h2 class="sbar">''' + ic("sparkle") + '''New in 2.2</h2>
     <p class="lead">Fewer clicks to a find, a mailbox that writes letters, and no more gold tied up for weeks. Out now for everyone on CurseForge and Wago.</p>
+    <div class="looks"><img src="../media/vendorfloor/v22-snipe.jpg" alt="The Snipe page in 2.2, in game: a missed find struck through, and the profit of today, the last 7 days and all time" loading="lazy"></div>
     ''' + feats([
         ("◎", "Snipe faster", "The button buys right away, because every find was checked when it was found. An item takes one click, stackable goods two. Missed finds stay in sight for 30 seconds."),
         ("▤", "Mailbox with letters", "Read and send letters to your characters. More than 12 items go out in several letters by themselves."),
