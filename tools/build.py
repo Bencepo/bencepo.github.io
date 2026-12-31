@@ -1222,15 +1222,15 @@ def build():
         "**Item tooltips**: vendor, auction and disenchant value, each switchable.",
         "**Share prices in game**: optional, item prices only, never your gold or purchases.",
         "`/vf` shows or hides VendorFloor at the auction house, `/vf menu` opens the menu.",
-    ]), '''<section class="section" id="new"><h2 class="sbar">''' + ic("sparkle") + '''New in 2.1</h2>
-    <p class="lead">A page just for sniping, groups that tell you what is worth buying, and a Sell side that knows what you paid. Out now for everyone on CurseForge and Wago.</p>
+    ]), '''<section class="section" id="new"><h2 class="sbar">''' + ic("sparkle") + '''New in 2.2</h2>
+    <p class="lead">Fewer clicks to a find, a mailbox that writes letters, and no more gold tied up for weeks. Out now for everyone on CurseForge and Wago.</p>
     ''' + feats([
-        ("◎", "Snipe", "Auctions below what a merchant pays, the best one large on top. It goes on in a small window while you buy or sell."),
-        ("◈", "Groups", "Name what you want, such as weapons of the Monkey or a list of materials. A full scan shows what is on sale clearly below its value."),
-        ("⚖", "Item card", "Right-click an item: what is left of it at the auction house, disenchanted or at a merchant, next to what you paid."),
-        ("⇡", "Smarter selling", "The price counts what you paid and the deposits you lost. It says when a merchant or disenchanting brings more."),
-        ("▤", "Mailbox", "Sold, bought, expired and cancelled auctions with the profit of every sale, collected with one click."),
-        ("◷", "Today", "What is worth doing now, the most gold first."),
+        ("◎", "Snipe faster", "The button buys right away, because every find was checked when it was found. An item takes one click, stackable goods two. Missed finds stay in sight for 30 seconds."),
+        ("▤", "Mailbox with letters", "Read and send letters to your characters. More than 12 items go out in several letters by themselves."),
+        ("⇡", "No gold tied up", "What the market no longer pays for is offered at today's price after three days, or at a merchant or for disenchanting when that brings more."),
+        ("◈", "Buy 75 of them", "Set a number for goods that do not stack, too. The button counts along and stops when you have them."),
+        ("⚖", "Waylaid, counted right", "The planner takes only writs your level allows, counts what is in your bags and says what you pay first and what comes back."),
+        ("◷", "Number go up", "The profit of today's purchases, and if you like of the last 7 days and of all time."),
     ]) + '''<p class="small" style="margin-top:14px">Coming from 2.0? Profit is called Snipe now, Crafting moved to Buy, watchlist and Market Flips to Buy &gt; Groups. Your entries and limits are kept. Something wrong? Please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report it</a>.</p></section>
   <section class="section"><div class="note"><b style="color:var(--gold2)">Every purchase is your own click.</b> VendorFloor never buys, posts or cancels on its own. In English, Deutsch and Русский; <a href="https://github.com/Bencepo/VendorFloor/blob/main/CONTRIBUTING.md#translations">translations are welcome</a>.</div>
     <p class="small" style="margin-top:14px;text-align:center">Copied a ledger export in game? <a href="ledger/">Open the ledger page</a>.</p></section>''',
