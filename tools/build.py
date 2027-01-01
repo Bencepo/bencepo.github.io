@@ -15,6 +15,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CL = ROOT / "tools" / "changelogs"
 
+# Game versions and languages under the title (2.1). Only WoW Forever is tested in game so far.
+_ALL = "WoW Forever, Retail, Mists Classic, Burning Crusade Anniversary, Classic Era"
+PLAYS_ON = {
+    "trinketdock": _ALL,
+    "spikespotter": _ALL,
+    "swingcast": "WoW Forever, Mists Classic, Burning Crusade Anniversary, Classic Era",
+    "procflare": "WoW Forever; the proc alerts also on Burning Crusade Anniversary and Classic Era",
+    "profcd": "WoW Forever, Classic Era",
+    "stattrim": "WoW Forever", "transmogsweep": "WoW Forever", "leveltrail": "WoW Forever",
+}
+
+
+def plays_on(key):
+    if key not in PLAYS_ON:
+        return ""
+    return f'<div class="crest-sub" style="font-size:12px;opacity:.8">{html.escape(PLAYS_ON[key])} · English, Deutsch</div>'
+
+
 ADDONS = [
     dict(key="leveltrail", accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692, glow="rgba(95,211,154,.28)", tool=True,
          tag="Leveling and farming companion",
@@ -231,6 +249,7 @@ def crest(a, base, tiles=None, sub=None, demo=True):
     <img class="crest-logo" src="{base}assets/icons/{a["key"]}-256.png" alt="{a["name"]}">
     <h1>{a["name"]}</h1>
     <div class="crest-sub">{esc(sub or a["tag"])} · {esc(version_label(a["key"]))}</div>
+    {plays_on(a["key"])}
     <div class="crest-div"><i></i></div>
     <p class="lead">{esc(a["blurb"])}</p>
     <div class="tiles">{t}</div>
