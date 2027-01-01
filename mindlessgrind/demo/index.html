@@ -47,7 +47,7 @@
   <nav class="ap-tabs" aria-label="Mindless Grind"><a href="../../mindlessgrind/">Overview</a><a href="../../mindlessgrind/features/">Features</a><a href="../../mindlessgrind/demo/" aria-current=page>Try it</a><a href="../../mindlessgrind/settings/">Settings</a><a href="../../mindlessgrind/changelog/">Changelog</a></nav>
   
   <div class="ap-get"><a class="dark" href="https://addons.wago.io/addons/mindlessgrind" target="_blank" rel="noopener">Get the beta on Wago</a></div>
-  <p class="ap-meta"><span>v0.1.0-beta</span><a href="https://github.com/Bencepo/MindlessGrind/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
+  <p class="ap-meta"><span>v0.2.0-beta</span><a href="https://github.com/Bencepo/MindlessGrind/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
 </div></section>
 <section class="ap-main"><h1>Try it</h1><p class="lead">A recreation in your browser, close to what you see in game.</p>
 <div class="grid2">
@@ -60,7 +60,7 @@
         <img id="mgSkull" src="../../media/mindlessgrind/skull.png" alt="" hidden><img class="eye" src="../../media/mindlessgrind/eye.png" alt="" hidden><img class="eye b" src="../../media/mindlessgrind/eye.png" alt="" hidden>
         <b id="mgX"></b><i>E</i>
       </div>
-      <div class="mgnext" id="mgNext">Stealth</div>
+      <div class="mgnext" id="mgNext">Find a target</div>
       <div class="mgsay" id="mgSay" aria-live="polite"></div>
     </div>
     <div class="mghp"><i id="mgHp"></i></div>
@@ -88,7 +88,7 @@
 (function(){
   const $ = id => document.getElementById(id), LAST = 8000;
   const LOOPS = {
-    rogue: [["Stealth", "eye_off", "#4b4360"], ["Find a target", "target", "#7a3326"], ["Pick Pocket", "coin", "#80661f"], ["Ambush", "sword", "#7b2230", 40], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Eviscerate", "droplet", "#8a1f2b", 20]],
+    rogue: [["Find a target", "target", "#7a3326"], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Eviscerate", "droplet", "#8a1f2b", 40]],
     hunter: [["Find a target", "target", "#7a3326"], ["Serpent Sting", "droplet", "#3d6b2c", 25], ["Arcane Shot", "sparkle", "#4a3a8a", 25], ["Multi-Shot", "layers", "#7a5a22", 30], ["Arcane Shot", "sparkle", "#4a3a8a", 20]],
     warrior: [["Find a target", "target", "#7a3326"], ["Charge", "pulse", "#80661f", 15], ["Mortal Strike", "sword", "#7b2230", 35], ["Overpower", "flame", "#8a3a26", 25], ["Heroic Strike", "sword", "#8a4a26", 25]] };
   const QUIPS = { 10: "Ten. Your brain may leave now.", 25: "Twenty-five. Nobody is steering.", 50: "Fifty. The key is doing its best.", 100: "One hundred. Blink twice if you are fine." };

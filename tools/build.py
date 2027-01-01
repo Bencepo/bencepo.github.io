@@ -88,7 +88,7 @@ ADDONS = [
          points=["One key for the whole grind, every class", "Learns from the way you play", "Kill streaks with a ring and rising tones"],
          accent="#f5785c", name="Mindless Grind", slug="mindless-grind", cf=1923869,
          tag="One button that learns how you play",
-         blurb="Press one key again and again: Mindless Grind picks the next step, from buffs, pet or Stealth to the target and the fight. It reads your talents, learns from your own fights and counts your kill streaks. For all nine classes, in beta.",
+         blurb="Press one key again and again: Mindless Grind picks the next step, from buffs and pet to the target and the fight. It reads your talents, learns from your own fights, counts your kill streaks and hands you ready-made macros. For all nine classes, in beta.",
          wago="https://addons.wago.io/addons/mindlessgrind"),
 ]
 A = {a["key"]: a for a in ADDONS}
@@ -951,7 +951,7 @@ MG_DEMO = '''
         <img id="mgSkull" src="../media/mindlessgrind/skull.png" alt="" hidden><img class="eye" src="../media/mindlessgrind/eye.png" alt="" hidden><img class="eye b" src="../media/mindlessgrind/eye.png" alt="" hidden>
         <b id="mgX"></b><i>E</i>
       </div>
-      <div class="mgnext" id="mgNext">Stealth</div>
+      <div class="mgnext" id="mgNext">Find a target</div>
       <div class="mgsay" id="mgSay" aria-live="polite"></div>
     </div>
     <div class="mghp"><i id="mgHp"></i></div>
@@ -996,7 +996,7 @@ MG_JS = '''
 (function(){
   const $ = id => document.getElementById(id), LAST = 8000;
   const LOOPS = {
-    rogue: [["Stealth", "eye_off", "#4b4360"], ["Find a target", "target", "#7a3326"], ["Pick Pocket", "coin", "#80661f"], ["Ambush", "sword", "#7b2230", 40], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Eviscerate", "droplet", "#8a1f2b", 20]],
+    rogue: [["Find a target", "target", "#7a3326"], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Eviscerate", "droplet", "#8a1f2b", 40]],
     hunter: [["Find a target", "target", "#7a3326"], ["Serpent Sting", "droplet", "#3d6b2c", 25], ["Arcane Shot", "sparkle", "#4a3a8a", 25], ["Multi-Shot", "layers", "#7a5a22", 30], ["Arcane Shot", "sparkle", "#4a3a8a", 20]],
     warrior: [["Find a target", "target", "#7a3326"], ["Charge", "pulse", "#80661f", 15], ["Mortal Strike", "sword", "#7b2230", 35], ["Overpower", "flame", "#8a3a26", 25], ["Heroic Strike", "sword", "#8a4a26", 25]] };
   const QUIPS = { 10: "Ten. Your brain may leave now.", 25: "Twenty-five. Nobody is steering.", 50: "Fifty. The key is doing its best.", 100: "One hundred. Blink twice if you are fine." };
@@ -1265,7 +1265,7 @@ def build():
     ]), demo=(PC_DEMO, PC_CSS, PC_JS))
 
     addon_pages("mindlessgrind", [
-        ("✦", "The whole loop", "Not just a rotation: get ready, find a target, open, fight, next. One press casts at most one spell."),
+        ("✦", "The whole loop", "Not just a rotation: get ready, find a target, open, fight, next. One press of the loop casts at most one spell."),
         ("⚔", "All nine classes", "Reads your talents, picks the priority list of your tree and adds the spells your talents bring. Respec, level up or change your weapon and it follows."),
         ("✎", "Learns from you", "Fight by hand for a while and it makes a list from your own spells and order. The data stays on your computer."),
         ("⧗", "Learns your fights", "Damage over time and Hunter's Mark only when your enemies live long enough for them, Cleave and the like only when your last fights had several enemies at once."),
@@ -1274,13 +1274,16 @@ def build():
         ("◎", "Next small goal", "Now and then a short word: kills to your next level, or to your best streak."),
         ("◆", "Vendor hint", "One hint for full bags, worn gear and little ammunition, out of combat."),
         ("▢", "Out of the way", "A small round symbol shows the next spell and your key. It comes when you press and fades when you stop."),
+        ("◩", "Macros for your class", "Ready-made macros for the spells you have learned: Pick Pocket before every rogue opener, Bloodrage with Battle Shout, one key for all your pet needs. A click puts one on your cursor."),
+        ("◈", "Stealth is your choice", "Rogues go straight into the fight. Stealth and Pick Pocket come in for junkboxes from level 20, or before every pull: a click on the symbol switches it."),
         ("⌘", "No new key bindings", "Drop its macro on your action bar and keep your key. It checks that the macro is there, also after Stealth or a form swapped the bar."),
     ], lst([
         "Its own **settings window**: `/mindless`, the minimap button, or a right-click on the symbol.",
         "**Loop**: macro or key, your build, a switch for every spell and buff.",
+        "**Macros**: ready-made macros for your class, one click each. `/mindless macros` opens the tab.",
         "**Streaks**: how long a streak lasts, the sound of a kill (rising tones, game sounds or your own), goals, vendor hint and receipt.",
         "**Look**: size, opacity and colour of the symbol, or hide it while the macro is on your bar. Place it in the game's Edit Mode.",
-        "`/mindless test` shows a streak, `/mindless receipt` the receipt.",
+        "`/mindless stealth` switches Stealth for rogues, `/mindless test` shows a streak, `/mindless receipt` the receipt.",
     ]), demo=(MG_DEMO, MG_CSS, MG_JS), notes='''<div class="note"><b style="color:var(--gold2)">What it does not do.</b> Nothing is cast, targeted or moved without your key press, and you loot yourself. Heals, shields and Mend Pet stay yours: in combat the game does not let addons read health, so the fight is a fixed priority list.</div>
 <div class="note"><b style="color:var(--gold2)">This is a beta.</b> How does it play for you? <a href="https://github.com/Bencepo/MindlessGrind/issues/new/choose" target="_blank" rel="noopener">Tell me</a> your class, your build and what <code>/mindless debug</code> prints.</div>''')
 

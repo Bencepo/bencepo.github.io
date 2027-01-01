@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta
+
+- Rogues go straight into the fight now. Stealth and Pick Pocket are a choice: off, only for enemies of level 20 and up, where junkboxes can turn up, or before every pull. A click on the symbol or `/mindless stealth` switches it on and off.
+- New tab Macros: ready-made macros for your class, for example Pick Pocket before every opener, Bloodrage with Battle Shout or one key for all your pet needs. A click puts one on your cursor. Only for spells you have learned, and a macro you change stays yours. `/mindless macros` opens it.
+
 ## 0.1.0-beta
 
 First beta, for all nine classes. Please tell me how it plays: your class, your build and what `/mindless debug` prints, as a comment on CurseForge or an issue on GitHub.
