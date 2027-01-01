@@ -10,193 +10,32 @@
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/bencepo-256.png">
 <meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="assets/icons/bencepo-64.png">
-<link rel="stylesheet" href="assets/site.css?v=d89fc429">
-<style>
-.homehero{text-align:center;padding-top:84px}
-.homehero h1{margin-left:auto;margin-right:auto;font-size:46px;max-width:900px}
-.homehero h1 small{display:block;font-size:26px;color:var(--text);margin-top:10px;letter-spacing:1px}
-.homehero .lead{margin-left:auto;margin-right:auto}
-.homehero .ctas{justify-content:center}
-.iconrow{display:flex;justify-content:center;gap:22px;margin-top:46px;flex-wrap:wrap}
-.iconrow a{position:relative;display:block;border-radius:20px;transition:transform .25s}
-.iconrow a::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);z-index:-1;opacity:.8}
-.iconrow img{width:92px;height:92px;border-radius:20px;display:block;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
-.iconrow a:nth-child(2) img{animation-delay:-1.2s}.iconrow a:nth-child(3) img{animation-delay:-2.4s}.iconrow a:nth-child(4) img{animation-delay:-3.6s}.iconrow a:nth-child(5) img{animation-delay:-4.8s}
-.iconrow a:hover{transform:scale(1.08)}
-.ticks{list-style:none;padding:0;margin:0;color:var(--muted)}
-.ticks li{padding-left:24px;position:relative;margin:8px 0}
-.ticks li::before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:12px;top:3px}
-.vidwide{position:relative;display:block;max-width:860px;margin:20px auto 0}
-.vidwide img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px var(--line2),0 14px 30px rgba(0,0,0,.6)}
-.vidwide .play{position:absolute;left:26%;top:84%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.65);color:var(--gold);font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--gold);transition:transform .2s}
-.vidwide:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-.vidwide .dur{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.75);color:var(--text);font-size:13px;padding:2px 8px;border-radius:6px}
-@media(max-width:860px){.vidwide .play{width:40px;height:40px;font-size:16px;top:87%}.homehero h1{font-size:36px}.iconrow img{width:64px;height:64px}}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=0e556522">
+
 </head>
-<body style="--accent:#e0b45a">
+<body style="--accent:#e0b45a" class="home">
 <!--@header--><header class="top"><div class="wrap">
-  <a class="brand" href=""><img src="assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="leveltrail/" title="Bonanza"><img src="assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="vendorfloor/" title="VendorFloor"><img src="assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="procflare/" title="ProcFlare"><img src="assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="swingcast/" title="SwingCast"><img src="assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="stattrim/" title="StatTrim"><img src="assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="transmogsweep/" title="TransmogSweep"><img src="assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="trinketdock/" title="TrinketDock"><img src="assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="spikespotter/" title="SpikeSpotter"><img src="assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="profcd/" title="ProfCD"><img src="assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
-  <div class="spacer"></div>
-  <a class="btn sm" href="#import">Import export</a>
+  <a class="brand" href="./"><img src="assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <nav class="nav" aria-label="Main"><a href="addons/">Addons</a><a href="set/">Sets</a><a href="import/">Import</a><a href="videos/">Videos</a><a href="feedback/">Feedback</a></nav>
 </div></header><!--/@header-->
-<main>
-<div class="wrap">
-  <section class="hero homehero">
-    <div class="wordmark"><span class="orn"></span><h1 class="goldtext">Bencepo</h1><span class="orn r"></span></div>
-    <div class="tagline">Lightweight addons for WoW Forever</div>
-    <p class="lead">Small addons for proc alerts, the cast bar, trinkets, the character window, the auction house, transmogs, profession cooldowns, farming and leveling. Light on memory, set up with buttons, never with walls of chat commands.</p>
-    <div class="ctas"><a class="btn primary" href="#addons">Browse the addons</a><a class="btn" href="#import">Paste an export</a></div>
-    <div class="iconrow"><a href="leveltrail/" title="Bonanza" style="--glow:rgba(95,211,154,.28)"><img src="assets/icons/leveltrail-128.png" alt="Bonanza"></a><a href="vendorfloor/" title="VendorFloor" style="--glow:rgba(224,112,60,.32)"><img src="assets/icons/vendorfloor-128.png" alt="VendorFloor"></a><a href="procflare/" title="ProcFlare" style="--glow:rgba(240,190,90,.32)"><img src="assets/icons/procflare-128.png" alt="ProcFlare"></a><a href="swingcast/" title="SwingCast" style="--glow:rgba(90,120,230,.32)"><img src="assets/icons/swingcast-128.png" alt="SwingCast"></a><a href="stattrim/" title="StatTrim" style="--glow:rgba(110,160,240,.28)"><img src="assets/icons/stattrim-128.png" alt="StatTrim"></a><a href="transmogsweep/" title="TransmogSweep" style="--glow:rgba(163,53,238,.32)"><img src="assets/icons/transmogsweep-128.png" alt="TransmogSweep"></a><a href="trinketdock/" title="TrinketDock" style="--glow:rgba(79,195,247,.30)"><img src="assets/icons/trinketdock-128.png" alt="TrinketDock"></a><a href="spikespotter/" title="SpikeSpotter" style="--glow:rgba(255,138,61,.30)"><img src="assets/icons/spikespotter-128.png" alt="SpikeSpotter"></a><a href="profcd/" title="ProfCD" style="--glow:rgba(140,204,242,.30)"><img src="assets/icons/profcd-128.png" alt="ProfCD"></a></div>
-  </section>
-
-  <section class="section" id="addons">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/grid.png)"></span>Every addon, one style</h2>
-    <p class="lead">All of them are free, all of them work together, and none of them needs a configuration marathon.</p>
-    <div class="addons"><div class="acard reveal" style="--card:#7fbf3f">
-  <div class="head"><img src="assets/icons/leveltrail-128.png" alt=""><div><h3>Bonanza</h3><div class="small">Leveling and farming companion</div></div></div>
-  <p>Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="leveltrail/">Open the page</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/bonanza" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/bonanza" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#e0b45a">
-  <div class="head"><img src="assets/icons/vendorfloor-128.png" alt=""><div><h3>VendorFloor</h3><div class="small">Snipe, buy and sell at the auction house</div></div></div>
-  <p>A full auction house addon. Snipe: auctions below what a merchant pays. Buy: search, groups of what sells again, profitable crafts, shopping lists and a Waylaid planner. Sell: post at a price that knows what you paid, watch your auctions, see your statistics.</p>
-  <div class="meta"><span class="tag">v2.2.0</span></div>
-  <div class="links"><a class="btn gold sm" href="vendorfloor/">Details</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/vendorfloor" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#4fb2ff">
-  <div class="head"><img src="assets/icons/procflare-128.png" alt=""><div><h3>ProcFlare</h3><div class="small">Never miss a proc</div></div></div>
-  <p>A big pulsing Clearcasting alert with sound and screen flash, small icons with a countdown for weapon, trinket and talent procs, one icon for missing class buffs and an optional consumables bar.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="procflare/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#ff8c1a">
-  <div class="head"><img src="assets/icons/swingcast-128.png" alt=""><div><h3>SwingCast</h3><div class="small">Cast bar plus swing timer</div></div></div>
-  <p>Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="swingcast/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/swingcast" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#1ec93c">
-  <div class="head"><img src="assets/icons/stattrim-128.png" alt=""><div><h3>StatTrim</h3><div class="small">A tidy character window</div></div></div>
-  <p>Hide, merge and reorder categories and stats right inside the character window, with item levels on your gear and profiles per character or spec. Works in combat.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="stattrim/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#a335ee">
-  <div class="head"><img src="assets/icons/transmogsweep-128.png" alt=""><div><h3>TransmogSweep</h3><div class="small">Collect transmogs from the auction house</div></div></div>
-  <p>Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also completes transmog sets and finds the recipes, pets, mounts and toys you are missing. Buy them top to bottom with one button.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="transmogsweep/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/transmogsweep" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#4fc2f7">
-  <div class="head"><img src="assets/icons/trinketdock-128.png" alt=""><div><h3>TrinketDock</h3><div class="small">A light trinket menu</div></div></div>
-  <p>Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Swap rules for mounted and rested put the right trinket on by themselves.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="trinketdock/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/trinketdock" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#e5392d">
-  <div class="head"><img src="assets/icons/spikespotter-128.png" alt=""><div><h3>SpikeSpotter</h3><div class="small">Find the addon behind the stutter</div></div></div>
-  <p>Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game&#x27;s own addon profiler which addons used those frames and ranks them, with a report and plain tips for each addon.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="spikespotter/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/spikespotter" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#1ec83c">
-  <div class="head"><img src="assets/icons/profcd-128.png" alt=""><div><h3>ProfCD</h3><div class="small">Profession cooldowns at a glance</div></div></div>
-  <p>Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for, get an alert when one is ready, and a shopping list for the rest.</p>
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="profcd/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/profcd" target="_blank" rel="noopener">Wago</a></div>
-</div></div>
-  </section>
-
-  <section class="section" id="videos">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>All nine addons in 2 minutes</h2>
-    <p class="lead">What is new in version 2.0. The video opens on YouTube; nothing from YouTube loads on this page.</p>
-    <a class="vidwide reveal" href="https://youtu.be/xLLpcn3PRtI" target="_blank" rel="noopener"><img src="assets/video/addons-2-0.jpg" alt="Bencepo Addons 2.0: nine addons, one update" width="1280" height="720" loading="lazy"><span class="play">▶</span><span class="dur">2:01</span></a>
-    <div style="text-align:center;margin-top:18px"><a class="btn" href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">More videos on YouTube</a></div>
-  </section>
-
-  <section class="section" id="import">
-    <div class="split">
-      <div>
-        <div class="eyebrow">Import hub</div>
-        <h2 class="goldtext" style="font-size:30px;margin:6px 0 8px">Paste your leveling run</h2>
-        <p class="lead">Type <code>/trail</code> in game, copy the export and paste it here. Nothing is uploaded, the page reads it in your browser.</p>
-        <ul class="ticks">
-          <li>Time per level, XP sources, deaths, gear and records.</li>
-          <li>Compare your characters side by side.</li>
-          <li>A share image for Discord.</li>
-        </ul>
-        <p class="small">A VendorFloor export works here too and opens the <a href="vendorfloor/ledger/">ledger page</a>.</p>
-      </div>
-      <div class="panel dropzone" id="hub">
-        <h2>Your export <span class="small">paste or drop a text file</span></h2>
-        <textarea id="hubText" spellcheck="false" placeholder='{"levelTrail":2,...}  or  {"vendorFloor":1,...}'></textarea>
-        <div class="row" style="margin-top:12px">
-          <button class="primary" id="hubGo">Open my data</button>
-          <span class="small" id="hubKind">Detects the addon on its own.</span>
-        </div>
-        <div class="msg" id="hubMsg"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/gear.png)"></span>Small on purpose</h2>
-    <div class="features" style="margin-top:20px">
-      <div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span></div><b>Buttons, not commands</b><span>Every setting lives in the options window or behind the minimap button. Chat commands exist, but you never need them.</span></div>
-      <div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span></div><b>Light and quiet</b><span>No work while nothing happens. Each release gets a performance review and a code check with the WoW API annotations.</span></div>
-      <div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/star.png)"></span></div><b>Private by design</b><span>The web pages read your export in the browser. No accounts, no uploads, no cookies. Your exports never leave your browser.</span></div>
-      <div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/gavel.png)"></span></div><b>Made for Forever</b><span>Built around Forever's limits, such as the hidden combat log and secret values, instead of pretending they are not there.</span></div>
-    </div>
-  </section>
-
-  <section class="section" id="community">
-  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
-  <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
-  <div class="grid3">
-    <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
-      <div class="row" style="margin-bottom:8px"><a class="btn sm gold" href="https://github.com/Bencepo/Bonanza/issues/new/choose" target="_blank" rel="noopener">Bonanza</a><a class="btn sm gold" href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm gold" href="https://github.com/Bencepo/ProcFlare/issues/new/choose" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm gold" href="https://github.com/Bencepo/SwingCast/issues/new/choose" target="_blank" rel="noopener">SwingCast</a><a class="btn sm gold" href="https://github.com/Bencepo/StatTrim/issues/new/choose" target="_blank" rel="noopener">StatTrim</a><a class="btn sm gold" href="https://github.com/Bencepo/TransmogSweep/issues/new/choose" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm gold" href="https://github.com/Bencepo/TrinketDock/issues/new/choose" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm gold" href="https://github.com/Bencepo/SpikeSpotter/issues/new/choose" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm gold" href="https://github.com/Bencepo/ProfCD/issues/new/choose" target="_blank" rel="noopener">ProfCD</a></div>
-      <div class="row"><a class="btn sm" href="https://www.curseforge.com/wow/addons/bonanza#comments" target="_blank" rel="noopener">Bonanza</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor#comments" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare#comments" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast#comments" target="_blank" rel="noopener">SwingCast</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim#comments" target="_blank" rel="noopener">StatTrim</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/transmogsweep#comments" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock#comments" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter#comments" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/profcd#comments" target="_blank" rel="noopener">ProfCD</a></div></div>
-    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit. Names can be hidden.</p>
-      <div class="row"><a class="btn sm gold" href="leveltrail/#demo">Bonanza demo</a></div></div>
-    <div class="panel reveal"><h2>Suggest a feature</h2><p class="small">Ideas that make leveling faster or the UI calmer have the best chance. Comments on CurseForge reach me directly.</p>
-      <div class="row"><a class="btn sm" href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">All projects on CurseForge</a></div></div>
-  </div>
-  <div class="panel support reveal" style="margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:260px"><h2 style="margin-bottom:6px">Support the addons</h2><p class="small" style="margin:0">All addons and pages are free and stay free, without ads or cookies. A privacy-friendly counter only tallies page views. If they save you time in game, a tip keeps new features and fixes coming.</p></div>
-    <a class="btn primary" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Support on Ko-fi</a>
-  </div>
-</section>
-</div>
+<main class="live">
+<svg class="scene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10222f"/><stop offset=".55" stop-color="#28566a"/><stop offset=".78" stop-color="#c98a55"/></linearGradient></defs>
+<rect width="1440" height="900" fill="url(#sky)"/>
+<path d="M0 470 L140 360 L230 430 L360 290 L470 420 L580 350 L720 470 L850 400 L960 460 L1120 330 L1230 420 L1340 350 L1440 430 V900 H0Z" fill="#2c5263"/>
+<path d="M0 560 L120 480 L260 560 L400 470 L560 575 L700 530 L860 590 L1040 500 L1180 580 L1320 490 L1440 560 V900 H0Z" fill="#1d3b49"/>
+<path d="M0 650 C240 600 420 660 640 640 S1080 600 1440 660 V900 H0Z" fill="#132a35"/>
+<g fill="#0c1d26"><path d="M60 720 l34-150 34 150z M110 740 l40-190 40 190z M1290 730 l38-180 38 180z M1350 750 l34-150 34 150z M230 730 l24-100 24 100z M1220 730 l24-104 24 104z"/><path d="M0 720 C300 690 500 740 760 730 S1200 700 1440 730 V900 H0Z"/></g>
+</svg>
+<div class="screen"><div class="col"><div class="slot  on" data-addon="vendorfloor" style="--c:#e0b45a"><div class="win"><h2>VendorFloor <small id="vfSum"></small></h2><button type="button" class="wr" data-profit="120"><span>Linen Cloth x20</span><b>+1g 20s</b></button><button type="button" class="wr" data-profit="86"><span>Iron Bar x10</span><b>+86s</b></button><button type="button" class="wr" data-profit="74"><span>Silk Cloth x20</span><b>+74s</b></button></div><button class="ghost" type="button">+ Auction finds</button></div><div class="slot  on" data-addon="transmogsweep" style="--c:#c17df7"><div class="win"><h2>TransmogSweep</h2><div class="looksrow"><button type="button" aria-pressed="false" aria-label="Helm, 12s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20 V11 A7 7 0 0 1 19 11 V20 H14 V13 H10 V20Z"/></svg>12s</button><button type="button" aria-pressed="false" aria-label="Chest, 40s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3 L3 7 L5 11 L7 10 V21 H17 V10 L19 11 L21 7 L16 3 C15 6 9 6 8 3Z"/></svg>40s</button><button type="button" aria-pressed="false" aria-label="Boots, 95s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3 H12 V14 L20 17 V21 H6Z"/></svg>95s</button><button type="button" aria-pressed="false" aria-label="Shield, 1g 10s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z"/></svg>1g 10s</button></div></div><button class="ghost" type="button">+ Missing looks</button></div><div class="slot " data-addon="spikespotter" style="--c:#f26a5e"><div class="win"><h2>SpikeSpotter</h2><div class="spikes" aria-hidden="true"><i style="height:26%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:100%"></i><i style="height:34%"></i><i style="height:22%"></i><i style="height:28%"></i></div><div class="wr "><span>Found the stutter</span><b>126 ms</b></div></div><button class="ghost" type="button">+ FPS drops</button></div></div><div class="col mid"><h1>Switch them on.<br>See what changes.</h1><div class="slot proc on" data-addon="procflare" style="--c:#4fb2ff"><div class="win"><svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#1266b4" stroke="#a9dcff" stroke-width="4"/><path d="M60 20 L67 53 L100 60 L67 67 L60 100 L53 67 L20 60 L53 53Z" fill="#eaf7ff"/></svg><div class="cc">Clearcasting <span id="ccT">12</span></div></div><button class="ghost" type="button">+ Proc alert</button></div><div class="slot bar on" data-addon="swingcast" style="--c:#ff8c1a"><div class="win"><div class="cast"><i id="castFill"></i><span>Frostbolt</span><b id="castT">1.9 / 3.0</b></div><div class="swing"><i id="swingFill"></i></div></div><button class="ghost" type="button">+ Cast bar and swing timer</button></div><div class="slot dockslot" data-addon="trinketdock" style="--c:#4fc2f7"><div class="win"><button type="button" class="trk t1" aria-label="Top trinket"></button><button type="button" class="trk t2" aria-label="Bottom trinket"></button></div><button class="ghost" type="button">+ Trinkets</button></div></div><div class="col"><div class="slot radar on" data-addon="bonanza" style="--c:#7fbf3f"><div class="win"><svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#0d2a22" stroke="#e0b45a" stroke-width="4"/><circle cx="40" cy="40" r="22" fill="none" stroke="#3d8a6b" stroke-width="2"/><path class="beam" d="M40 40 L40 6 A34 34 0 0 1 70 24Z" fill="#4fbf92" opacity=".7"/><circle cx="54" cy="28" r="4" fill="#ffc65c"/><circle cx="25" cy="50" r="4" fill="#b28cff"/></svg><div><h2>Bonanza</h2><div class="wr "><span>Gold / h</span><b><span id="gph">18g 40s</span></b></div><div class="wr "><span>XP / h</span><b><span id="xph">24.3k</span></b></div></div></div><button class="ghost" type="button">+ Gold and XP per hour</button></div><div class="slot  on" data-addon="profcd" style="--c:#1ec83c"><div class="win"><h2>ProfCD</h2><div class="wr ok"><span>Transmute</span><b>Ready</b></div><div class="wr "><span>Mooncloth</span><b>22h 06m</b></div><div class="wr "><span>Salt Shaker</span><b>1d 04h</b></div></div><button class="ghost" type="button">+ Profession cooldowns</button></div><div class="slot " data-addon="stattrim" style="--c:#1ec93c"><div class="win"><h2>StatTrim</h2><button type="button" class="wr stat" aria-pressed="false"><span>Crit chance</span><b>22.7%</b></button><button type="button" class="wr stat" aria-pressed="false"><span>Attack power</span><b>260</b></button><button type="button" class="wr stat" aria-pressed="false"><span>Resistances</span><b>15</b></button></div><button class="ghost" type="button">+ Character stats</button></div></div></div>
+<section class="dock" aria-label="Addons"><div class="dockrow"><button type="button" data-addon="bonanza" aria-pressed="true" data-line="shows gold, XP and kills per hour and where to farm next." data-name="Bonanza"><img src="assets/icons/leveltrail-128.png" alt="" width="58" height="58"><span>Bonanza</span></button><button type="button" data-addon="vendorfloor" aria-pressed="true" data-line="finds auctions below what a merchant pays." data-name="VendorFloor"><img src="assets/icons/vendorfloor-128.png" alt="" width="58" height="58"><span>VendorFloor</span></button><button type="button" data-addon="procflare" aria-pressed="true" data-line="makes sure you never miss a proc." data-name="ProcFlare"><img src="assets/icons/procflare-128.png" alt="" width="58" height="58"><span>ProcFlare</span></button><button type="button" data-addon="swingcast" aria-pressed="true" data-line="adds cast time, latency and a swing timer to your cast bar." data-name="SwingCast"><img src="assets/icons/swingcast-128.png" alt="" width="58" height="58"><span>SwingCast</span></button><button type="button" data-addon="stattrim" aria-pressed="false" data-line="hides the stats you do not care about." data-name="StatTrim"><img src="assets/icons/stattrim-128.png" alt="" width="58" height="58"><span>StatTrim</span></button><button type="button" data-addon="transmogsweep" aria-pressed="true" data-line="lists the looks you are missing, cheapest first." data-name="TransmogSweep"><img src="assets/icons/transmogsweep-128.png" alt="" width="58" height="58"><span>TransmogSweep</span></button><button type="button" data-addon="trinketdock" aria-pressed="false" data-line="swaps your trinkets, queued in combat." data-name="TrinketDock"><img src="assets/icons/trinketdock-128.png" alt="" width="58" height="58"><span>TrinketDock</span></button><button type="button" data-addon="spikespotter" aria-pressed="false" data-line="finds the addon behind the stutter." data-name="SpikeSpotter"><img src="assets/icons/spikespotter-128.png" alt="" width="58" height="58"><span>SpikeSpotter</span></button><button type="button" data-addon="profcd" aria-pressed="true" data-line="tracks profession cooldowns on all your characters." data-name="ProfCD"><img src="assets/icons/profcd-128.png" alt="" width="58" height="58"><span>ProfCD</span></button></div>
+<div class="dockinfo"><p aria-live="polite"><b id="curName">ProcFlare</b> <span id="curLine">makes sure you never miss a proc.</span></p><a class="btn red" id="curOpen" href="procflare/">Open ProcFlare</a><button type="button" id="allBtn">All on</button></div></section>
 </main>
 <!--@footer--><footer class="site"><div class="wrap">
-  <div class="cols">
-    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it.</p>
-      <a href="#community">Feedback, bugs and ideas</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Support on Ko-fi</a></div>
-    <div><h4>Addons</h4><a href="leveltrail/">Bonanza</a><a href="vendorfloor/">VendorFloor</a><a href="procflare/">ProcFlare</a><a href="swingcast/">SwingCast</a><a href="stattrim/">StatTrim</a><a href="transmogsweep/">TransmogSweep</a><a href="trinketdock/">TrinketDock</a><a href="spikespotter/">SpikeSpotter</a><a href="profcd/">ProfCD</a></div>
-    <div><h4>Download</h4><a href="https://www.curseforge.com/wow/addons/bonanza" target="_blank" rel="noopener">Bonanza on CurseForge</a><a href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">VendorFloor on CurseForge</a><a href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">ProcFlare on CurseForge</a><a href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">SwingCast on CurseForge</a><a href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">StatTrim on CurseForge</a><a href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">TransmogSweep on CurseForge</a><a href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">TrinketDock on CurseForge</a><a href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">SpikeSpotter on CurseForge</a><a href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">ProfCD on CurseForge</a></div>
-  </div>
-  <div class="legal"><a href="privacy/" style="display:inline">Privacy</a> · <a href="impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
+  <nav aria-label="More"><a href="about/">About</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">YouTube</a><a href="privacy/">Privacy</a><a href="impressum/">Impressum</a></nav>
+  <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
 </div></footer><!--/@footer-->
-<script src="assets/site.js?v=d89fc429"></script>
-<script>
-(function(){
-  const t = document.getElementById("hubText"), msg = document.getElementById("hubMsg"), kind = document.getElementById("hubKind"), hub = document.getElementById("hub");
-  const NAMES = { leveltrail: "Bonanza", vendorfloor: "VendorFloor" };
-  function check() {
-    const k = BENCEPO.detect(t.value);
-    kind.textContent = k ? `Recognised: ${NAMES[k]} export.` : t.value.trim() ? "Not recognised yet." : "Detects the addon on its own.";
-    kind.className = "small" + (k ? " good" : "");
-    return k;
-  }
-  function go() {
-    const k = check();
-    if (!t.value.trim()) { msg.textContent = "Paste an export first."; msg.className = "msg err"; return; }
-    if (!k) { msg.textContent = "This is not a Bonanza or VendorFloor export. Copy it again with Ctrl+C in the addon's export window."; msg.className = "msg err"; return; }
-    BENCEPO.handoff(k, t.value, "");
-  }
-  t.addEventListener("input", check);
-  t.addEventListener("paste", () => setTimeout(() => { if (check()) go(); }, 0));
-  document.getElementById("hubGo").onclick = go;
-  ["dragenter","dragover"].forEach(e => hub.addEventListener(e, ev => { ev.preventDefault(); hub.classList.add("over"); }));
-  ["dragleave","drop"].forEach(e => hub.addEventListener(e, () => hub.classList.remove("over")));
-  hub.addEventListener("drop", ev => { ev.preventDefault(); const f = ev.dataTransfer.files && ev.dataTransfer.files[0];
-    if (f) f.text().then(x => { t.value = x; go(); }); else { t.value = ev.dataTransfer.getData("text"); go(); } });
-})();
-</script>
+<script src="assets/site.js?v=0e556522"></script>
+<script src="assets/home.js?v=0e556522"></script>
 </body>
 </html>

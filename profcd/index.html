@@ -10,179 +10,30 @@
 <meta property="og:image" content="https://bencepo.github.io/assets/icons/profcd-256.png">
 <meta name="theme-color" content="#110e0b">
 <link rel="icon" type="image/png" href="../assets/icons/profcd-64.png">
-<link rel="stylesheet" href="../assets/site.css?v=d89fc429">
-<style>
-.pcdemo{background:linear-gradient(180deg,#0d1a24,#05090d);border-color:#24506a}
-.pcstage{position:relative;height:72px}
-.pcmap{position:absolute;right:6px;top:0;width:64px;height:64px;border-radius:50%;background:radial-gradient(#2c3e2a,#14200f);border:3px solid #6b5a3a}
-.pcbtn{position:absolute;left:-14px;bottom:-6px;width:32px;height:32px;border-radius:50%;background:#0f1318;border:2px solid #8cccf2;color:#8cccf2;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;user-select:none}
-.pcbtn:hover{box-shadow:0 0 12px rgba(140,204,242,.6)}
-.pctip{display:none;position:absolute;right:84px;top:0;z-index:3;background:rgba(8,10,14,.96);border:1px solid #4a5a6a;border-radius:4px;padding:8px 10px;font-size:12px;min-width:220px}
-.pctip.on{display:block}
-.pctip .l{display:flex;justify-content:space-between;gap:14px;color:#e6e9ee}
-.pcwin{display:none;margin-top:10px;background:rgba(15,19,24,.97);border:1px solid #28313c;border-top:2px solid #8cccf2;border-radius:4px;padding:10px 12px;font-size:13px}
-.pcwin.on{display:block}
-.pcwin .r{display:grid;grid-template-columns:1fr 70px 1.2fr;gap:8px;padding:3px 0;cursor:default}
-.pcwin .r.go{cursor:pointer}.pcwin .r.go:hover{background:rgba(140,204,242,.08)}
-.pcwin .c{color:#ffd100;margin-top:6px}.pcwin .t{text-align:right;font-variant-numeric:tabular-nums}
-.pcg{color:#60ff60}.pcy{color:#ffd24d}.pcr{color:#ff6060}.pcm{color:#8d97a5}
-</style>
+<link rel="stylesheet" href="../assets/site.css?v=0e556522">
+
 </head>
-<body style="--accent:#1ec83c">
+<body style="--accent:#1ec83c;--side:#1ec83c">
 <!--@header--><header class="top"><div class="wrap">
-  <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo<b>·</b>Addons</span></a>
-  <nav class="nav"><a href="../leveltrail/" title="Bonanza"><img src="../assets/icons/leveltrail-64.png" alt=""><span>Bonanza</span></a><a href="../vendorfloor/" title="VendorFloor"><img src="../assets/icons/vendorfloor-64.png" alt=""><span>VendorFloor</span></a><a href="../procflare/" title="ProcFlare"><img src="../assets/icons/procflare-64.png" alt=""><span>ProcFlare</span></a><a href="../swingcast/" title="SwingCast"><img src="../assets/icons/swingcast-64.png" alt=""><span>SwingCast</span></a><a href="../stattrim/" title="StatTrim"><img src="../assets/icons/stattrim-64.png" alt=""><span>StatTrim</span></a><a href="../transmogsweep/" title="TransmogSweep"><img src="../assets/icons/transmogsweep-64.png" alt=""><span>TransmogSweep</span></a><a href="../trinketdock/" title="TrinketDock"><img src="../assets/icons/trinketdock-64.png" alt=""><span>TrinketDock</span></a><a href="../spikespotter/" title="SpikeSpotter"><img src="../assets/icons/spikespotter-64.png" alt=""><span>SpikeSpotter</span></a><a href="../profcd/" title="ProfCD" class=on><img src="../assets/icons/profcd-64.png" alt=""><span>ProfCD</span></a></nav>
-  <div class="spacer"></div>
-  <a class="btn sm" href="../#import">Import export</a>
+  <a class="brand" href="../"><img src="../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <nav class="nav" aria-label="Main"><a href="../addons/" aria-current=page class=on>Addons</a><a href="../set/">Sets</a><a href="../import/">Import</a><a href="../videos/">Videos</a><a href="../feedback/">Feedback</a></nav>
 </div></header><!--/@header-->
-<main>
-<div class="wrap">
-  <section class="crest">
-    <div class="rbtns"><a class="rbtn" href="https://github.com/Bencepo/ProfCD/issues/new/choose" target="_blank" rel="noopener" title="Report a bug"><span class="ic" style="--i:url(../assets/ui/bug.png)"></span></a><a class="rbtn" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener" title="Support on Ko-fi"><span class="ic" style="--i:url(../assets/ui/kofi.png)"></span></a><a class="rbtn" href="../" title="All addons"><span class="ic" style="--i:url(../assets/ui/compass.png)"></span></a></div>
-    <img class="crest-logo" src="../assets/icons/profcd-256.png" alt="ProfCD">
-    <h1>ProfCD</h1>
-    <div class="crest-sub">Profession cooldowns at a glance · v2.1.0</div>
-    <div class="crest-sub" style="font-size:12px;opacity:.8">WoW Forever, Classic Era · English, Deutsch</div>
-    <div class="crest-div"><i></i></div>
-    <p class="lead">Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for, get an alert when one is ready, and a shopping list for the rest.</p>
-    <div class="tiles"><a class="tile primary" href="https://www.curseforge.com/wow/addons/profcd" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>CurseForge</a><a class="tile" href="https://addons.wago.io/addons/profcd" target=_blank rel=noopener><span class="ic" style="--i:url(../assets/ui/download.png)"></span>Wago</a><a class="tile" href="#demo"><span class="ic" style="--i:url(../assets/ui/play.png)"></span>Live demo</a></div>
-  </section>
-
-  <section class="section" id="look">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/star.png)"></span>Version 2.0</h2>
-    <div class="looks"><img src="../media/profcd/v2-action.jpg" alt="ProfCD 2.0, in game" loading="lazy"><img src="../media/profcd/v2-menu.jpg" alt="ProfCD 2.0, settings" loading="lazy"><div class="real"><div class="small">Recorded in WoW Forever</div><img src="../media/profcd/v2-ingame.jpg" alt="ProfCD 2.0 in WoW Forever" loading="lazy"></div></div>
-  </section>
-
-  <section class="section" id="demo">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/play.png)"></span>See it in action</h2>
-    <p class="lead">A recreation in your browser, close to what you see in game.</p>
-    
-<div class="grid2">
-  <div class="panel pcdemo" style="padding:18px">
-    <div class="row" style="justify-content:space-between;margin-bottom:12px">
-      <b class="display" style="color:#8cccf2">ProfCD</b>
-      <span class="small">Hover the button, then click it</span>
-    </div>
-    <div class="pcstage">
-      <div class="pcmap"><div class="pcbtn" id="pcBtn" title="ProfCD">&#9719;</div></div>
-      <div class="pctip" id="pcTip"></div>
-    </div>
-    <div class="pcwin" id="pcWin"></div>
-    <div class="small" id="pcInfo" style="margin-top:12px">Click a craft that is ready and has its mats to use it.</div>
-  </div>
-  <div class="panel" style="padding:18px">
-    <h2>How it plays</h2>
-    <ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">
-      <li style="margin:7px 0">Hover the minimap button: every cooldown of every character, with the time left.</li>
-      <li style="margin:7px 0">Click it: the window lists each craft with its mats, in bags, in the bank or missing.</li>
-      <li style="margin:7px 0">Every transmute gets its own row, with the cooldown the game reports for it.</li>
-      <li style="margin:7px 0">Alts show as of their last login.</li>
-      <li style="margin:7px 0">No minimap button? ProfCD makes a macro: one click opens the window, the next closes it.</li>
-    </ul>
-  </div>
-</div>
-  </section>
-
-  <section class="section" id="features">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/sparkle.png)"></span>What it does</h2>
-    <div class="features"><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/clock.png)"></span></div><b>Timers on hover</b><span>Hover the minimap button: every tracked cooldown of every character, with the time left or &quot;Ready&quot;.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/droplet.png)"></span></div><b>Mats check</b><span>Click it: each craft shows &quot;Mats in bags&quot;, &quot;Mats in bank&quot; or what is missing, and how many crafts the mats are enough for.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/hourglass.png)"></span></div><b>Forever cooldowns</b><span>All transmutes (Arcanite, Truesilver, Gold, the elemental ones), plus Mooncloth and the Salt Shaker. Durations come from the game.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/sound.png)"></span></div><b>Ready alert</b><span>A message on screen with a sound when a cooldown is ready, also for alts. At login one list of what became ready while you were away.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/coin.png)"></span></div><b>Shopping list</b><span>What to buy for one craft of each recipe that lacks mats, with prices from VendorFloor or Auctionator and the profit after the auction house cut.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/copy.png)"></span></div><b>Two accounts at once</b><span>Link a second account you play at the same time: each sees the cooldowns and mats of the other&#x27;s characters.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/list.png)"></span></div><b>Recipes from the game</b><span>Reagents are read from the profession window, so recipe changes in Forever show up on their own.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/target.png)"></span></div><b>Alts included</b><span>Other characters show as of their last login. /pcd forget removes one.</span></div><div class="feat reveal"><div class="fi"><span class="ic" style="--i:url(/assets/ui/key.png)"></span></div><b>Macro instead of a button</b><span>Turn the minimap button off and ProfCD creates a macro: one click opens the window, the next closes it.</span></div></div>
-  </section>
-
-  
-
-  <section class="section">
-    <div class="split">
-      <div class="panel reveal"><h2>Settings</h2><ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)"><li style="padding-left:22px;position:relative;margin:7px 0"><span style="position:absolute;left:2px;color:var(--gold);font-size:11px;top:4px">◆</span>Its own <b>window</b>: the minimap button or <code>/pcd</code>. Drag it anywhere, it stays open while you play.</li><li style="padding-left:22px;position:relative;margin:7px 0"><span style="position:absolute;left:2px;color:var(--gold);font-size:11px;top:4px">◆</span><b>Minimap button</b>, <b>Show other characters</b>, <b>Chat notice when ready</b>.</li><li style="padding-left:22px;position:relative;margin:7px 0"><span style="position:absolute;left:2px;color:var(--gold);font-size:11px;top:4px">◆</span><code>/pcd minimap</code> toggles the button, <code>/pcd forget &lt;name&gt;</code> removes a character.</li></ul></div>
-      <div class="panel reveal" id="changelog"><h2>Changelog</h2><!--@changelog--><div class="changelog"><div class="cl"><b>2.1.0</b><ul><li>German translation: on a German client the addon speaks German.</li><li>Item and recipe names are the game&#x27;s own on every client language.</li><li>New: ProfCD also runs on Classic Era.</li><li>Settings: the small page switch is easier to read, with larger and brighter text.</li><li>Cooldown list: two missing materials with long names are no longer cut off.</li></ul></div></div><details><summary>11 older versions</summary><div class="changelog" style="margin-top:12px"><div class="cl"><b>2.0.1</b><ul><li>Settings window: Cancel in the colour picker no longer saves a colour, and imported looks keep working without a reload; the version shows only once.</li><li>Shopping tab: the list is now a table like the cooldown list, per character, with the recipe, the mats to buy, their cost, what the result sells for and the profit.</li><li>Shopping list: the profit is shown in coin colours, with a small green arrow up for a profit and a red arrow down for a loss.</li></ul></div><div class="cl"><b>2.0.0</b><ul><li>Ready alert: a message on screen with a sound when a cooldown of one of your characters is ready, also for alts while you play another character. At login one message lists what became ready while you were away; click it to open the window. Sound, a switch per craft and a Test button on the Alerts page; move the message in Edit Mode.</li><li>Shopping list: per character, what to buy for one craft of each recipe that lacks mats (bags and bank), with prices from VendorFloor or Auctionator, the total and the profit after the 5% auction house cut. Nothing is bought. It updates by itself when VendorFloor has new prices.</li><li>Settings in tabs: Cooldowns (pages List and Alerts), Shopping, Linked account and Look, with Export and Import at the bottom.</li><li>Share settings: Export gives your settings as one line of text; Import shows every change before anything is applied.</li><li>What&#x27;s new: after an update a window lists the changes once; the sparkle button in the settings header opens it any time.</li><li>Report a bug: the bug button in the settings header gives the link for a new issue and a report to copy (version, client, the errors the addon caught). When the addon causes a Lua error, a small message says so once (never in combat).</li><li>Window look: opacity, background colour (or none) and an accent colour of your own.</li><li>Short commands: /pc, /pcd menu.</li><li>New window in ProfCD green (styles Logo, Slate, Graphite), with tiles, icons and switches. No text is cut off any more.</li><li>The questions (link the other account, unlink, forget a character) are small windows in ProfCD&#x27;s look instead of the game&#x27;s popups.</li><li>The chat notice comes the moment a cooldown is ready (it could be up to 20 seconds late), and ProfCD no longer checks every 20 seconds.</li><li>Less work in fights: cooldowns are checked once when the fight ends, not on every cast.</li><li>Linked account: a record cut off at logout no longer spoils the next one or causes a Lua error.</li><li>Safer against values the game hides from addons.</li><li>No more taint: the game&#x27;s popups and Escape menu stay untouched (no more blocked actions).</li></ul></div><div class="cl"><b>1.1.2</b><ul><li>Internal: simpler Salt Shaker cooldown code, no change in behavior.</li></ul></div><div class="cl"><b>1.1.1</b><ul><li>Fixed: the Salt Shaker cooldown no longer disappears or resets after putting the shaker in the bank, mailing it to another character, or relogging.</li></ul></div><div class="cl"><b>1.1.0</b><ul><li>Two accounts at once: &quot;Link other account&quot; in the window links a second account that is played at the same time. Both then see the cooldowns and mats of every character of the other account, updated live while both are online (same realm and faction). Linking is done once and works for all characters; &quot;Unlink&quot; removes it on both sides.</li></ul></div><div class="cl"><b>1.0.5</b><ul><li>Settings window: &quot;More from Bencepo&quot; button in the footer links to all Bencepo addons (BencepoUI 6).</li><li>Code cleanup, no change in behaviour.</li></ul></div><div class="cl"><b>1.0.4</b><ul><li>Fixed: chat notifications when a cooldown finishes while online are no longer missed before the 20-second check runs.</li><li>The ProfCD window now scrolls when many characters and cooldowns are listed instead of growing past the screen edge, updates right away after crafts or bag changes, and no longer rebuilds its full layout every second.</li><li>Lower overhead: profession reagent scanning is debounced on rapid <code>TRADE_SKILL_UPDATE</code> bursts, reagent counts are deduplicated and updated in place, and the ready-check ticker only runs when chat notices are enabled.</li><li>Shared settings window updated to BencepoUI 5.</li></ul></div><div class="cl"><b>1.0.3</b><ul><li>Other characters can be forgotten with the x on their line in the window (after a question), e.g. a deleted or renamed character. No chat command needed.</li><li>The shared settings window (BencepoUI) is now one version for all Bencepo addons: &quot;Report a bug&quot; sits in a footer of its own, and the hint in the title row no longer runs into the title.</li></ul></div><div class="cl"><b>1.0.2</b><ul><li>A character no longer shows up twice when the server reports a different realm name. Characters are now kept by their character ID; existing doubles are merged at login.</li></ul></div><div class="cl"><b>1.0.1</b><ul><li>New icon in the addon list and on the minimap button, part of the new Bencepo logo family.</li></ul></div><div class="cl"><b>1.0.0</b><ul><li>Minimap button with a tooltip: every tracked profession cooldown of all your characters, with the time left.</li><li>Window with the mats status of each craft: in bags, in bank, or what is missing.</li><li>Tracks every transmute on its own cooldown (Arcanite, Truesilver, Gold, elemental transmutes), Mooncloth and the Salt Shaker.</li><li>Reagents are read from the profession window, so recipe changes in Forever are picked up.</li><li>Macro &quot;ProfCD&quot; is created when the minimap button is turned off.</li><li>Chat notice when a cooldown is ready. <code>/pcd forget &lt;name&gt;</code> removes a character.</li><li>Settings in the window, with a &quot;Report a bug&quot; button.</li></ul></div></div></details><!--/@changelog--></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/layers.png)"></span>More from Bencepo</h2>
-    <div class="addons"><div class="acard reveal" style="--card:#4fc2f7">
-  <div class="head"><img src="../assets/icons/trinketdock-128.png" alt=""><div><h3>TrinketDock</h3><div class="small">A light trinket menu</div></div></div>
-  
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="../trinketdock/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/trinketdock" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#e5392d">
-  <div class="head"><img src="../assets/icons/spikespotter-128.png" alt=""><div><h3>SpikeSpotter</h3><div class="small">Find the addon behind the stutter</div></div></div>
-  
-  <div class="meta"><span class="tag">v2.1.0</span></div>
-  <div class="links"><a class="btn gold sm" href="../spikespotter/">Details & demo</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/spikespotter" target="_blank" rel="noopener">Wago</a></div>
-</div><div class="acard reveal" style="--card:#e0b45a">
-  <div class="head"><img src="../assets/icons/vendorfloor-128.png" alt=""><div><h3>VendorFloor</h3><div class="small">Snipe, buy and sell at the auction house</div></div></div>
-  
-  <div class="meta"><span class="tag">v2.2.0</span></div>
-  <div class="links"><a class="btn gold sm" href="../vendorfloor/">Details</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">CurseForge</a><a class="btn sm ghost" href="https://addons.wago.io/addons/vendorfloor" target="_blank" rel="noopener">Wago</a></div>
-</div></div>
-  </section>
-
-  <section class="section" id="community">
-  <h2 class="sbar"><span class="ic" style="--i:url(/assets/ui/users.png)"></span>Feedback, bugs and ideas</h2>
-  <p class="lead">Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.</p>
-  <div class="grid3">
-    <div class="panel reveal"><h2>Report a bug</h2><p class="small">Open an issue on GitHub (the form asks for everything needed) or leave a comment on CurseForge: what you did, what happened, and the error text from BugSack if there is one.</p>
-      <div class="row" style="margin-bottom:8px"><a class="btn sm gold" href="https://github.com/Bencepo/Bonanza/issues/new/choose" target="_blank" rel="noopener">Bonanza</a><a class="btn sm gold" href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm gold" href="https://github.com/Bencepo/ProcFlare/issues/new/choose" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm gold" href="https://github.com/Bencepo/SwingCast/issues/new/choose" target="_blank" rel="noopener">SwingCast</a><a class="btn sm gold" href="https://github.com/Bencepo/StatTrim/issues/new/choose" target="_blank" rel="noopener">StatTrim</a><a class="btn sm gold" href="https://github.com/Bencepo/TransmogSweep/issues/new/choose" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm gold" href="https://github.com/Bencepo/TrinketDock/issues/new/choose" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm gold" href="https://github.com/Bencepo/SpikeSpotter/issues/new/choose" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm gold" href="https://github.com/Bencepo/ProfCD/issues/new/choose" target="_blank" rel="noopener">ProfCD</a></div>
-      <div class="row"><a class="btn sm" href="https://www.curseforge.com/wow/addons/bonanza#comments" target="_blank" rel="noopener">Bonanza</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/vendorfloor#comments" target="_blank" rel="noopener">VendorFloor</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/procflare#comments" target="_blank" rel="noopener">ProcFlare</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/swingcast#comments" target="_blank" rel="noopener">SwingCast</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/stattrim#comments" target="_blank" rel="noopener">StatTrim</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/transmogsweep#comments" target="_blank" rel="noopener">TransmogSweep</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/trinketdock#comments" target="_blank" rel="noopener">TrinketDock</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/spikespotter#comments" target="_blank" rel="noopener">SpikeSpotter</a><a class="btn sm" href="https://www.curseforge.com/wow/addons/profcd#comments" target="_blank" rel="noopener">ProfCD</a></div></div>
-    <div class="panel reveal"><h2>Share your run</h2><p class="small">Bonanza turns your export into a share image for Discord or Reddit. Names can be hidden.</p>
-      <div class="row"><a class="btn sm gold" href="../leveltrail/#demo">Bonanza demo</a></div></div>
-    <div class="panel reveal"><h2>Suggest a feature</h2><p class="small">Ideas that make leveling faster or the UI calmer have the best chance. Comments on CurseForge reach me directly.</p>
-      <div class="row"><a class="btn sm" href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">All projects on CurseForge</a></div></div>
-  </div>
-  <div class="panel support reveal" style="margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:260px"><h2 style="margin-bottom:6px">Support the addons</h2><p class="small" style="margin:0">All addons and pages are free and stay free, without ads or cookies. A privacy-friendly counter only tallies page views. If they save you time in game, a tip keeps new features and fixes coming.</p></div>
-    <a class="btn primary" href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Support on Ko-fi</a>
-  </div>
-</section>
-</div>
-</main>
+<div class="ap"><main class="ap-grid">
+<section class="ap-side"><div>
+  <h1>ProfCD</h1>
+  <p class="ap-tag">Profession cooldowns at a glance</p>
+  <nav class="ap-tabs" aria-label="ProfCD"><a href="../profcd/" aria-current=page>Overview</a><a href="../profcd/features/">Features</a><a href="../profcd/demo/">Try it</a><a href="../profcd/settings/">Settings</a><a href="../profcd/changelog/">Changelog</a></nav>
+  <ul class="ap-points"><li>Every cooldown of every character</li><li>Mats in bags, in bank or missing</li><li>A second account can be linked</li></ul>
+  <div class="ap-get"><a class="dark" href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">Get it on CurseForge</a><a href="https://addons.wago.io/addons/profcd" target="_blank" rel="noopener">Wago</a></div>
+  <p class="ap-meta"><span>v2.1.0</span><a href="https://github.com/Bencepo/ProfCD/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
+</div></section>
+<section class="ap-main stage"><img class="shot" src="../media/profcd/stage.webp" alt="ProfCD: Profession cooldowns at a glance" style="width:820px"><p><a class="btn primary" href="demo/">Try it</a></p><p class="runs"><b>Runs on</b> WoW Forever, Classic Era. English, Deutsch.</p></section></main>
+<nav class="abar" aria-label="All addons"><a href="../bonanza/" style="--c:#7fbf3f"><img src="../assets/icons/leveltrail-128.png" alt="" width="60" height="60"><i aria-hidden="true">1</i><span>Bonanza</span></a><a href="../vendorfloor/" style="--c:#e0b45a"><img src="../assets/icons/vendorfloor-128.png" alt="" width="60" height="60"><i aria-hidden="true">2</i><span>VendorFloor</span></a><a href="../procflare/" style="--c:#4fb2ff"><img src="../assets/icons/procflare-128.png" alt="" width="60" height="60"><i aria-hidden="true">3</i><span>ProcFlare</span></a><a href="../swingcast/" style="--c:#ff8c1a"><img src="../assets/icons/swingcast-128.png" alt="" width="60" height="60"><i aria-hidden="true">4</i><span>SwingCast</span></a><a href="../stattrim/" style="--c:#1ec93c"><img src="../assets/icons/stattrim-128.png" alt="" width="60" height="60"><i aria-hidden="true">5</i><span>StatTrim</span></a><a href="../transmogsweep/" style="--c:#c17df7"><img src="../assets/icons/transmogsweep-128.png" alt="" width="60" height="60"><i aria-hidden="true">6</i><span>TransmogSweep</span></a><a href="../trinketdock/" style="--c:#4fc2f7"><img src="../assets/icons/trinketdock-128.png" alt="" width="60" height="60"><i aria-hidden="true">7</i><span>TrinketDock</span></a><a href="../spikespotter/" style="--c:#f26a5e"><img src="../assets/icons/spikespotter-128.png" alt="" width="60" height="60"><i aria-hidden="true">8</i><span>SpikeSpotter</span></a><a href="../profcd/" style="--c:#1ec83c" aria-current=true><img src="../assets/icons/profcd-128.png" alt="" width="60" height="60"><i aria-hidden="true">9</i><span>ProfCD</span></a></nav></div>
 <!--@footer--><footer class="site"><div class="wrap">
-  <div class="cols">
-    <div><h4>Bencepo · Addons</h4><p style="margin:0 0 10px">Small, fast addons for World of Warcraft: Forever. Built by a player who tests every change in game. The pages run in your browser: your exports never leave it.</p>
-      <a href="../#community">Feedback, bugs and ideas</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Support on Ko-fi</a></div>
-    <div><h4>Addons</h4><a href="../leveltrail/">Bonanza</a><a href="../vendorfloor/">VendorFloor</a><a href="../procflare/">ProcFlare</a><a href="../swingcast/">SwingCast</a><a href="../stattrim/">StatTrim</a><a href="../transmogsweep/">TransmogSweep</a><a href="../trinketdock/">TrinketDock</a><a href="../spikespotter/">SpikeSpotter</a><a href="../profcd/">ProfCD</a></div>
-    <div><h4>Download</h4><a href="https://www.curseforge.com/wow/addons/bonanza" target="_blank" rel="noopener">Bonanza on CurseForge</a><a href="https://www.curseforge.com/wow/addons/vendorfloor" target="_blank" rel="noopener">VendorFloor on CurseForge</a><a href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">ProcFlare on CurseForge</a><a href="https://www.curseforge.com/wow/addons/swingcast" target="_blank" rel="noopener">SwingCast on CurseForge</a><a href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">StatTrim on CurseForge</a><a href="https://www.curseforge.com/wow/addons/transmogsweep" target="_blank" rel="noopener">TransmogSweep on CurseForge</a><a href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">TrinketDock on CurseForge</a><a href="https://www.curseforge.com/wow/addons/spikespotter" target="_blank" rel="noopener">SpikeSpotter on CurseForge</a><a href="https://www.curseforge.com/wow/addons/profcd" target="_blank" rel="noopener">ProfCD on CurseForge</a></div>
-  </div>
-  <div class="legal"><a href="../privacy/" style="display:inline">Privacy</a> · <a href="../impressum/" style="display:inline">Impressum</a><br>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</div>
+  <nav aria-label="More"><a href="../about/">About</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">YouTube</a><a href="../privacy/">Privacy</a><a href="../impressum/">Impressum</a></nav>
+  <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
 </div></footer><!--/@footer-->
-<script src="../assets/site.js?v=d89fc429"></script>
-<script>
-(function(){
-  const $ = id => document.getElementById(id);
-  const now = () => Math.floor(Date.now() / 1000);
-  const chars = [
-    { n: "Mortrak", c: "#ff7d0a", me: true, cds: [
-      { l: "Transmute: Arcanite", at: 0, cd: 172800, mats: [["Thorium Bar", 1, 4, 6], ["Arcane Crystal", 1, 0, 2]] },
-      { l: "Transmute: Truesilver", at: now() + 1460, cd: 3600, mats: [["Mithril Bar", 1, 0, 0]] },
-      { l: "Transmute: Gold", at: 0, cd: 3600, mats: [["Iron Bar", 1, 7, 7]] } ] },
-    { n: "Stitchwork", c: "#9482c9", seen: "18.11. 21:40", cds: [
-      { l: "Mooncloth", at: now() + 201600, cd: 345600, mats: [["Felcloth", 2, 2, 2]] } ] },
-  ];
-  const fmt = at => { const r = at - now(); if (r <= 0) return '<span class="pcg">Ready</span>';
-    const d = Math.floor(r / 86400), h = Math.floor(r % 86400 / 3600), m = Math.floor(r % 3600 / 60);
-    return d ? d + "d " + h + "h" : h ? h + "h " + String(m).padStart(2, "0") + "m" : Math.max(m, 1) + "m"; };
-  function mats(x){ const miss = [], n = []; let bank = false;
-    for (const [name, need, bags, total] of x.mats) { n.push(Math.floor(total / need));
-      if (bags < need) { if (total >= need) bank = true; else miss.push((need - total) + "x " + name); } }
-    if (miss.length) return ['<span class="pcr">Missing: ' + miss.join(", ") + "</span>", false];
-    const k = Math.min(...n);
-    return ['<span class="' + (bank ? 'pcy">Mats in bank' : 'pcg">Mats in bags') + "</span>" + (k > 1 ? ' <span class="pcm">(' + k + "x)</span>" : ""), !bank]; }
-  function tip(){ $("pcTip").innerHTML = '<div style="color:#8cccf2;margin-bottom:4px">ProfCD</div>' + chars.map(c =>
-      '<div style="color:' + c.c + ';margin-top:6px">' + c.n + "</div>" + c.cds.map(x => '<div class="l"><span>' + x.l + "</span><span>" + fmt(x.at) + "</span></div>").join("")).join("") +
-      '<div class="pcm" style="margin-top:6px">Click: mats and details</div>'; }
-  function win(){ $("pcWin").innerHTML = chars.map((c, ci) =>
-      '<div class="c"><span style="color:' + c.c + '">' + c.n + '</span> <span class="pcm">' + (c.me ? "this character" : "as of " + c.seen) + "</span></div>" +
-      c.cds.map((x, xi) => { const [st, ok] = mats(x); const go = c.me && ok && x.at <= now();
-        return '<div class="r' + (go ? " go" : "") + '" data-c="' + ci + '" data-x="' + xi + '"><span>' + x.l + '</span><span class="t">' + fmt(x.at) + "</span><span>" + st + "</span></div>"; }).join("")).join(""); }
-  $("pcBtn").onmouseenter = () => { tip(); $("pcTip").classList.add("on"); };
-  $("pcBtn").onmouseleave = () => $("pcTip").classList.remove("on");
-  $("pcBtn").onclick = () => { $("pcWin").classList.toggle("on"); win(); };
-  $("pcWin").onclick = e => { const r = e.target.closest(".r.go"); if (!r) return;
-    const x = chars[+r.dataset.c].cds[+r.dataset.x];
-    for (const m of x.mats) { m[2] -= m[1]; m[3] -= m[1]; }
-    x.at = now() + x.cd; $("pcInfo").textContent = x.l.replace("Transmute: ", "Transmuted ") + ". The cooldown starts."; win(); };
-  setInterval(() => { if ($("pcWin").classList.contains("on")) win(); if ($("pcTip").classList.contains("on")) tip(); }, 1000);
-})();
-</script>
+<script src="../assets/site.js?v=0e556522"></script>
+
 </body>
 </html>

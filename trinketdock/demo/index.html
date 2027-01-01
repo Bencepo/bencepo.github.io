@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo · TrinketDock · WoW Forever addon</title>
+<meta name="description" content="Live demo of TrinketDock, a WoW Forever addon: a light trinket menu.">
+<meta property="og:title" content="Live demo · TrinketDock · WoW Forever addon">
+<meta property="og:description" content="Live demo of TrinketDock, a WoW Forever addon: a light trinket menu.">
+<meta property="og:image" content="https://bencepo.github.io/assets/icons/trinketdock-256.png">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" type="image/png" href="../../assets/icons/trinketdock-64.png">
+<link rel="stylesheet" href="../../assets/site.css?v=0e556522">
+<style>
+.tddemo{background:linear-gradient(180deg,#0d1a24,#05090d);border-color:#24506a}
+.tdstage{position:relative;height:260px;display:flex;align-items:flex-end;justify-content:center}
+.tddock{display:flex;gap:6px}
+.tdfly{position:absolute;bottom:62px;display:flex;flex-direction:column-reverse;gap:6px}
+.tdb{width:52px;height:52px;border-radius:8px;border:2px solid #3c4a5a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff;position:relative;cursor:pointer;user-select:none;text-shadow:0 1px 2px #000}
+.tdb:hover{border-color:#4fc3f7;box-shadow:0 0 12px rgba(79,195,247,.5)}
+.tdb .q{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border:2px solid #ffd100;border-radius:4px;font-size:11px;display:flex;align-items:center;justify-content:center}
+.tdb .cd{position:absolute;inset:0;background:rgba(0,0,0,.6);border-radius:6px;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tdfly .tdb{width:44px;height:44px;font-size:16px}
+.tdfly .tdb.mark{box-shadow:0 0 0 2px #ffd100 inset}
+</style>
+</head>
+<body style="--accent:#4fc2f7;--side:#4fc2f7">
+<!--@header--><header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <nav class="nav" aria-label="Main"><a href="../../addons/" aria-current=page class=on>Addons</a><a href="../../set/">Sets</a><a href="../../import/">Import</a><a href="../../videos/">Videos</a><a href="../../feedback/">Feedback</a></nav>
+</div></header><!--/@header-->
+<div class="ap"><main class="ap-grid">
+<section class="ap-side sub"><div>
+  <p class="h1"><a href="../../trinketdock/">TrinketDock</a></p>
+  <p class="ap-tag">A light trinket menu</p>
+  <nav class="ap-tabs" aria-label="TrinketDock"><a href="../../trinketdock/">Overview</a><a href="../../trinketdock/features/">Features</a><a href="../../trinketdock/demo/" aria-current=page>Try it</a><a href="../../trinketdock/settings/">Settings</a><a href="../../trinketdock/changelog/">Changelog</a></nav>
+  
+  <div class="ap-get"><a class="dark" href="https://www.curseforge.com/wow/addons/trinketdock" target="_blank" rel="noopener">Get it on CurseForge</a><a href="https://addons.wago.io/addons/trinketdock" target="_blank" rel="noopener">Wago</a></div>
+  <p class="ap-meta"><span>v2.1.0</span><a href="https://github.com/Bencepo/TrinketDock/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
+</div></section>
+<section class="ap-main"><h1>Try it</h1><p class="lead">A recreation in your browser, close to what you see in game.</p>
+<div class="grid2">
+  <div class="panel tddemo" style="padding:18px">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <b class="display" style="color:#7fd3fa">TrinketDock</b>
+      <button class="sm" id="tdCombat">Enter combat</button>
+    </div>
+    <div class="tdstage" id="tdStage">
+      <div class="tdfly" id="tdFly"></div>
+      <div class="tddock" id="tdDock"></div>
+    </div>
+    <div class="small" id="tdInfo" style="margin-top:12px">Hover a button. Left-click a trinket for the top slot, right-click for the bottom slot.</div>
+  </div>
+  <div class="panel" style="padding:18px">
+    <h2>How it plays</h2>
+    <ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">
+      <li style="margin:7px 0">Click a dock button to use the trinket, or bind a key.</li>
+      <li style="margin:7px 0">Hover it: the trinkets in your bags fly out.</li>
+      <li style="margin:7px 0">Out of combat a click swaps right away.</li>
+      <li style="margin:7px 0">In combat the click queues the swap, shown by a small icon on the button. It happens the moment combat ends.</li>
+      <li style="margin:7px 0">Nothing else runs: no bag scans when you loot, no work when combat starts or ends.</li>
+    </ul>
+  </div>
+</div></section></main>
+<nav class="abar" aria-label="All addons"><a href="../../bonanza/" style="--c:#7fbf3f"><img src="../../assets/icons/leveltrail-128.png" alt="" width="60" height="60"><i aria-hidden="true">1</i><span>Bonanza</span></a><a href="../../vendorfloor/" style="--c:#e0b45a"><img src="../../assets/icons/vendorfloor-128.png" alt="" width="60" height="60"><i aria-hidden="true">2</i><span>VendorFloor</span></a><a href="../../procflare/" style="--c:#4fb2ff"><img src="../../assets/icons/procflare-128.png" alt="" width="60" height="60"><i aria-hidden="true">3</i><span>ProcFlare</span></a><a href="../../swingcast/" style="--c:#ff8c1a"><img src="../../assets/icons/swingcast-128.png" alt="" width="60" height="60"><i aria-hidden="true">4</i><span>SwingCast</span></a><a href="../../stattrim/" style="--c:#1ec93c"><img src="../../assets/icons/stattrim-128.png" alt="" width="60" height="60"><i aria-hidden="true">5</i><span>StatTrim</span></a><a href="../../transmogsweep/" style="--c:#c17df7"><img src="../../assets/icons/transmogsweep-128.png" alt="" width="60" height="60"><i aria-hidden="true">6</i><span>TransmogSweep</span></a><a href="../../trinketdock/" style="--c:#4fc2f7" aria-current=true><img src="../../assets/icons/trinketdock-128.png" alt="" width="60" height="60"><i aria-hidden="true">7</i><span>TrinketDock</span></a><a href="../../spikespotter/" style="--c:#f26a5e"><img src="../../assets/icons/spikespotter-128.png" alt="" width="60" height="60"><i aria-hidden="true">8</i><span>SpikeSpotter</span></a><a href="../../profcd/" style="--c:#1ec83c"><img src="../../assets/icons/profcd-128.png" alt="" width="60" height="60"><i aria-hidden="true">9</i><span>ProfCD</span></a></nav></div>
+<!--@footer--><footer class="site"><div class="wrap">
+  <nav aria-label="More"><a href="../../about/">About</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">YouTube</a><a href="../../privacy/">Privacy</a><a href="../../impressum/">Impressum</a></nav>
+  <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
+</div></footer><!--/@footer-->
+<script src="../../assets/site.js?v=0e556522"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const T = {
+    sw: { n: "Nifty Stopwatch", c: "#3b6ea5", l: "S" },
+    hoj: { n: "Hand of Justice", c: "#7a4a2a", l: "H" },
+    bb: { n: "Blackhand's Breadth", c: "#8a2a2a", l: "B" },
+    carrot: { n: "Carrot on a Stick", c: "#c06a1a", l: "C" },
+    gd: { n: "Glyph of Deflection", c: "#4a7a9a", l: "G" },
+  };
+  let eq = { 13: "sw", 14: "hoj" }, bag = ["bb", "carrot", "gd"], queue = {}, combat = false, open = null, used = {};
+  const box = (k, extra, cls) => `<div class="tdb${cls || ""}" style="background:${T[k].c}" ${extra || ""}>${T[k].l}`;
+  function renderDock(){
+    $("tdDock").innerHTML = [13, 14].map(s => box(eq[s], `data-slot="${s}" title="${T[eq[s]].n}"`) +
+      (used[s] ? `<span class="cd">${used[s]}s</span>` : "") +
+      (queue[s] ? `<span class="q" style="background:${T[queue[s]].c}">${T[queue[s]].l}</span>` : "") + "</div>").join("");
+  }
+  function renderFly(){
+    if (!open) { $("tdFly").innerHTML = ""; return; }
+    $("tdFly").style.left = open === 13 ? "calc(50% - 52px)" : "calc(50% + 6px)";
+    $("tdFly").innerHTML = bag.map(k => box(k, `data-bag="${k}" title="${T[k].n}"`, (queue[13] === k || queue[14] === k) ? " mark" : "") + "</div>").join("");
+  }
+  function swap(k, s){ const i = bag.indexOf(k); if (i < 0) return; bag[i] = eq[s]; eq[s] = k; }
+  $("tdDock").addEventListener("mouseover", e => { const b = e.target.closest("[data-slot]"); if (b) { open = +b.dataset.slot; renderFly(); } });
+  $("tdDock").addEventListener("click", e => { const b = e.target.closest("[data-slot]"); if (!b) return; const s = +b.dataset.slot;
+    if (used[s]) { $("tdInfo").textContent = "Still on cooldown."; return; }
+    $("tdInfo").textContent = "Used " + T[eq[s]].n + "."; used[s] = 10; renderDock(); });
+  $("tdStage").addEventListener("mouseleave", () => { open = null; renderFly(); });
+  function pick(e, s){ const b = e.target.closest("[data-bag]"); if (!b) return; e.preventDefault(); const k = b.dataset.bag;
+    if (combat) {
+      if (queue[s] === k) { delete queue[s]; $("tdInfo").textContent = "Queue cleared."; }
+      else { queue[s] = k; const o = s === 13 ? 14 : 13; if (queue[o] === k) delete queue[o];
+        $("tdInfo").textContent = T[k].n + " queued for the " + (s === 13 ? "top" : "bottom") + " slot: swapped when combat ends."; }
+    } else { swap(k, s); $("tdInfo").textContent = T[k].n + " equipped in the " + (s === 13 ? "top" : "bottom") + " slot."; open = null; }
+    renderDock(); renderFly(); }
+  $("tdFly").addEventListener("click", e => pick(e, 13));
+  $("tdFly").addEventListener("contextmenu", e => pick(e, 14));
+  $("tdCombat").onclick = () => {
+    combat = !combat; $("tdCombat").textContent = combat ? "Leave combat" : "Enter combat"; $("tdCombat").classList.toggle("gold", combat);
+    if (!combat) { const done = []; for (const s of [13, 14]) if (queue[s]) { done.push(T[queue[s]].n); swap(queue[s], s); } queue = {};
+      $("tdInfo").textContent = done.length ? "Combat ended: swapped in " + done.join(" and ") + "." : "Out of combat."; }
+    else $("tdInfo").textContent = "In combat: the flyout still opens, clicks queue the swap.";
+    renderDock(); renderFly(); };
+  setInterval(() => { let ch = false; for (const s of [13, 14]) if (used[s]) { used[s]--; ch = true; } if (ch) renderDock(); }, 1000);
+  renderDock();
+})();
+</script>
+</body>
+</html>

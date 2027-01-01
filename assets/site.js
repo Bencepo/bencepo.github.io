@@ -66,6 +66,29 @@
 
   document.addEventListener("DOMContentLoaded", reveal);
 
+  // Links from before 3.0 pointed at sections that are pages of their own now.
+  B.oldAnchors = function () {
+    const home = { "#import": "import/", "#addons": "addons/", "#videos": "videos/", "#community": "feedback/" };
+    const addon = { "#features": "features/", "#demo": "demo/", "#changelog": "changelog/", "#new": "new/", "#community": "../feedback/" };
+    const to = document.querySelector(".live") ? home[location.hash] : document.querySelector(".ap-main.stage") ? addon[location.hash] : null;
+    if (to) location.replace(to);
+  };
+  document.addEventListener("DOMContentLoaded", B.oldAnchors);
+
+  // Keys 1 to 9 open the addons in the bar, like an action bar.
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const a = /^[1-9]$/.test(e.key) && document.querySelectorAll(".abar a")[e.key - 1];
+    if (a) a.click();
+  });
+
+  // Recorded clips play on their own, unless the visitor prefers less motion. The bar shows the open addon on phones.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[loop]").forEach(v => v.play().catch(() => {}));
+    const bar = document.querySelector(".abar"), on = bar && bar.querySelector("[aria-current]");
+    if (on) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  });
+
   /* Page view counter: one image request to GoatCounter, no cookies, no IDs, no third-party script. */
   const count = () => {
     const h = location.hostname;

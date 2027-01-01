@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo · ProcFlare · WoW Forever addon</title>
+<meta name="description" content="Live demo of ProcFlare, a WoW Forever addon: never miss a proc.">
+<meta property="og:title" content="Live demo · ProcFlare · WoW Forever addon">
+<meta property="og:description" content="Live demo of ProcFlare, a WoW Forever addon: never miss a proc.">
+<meta property="og:image" content="https://bencepo.github.io/assets/icons/procflare-256.png">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" type="image/png" href="../../assets/icons/procflare-64.png">
+<link rel="stylesheet" href="../../assets/site.css?v=0e556522">
+<style>
+.pfgrid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+@media(max-width:900px){.pfgrid{grid-template-columns:1fr}}
+.pfstage{position:relative;height:380px;background:radial-gradient(ellipse at 50% 120%,#24361f 0%,#121a10 40%,#07090a 75%),#07090a;overflow:hidden}
+.pfstage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(120,150,200,.10),transparent 60%)}
+.pfflash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 rgba(80,150,255,0);transition:box-shadow .5s}
+.pfflash.on{box-shadow:inset 0 0 120px 30px rgba(80,150,255,.55);transition:box-shadow .08s}
+.pfchar{position:absolute;left:50%;bottom:34px;width:46px;height:96px;margin-left:-23px;border-radius:23px 23px 8px 8px;background:linear-gradient(#2a2620,#14110d);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 20px 30px rgba(0,0,0,.6)}
+.pfchar::before{content:"";position:absolute;left:9px;top:-26px;width:28px;height:28px;border-radius:50%;background:#2a2620}
+.pfcc{position:absolute;left:50%;top:22px;transform:translateX(-50%) scale(.6);opacity:0;transition:.25s;text-align:center}
+.pfcc.on{opacity:1;transform:translateX(-50%) scale(1)}
+.pfccicon{width:96px;height:96px;border-radius:12px;margin:0 auto;border:2px solid #6aa8ff;background:conic-gradient(from 0deg,#14204a,#3b6fe0,#a6c8ff,#3b6fe0,#14204a,#3b6fe0,#a6c8ff,#14204a);animation:pfpulse 1s ease-in-out infinite;box-shadow:0 0 30px rgba(90,150,255,.8)}
+.pfccicon::after{content:"";display:block;width:100%;height:100%;border-radius:10px;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(140,190,255,.4) 30%,transparent 60%)}
+@keyframes pfpulse{0%,100%{box-shadow:0 0 18px rgba(90,150,255,.6);transform:scale(1)}50%{box-shadow:0 0 46px rgba(120,180,255,1);transform:scale(1.07)}}
+.pfcctime{font:800 30px var(--sans);color:#fff;text-shadow:0 2px 6px #000;margin-top:-62px;position:relative}
+.pfcclabel{margin-top:40px;font-family:var(--display);color:#a6c8ff;font-size:14px;letter-spacing:1px;text-shadow:0 1px 4px #000}
+.pfrow{position:absolute;left:50%;top:172px;transform:translateX(-50%);display:flex;gap:8px}
+.pfp{width:42px;height:42px;border-radius:7px;border:1px solid #e0b45a;position:relative;animation:pfin .25s ease-out;box-shadow:0 0 14px var(--c)}
+.pfp b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--sans);color:#fff;text-shadow:0 1px 3px #000}
+.pfp i{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-style:normal;font-size:10px;color:var(--muted);white-space:nowrap}
+@keyframes pfin{from{transform:scale(1.6);opacity:0}}
+.pfhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--dim);font-size:13px}
+/* in-game options look */
+.wowopt{background:linear-gradient(rgba(20,16,10,.92),rgba(12,10,7,.95)),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 6px);border:2px solid #5a4a2c;border-radius:6px;padding:14px 14px 16px;box-shadow:inset 0 0 0 1px #000,0 10px 30px rgba(0,0,0,.5)}
+.wowopt-h{font-family:var(--display);font-size:20px;color:#fff;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid rgba(255,209,0,.25)}
+.wowopt-h span{font-size:13px;color:#a89a80;font-family:var(--sans);margin-left:6px}
+.wo{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:10px;padding:7px 2px}
+.wo label{color:#ffd100;font-size:13px;text-shadow:0 1px 1px #000}
+.wsel{display:flex;align-items:center;gap:4px}
+.wsel button{flex:none;width:22px;height:24px;padding:0;border-radius:3px;border:1px solid #6b5a3a;background:linear-gradient(#3a3226,#1c170f);color:#ffd100;font-size:10px;display:grid;place-items:center}
+.wsel button:hover{border-color:#ffd100;box-shadow:none}
+.wsel select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;height:24px;border-radius:3px;border:1px solid #6b5a3a;background:linear-gradient(#3a3226,#1c170f);color:#fff;font:13px var(--sans);padding:0 6px;cursor:pointer}
+.wsel select:focus{outline:none;border-color:#ffd100}
+.wsel select option{background:#1c170f;color:#fff}
+.wchk{width:22px;height:22px;border-radius:3px;border:1px solid #6b5a3a;background:#0e0b07;cursor:pointer;position:relative}
+.wchk.on::after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid #ffd100;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.wslide{display:flex;align-items:center;gap:10px}
+.wslide input{flex:1;accent-color:#ffd100}
+.wslide b{color:#fff;font-weight:400;font-size:13px;width:28px;text-align:right}
+</style>
+</head>
+<body style="--accent:#4fb2ff;--side:#4fb2ff">
+<!--@header--><header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <nav class="nav" aria-label="Main"><a href="../../addons/" aria-current=page class=on>Addons</a><a href="../../set/">Sets</a><a href="../../import/">Import</a><a href="../../videos/">Videos</a><a href="../../feedback/">Feedback</a></nav>
+</div></header><!--/@header-->
+<div class="ap"><main class="ap-grid">
+<section class="ap-side sub"><div>
+  <p class="h1"><a href="../../procflare/">ProcFlare</a></p>
+  <p class="ap-tag">Never miss a proc</p>
+  <nav class="ap-tabs" aria-label="ProcFlare"><a href="../../procflare/">Overview</a><a href="../../procflare/features/">Features</a><a href="../../procflare/demo/" aria-current=page>Try it</a><a href="../../procflare/settings/">Settings</a><a href="../../procflare/changelog/">Changelog</a></nav>
+  
+  <div class="ap-get"><a class="dark" href="https://www.curseforge.com/wow/addons/procflare" target="_blank" rel="noopener">Get it on CurseForge</a><a href="https://addons.wago.io/addons/procflare" target="_blank" rel="noopener">Wago</a></div>
+  <p class="ap-meta"><span>v2.1.0</span><a href="https://github.com/Bencepo/ProcFlare/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
+</div></section>
+<section class="ap-main"><h1>Try it</h1><p class="lead">A recreation in your browser, close to what you see in game.</p>
+<div class="pfgrid">
+<div class="panel" style="padding:0;overflow:hidden">
+  <div class="pfstage" id="pfStage">
+    <div class="pfflash" id="pfFlash"></div>
+    <div class="pfcc" id="pfCC"><div class="pfccicon"></div><div class="pfcctime" id="pfCCt">15</div><div class="pfcclabel">Clearcasting</div></div>
+    <div class="pfrow" id="pfRow"></div>
+    <div class="pfchar"></div>
+    <div class="pfhint" id="pfHint">Press a button below to trigger a proc.</div>
+  </div>
+  <div class="row" style="padding:16px 18px;border-top:1px solid var(--line)">
+    <button class="primary" id="pfCCBtn">Clearcasting</button>
+    <button id="pfW">Weapon proc</button>
+    <button id="pfT">Trinket proc</button>
+    <button id="pfD">Target debuff</button>
+  </div>
+</div>
+<div class="wowopt">
+  <div class="wowopt-h">ProcFlare <span>Options</span></div>
+  <div class="wo"><label>Sound pack</label><div class="wsel" data-key="pack"></div></div>
+  <div class="wo"><label>Clearcasting sound</label><div class="wsel" data-key="cc"></div></div>
+  <div class="wo"><label>Screen flash</label><span class="wchk on" id="pfFlashOn"></span></div>
+  <div class="wo"><label>Proc sound</label><div class="wsel" data-key="proc"></div></div>
+  <div class="wo"><label>Volume</label><div class="wslide"><input type="range" id="pfVol" min="25" max="100" step="25" value="100"><b id="pfVolV">100</b></div></div>
+  <div class="wo"><label>Sound</label><span class="wchk on" id="pfSound"></span></div>
+  <p class="small" style="margin:12px 2px 0">The same options as in game, in ProcFlare's own window (/pfl). ProcFlare picks the pack from your class on first login.</p>
+</div>
+</div><h2>Recorded in WoW Forever</h2><video src="../../media/procflare/v2-preview.mp4" poster="../../media/procflare/v2-preview.jpg" muted loop playsinline controls preload="none"></video></section></main>
+<nav class="abar" aria-label="All addons"><a href="../../bonanza/" style="--c:#7fbf3f"><img src="../../assets/icons/leveltrail-128.png" alt="" width="60" height="60"><i aria-hidden="true">1</i><span>Bonanza</span></a><a href="../../vendorfloor/" style="--c:#e0b45a"><img src="../../assets/icons/vendorfloor-128.png" alt="" width="60" height="60"><i aria-hidden="true">2</i><span>VendorFloor</span></a><a href="../../procflare/" style="--c:#4fb2ff" aria-current=true><img src="../../assets/icons/procflare-128.png" alt="" width="60" height="60"><i aria-hidden="true">3</i><span>ProcFlare</span></a><a href="../../swingcast/" style="--c:#ff8c1a"><img src="../../assets/icons/swingcast-128.png" alt="" width="60" height="60"><i aria-hidden="true">4</i><span>SwingCast</span></a><a href="../../stattrim/" style="--c:#1ec93c"><img src="../../assets/icons/stattrim-128.png" alt="" width="60" height="60"><i aria-hidden="true">5</i><span>StatTrim</span></a><a href="../../transmogsweep/" style="--c:#c17df7"><img src="../../assets/icons/transmogsweep-128.png" alt="" width="60" height="60"><i aria-hidden="true">6</i><span>TransmogSweep</span></a><a href="../../trinketdock/" style="--c:#4fc2f7"><img src="../../assets/icons/trinketdock-128.png" alt="" width="60" height="60"><i aria-hidden="true">7</i><span>TrinketDock</span></a><a href="../../spikespotter/" style="--c:#f26a5e"><img src="../../assets/icons/spikespotter-128.png" alt="" width="60" height="60"><i aria-hidden="true">8</i><span>SpikeSpotter</span></a><a href="../../profcd/" style="--c:#1ec83c"><img src="../../assets/icons/profcd-128.png" alt="" width="60" height="60"><i aria-hidden="true">9</i><span>ProfCD</span></a></nav></div>
+<!--@footer--><footer class="site"><div class="wrap">
+  <nav aria-label="More"><a href="../../about/">About</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">YouTube</a><a href="../../privacy/">Privacy</a><a href="../../impressum/">Impressum</a></nav>
+  <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
+</div></footer><!--/@footer-->
+<script src="../../assets/site.js?v=0e556522"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const SOUNDS = [["none","None"],["war_drums","Melee: War drums"],["war_horn","Melee: War horn"],["axe_clash","Melee: Axe clash"],["beast_roar","Melee: Beast roar"],["rage_spike","Melee: Rage spike"],["thud","Melee: Thud"],
+    ["arcane_surge","Caster: Arcane surge"],["mana_burst","Caster: Mana burst"],["frost_shatter","Caster: Frost shatter"],["fire_burst","Caster: Fire burst"],["power_chord","Caster: Power chord"],["spark","Caster: Spark"],
+    ["chime","ProcFlare chime"],["ping","ProcFlare ping"]];
+  const PACKS = [["melee","Melee"],["caster","Caster"]];
+  const PACKSET = { melee: ["war_drums","axe_clash"], caster: ["arcane_surge","spark"] };
+  const st = { pack: "melee", cc: "war_drums", proc: "axe_clash" };
+  const cache = {};
+  function play(name){ if (!name || name === "none" || !$("pfSound").classList.contains("on")) return;
+    const a = cache[name] = cache[name] || new Audio("../../assets/sounds/procflare/" + name + ".mp3");
+    a.volume = +$("pfVol").value / 100; a.currentTime = 0; a.play().catch(() => {}); }
+  function sel(key, items){
+    const box = document.querySelector(`.wsel[data-key=${key}]`);
+    box.innerHTML = `<button aria-label="Previous">◀</button><select>${items.map(([v,l]) => `<option value="${v}">${l}</option>`).join("")}</select><button aria-label="Next">▶</button>`;
+    const s = box.querySelector("select"); s.value = st[key];
+    const set = v => { st[key] = v; s.value = v; changed(key); };
+    s.onchange = () => set(s.value);
+    const [prev, , next] = box.children;
+    prev.onclick = () => { const i = items.findIndex(x => x[0] === st[key]); set(items[(i - 1 + items.length) % items.length][0]); };
+    next.onclick = () => { const i = items.findIndex(x => x[0] === st[key]); set(items[(i + 1) % items.length][0]); };
+    box._set = v => { st[key] = v; s.value = v; };
+  }
+  function changed(key){
+    if (key === "pack") { const [c, p] = PACKSET[st.pack]; document.querySelector(".wsel[data-key=cc]")._set(c); document.querySelector(".wsel[data-key=proc]")._set(p); play(c); }
+    else play(st[key]);
+  }
+  sel("pack", PACKS); sel("cc", SOUNDS); sel("proc", SOUNDS);
+  document.querySelectorAll(".wchk").forEach(c => c.onclick = () => c.classList.toggle("on"));
+  $("pfVol").oninput = () => { $("pfVolV").textContent = $("pfVol").value; };
+  $("pfVol").onchange = () => play(st.cc);
+  let ccT = null, ccLeft = 0;
+  $("pfCCBtn").onclick = () => {
+    $("pfHint").textContent = "Clearcasting: your next spell is free.";
+    ccLeft = 15; $("pfCCt").textContent = ccLeft; $("pfCC").classList.add("on");
+    play(st.cc);
+    if ($("pfFlashOn").classList.contains("on")) { $("pfFlash").classList.add("on"); setTimeout(() => $("pfFlash").classList.remove("on"), 180); }
+    clearInterval(ccT); ccT = setInterval(() => { ccLeft--; $("pfCCt").textContent = ccLeft; if (ccLeft <= 0) { clearInterval(ccT); $("pfCC").classList.remove("on"); } }, 1000);
+  };
+  const KINDS = { pfW: ["Crusader", "#e8c46a", "radial-gradient(circle at 40% 35%,#fff3c4,#e0a83a 45%,#6b3d0c)", 15],
+                  pfT: ["Trinket", "#b27ae0", "radial-gradient(circle at 40% 35%,#f0d8ff,#9a5bd6 45%,#3a1660)", 20],
+                  pfD: ["On target", "#5fb0ff", "radial-gradient(circle at 40% 35%,#d8f0ff,#3d8ad9 45%,#0c2a52)", 12] };
+  Object.keys(KINDS).forEach(id => $(id).onclick = () => {
+    const [name, c, bg, sec] = KINDS[id];
+    $("pfHint").textContent = name + " proc: small icon with a countdown.";
+    play(st.proc);
+    const el = document.createElement("div"); el.className = "pfp"; el.style.setProperty("--c", c); el.style.background = bg;
+    el.innerHTML = `<b>${sec}</b><i>${name}</i>`; $("pfRow").prepend(el);
+    let left = sec; const t = setInterval(() => { left--; el.querySelector("b").textContent = left; if (left <= 0) { clearInterval(t); el.remove(); } }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

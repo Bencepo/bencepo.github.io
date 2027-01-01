@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo · StatTrim · WoW Forever addon</title>
+<meta name="description" content="Live demo of StatTrim, a WoW Forever addon: a tidy character window.">
+<meta property="og:title" content="Live demo · StatTrim · WoW Forever addon">
+<meta property="og:description" content="Live demo of StatTrim, a WoW Forever addon: a tidy character window.">
+<meta property="og:image" content="https://bencepo.github.io/assets/icons/stattrim-256.png">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" type="image/png" href="../../assets/icons/stattrim-64.png">
+<link rel="stylesheet" href="../../assets/site.css?v=0e556522">
+<style>
+.stpanel{background:rgba(0,0,0,.55);border:1px solid #4a3d26;border-radius:6px;padding:6px 8px;font-size:13px}
+.stcat{margin:6px 0 2px}
+.stcat .h{display:flex;align-items:center;gap:6px;color:#ffd100;font-weight:700;padding:2px 0;border-bottom:1px solid rgba(255,209,0,.15)}
+.strow{display:flex;align-items:center;gap:6px;padding:2px 0}
+.strow .n{flex:1;color:#e8e2d0}.strow .v{color:#fff;font-variant-numeric:tabular-nums}
+.stctl{display:none;gap:2px}.edit .stctl{display:inline-flex}
+.stctl button{padding:0 5px;font-size:11px;border-radius:4px;line-height:16px}
+.off{opacity:.35}.gone{display:none}
+.edit .gone{display:flex;opacity:.35}
+.stcat.gone{display:none}.edit .stcat.gone{display:block;opacity:.35}
+.hidenm>.h .t{display:none}.edit .hidenm>.h .t{display:inline;opacity:.4}
+</style>
+</head>
+<body style="--accent:#1ec93c;--side:#1ec93c">
+<!--@header--><header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <nav class="nav" aria-label="Main"><a href="../../addons/" aria-current=page class=on>Addons</a><a href="../../set/">Sets</a><a href="../../import/">Import</a><a href="../../videos/">Videos</a><a href="../../feedback/">Feedback</a></nav>
+</div></header><!--/@header-->
+<div class="ap"><main class="ap-grid">
+<section class="ap-side sub"><div>
+  <p class="h1"><a href="../../stattrim/">StatTrim</a></p>
+  <p class="ap-tag">A tidy character window</p>
+  <nav class="ap-tabs" aria-label="StatTrim"><a href="../../stattrim/">Overview</a><a href="../../stattrim/features/">Features</a><a href="../../stattrim/demo/" aria-current=page>Try it</a><a href="../../stattrim/settings/">Settings</a><a href="../../stattrim/changelog/">Changelog</a></nav>
+  
+  <div class="ap-get"><a class="dark" href="https://www.curseforge.com/wow/addons/stattrim" target="_blank" rel="noopener">Get it on CurseForge</a><a href="https://addons.wago.io/addons/stattrim" target="_blank" rel="noopener">Wago</a></div>
+  <p class="ap-meta"><span>v2.1.0</span><a href="https://github.com/Bencepo/StatTrim/issues/new/choose" target="_blank" rel="noopener">Report a bug</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a></p>
+</div></section>
+<section class="ap-main"><h1>Try it</h1><p class="lead">A recreation in your browser, close to what you see in game.</p>
+<div class="grid2">
+  <div class="panel" style="padding:18px">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b class="display" style="color:var(--gold2)">Character Stats</b>
+      <button class="sm" id="stEdit" title="Edit mode">⚙ Edit</button></div>
+    <div class="stpanel" id="stPanel"></div>
+    <div class="small" style="margin-top:10px" id="stHint">Click the gear to enter edit mode, like in game.</div>
+  </div>
+  <div class="panel" style="padding:18px">
+    <h2>Recorded in game</h2>
+    <img src="../../media/stattrim/demo.gif" alt="StatTrim demo in WoW Forever" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+  </div>
+</div></section></main>
+<nav class="abar" aria-label="All addons"><a href="../../bonanza/" style="--c:#7fbf3f"><img src="../../assets/icons/leveltrail-128.png" alt="" width="60" height="60"><i aria-hidden="true">1</i><span>Bonanza</span></a><a href="../../vendorfloor/" style="--c:#e0b45a"><img src="../../assets/icons/vendorfloor-128.png" alt="" width="60" height="60"><i aria-hidden="true">2</i><span>VendorFloor</span></a><a href="../../procflare/" style="--c:#4fb2ff"><img src="../../assets/icons/procflare-128.png" alt="" width="60" height="60"><i aria-hidden="true">3</i><span>ProcFlare</span></a><a href="../../swingcast/" style="--c:#ff8c1a"><img src="../../assets/icons/swingcast-128.png" alt="" width="60" height="60"><i aria-hidden="true">4</i><span>SwingCast</span></a><a href="../../stattrim/" style="--c:#1ec93c" aria-current=true><img src="../../assets/icons/stattrim-128.png" alt="" width="60" height="60"><i aria-hidden="true">5</i><span>StatTrim</span></a><a href="../../transmogsweep/" style="--c:#c17df7"><img src="../../assets/icons/transmogsweep-128.png" alt="" width="60" height="60"><i aria-hidden="true">6</i><span>TransmogSweep</span></a><a href="../../trinketdock/" style="--c:#4fc2f7"><img src="../../assets/icons/trinketdock-128.png" alt="" width="60" height="60"><i aria-hidden="true">7</i><span>TrinketDock</span></a><a href="../../spikespotter/" style="--c:#f26a5e"><img src="../../assets/icons/spikespotter-128.png" alt="" width="60" height="60"><i aria-hidden="true">8</i><span>SpikeSpotter</span></a><a href="../../profcd/" style="--c:#1ec83c"><img src="../../assets/icons/profcd-128.png" alt="" width="60" height="60"><i aria-hidden="true">9</i><span>ProfCD</span></a></nav></div>
+<!--@footer--><footer class="site"><div class="wrap">
+  <nav aria-label="More"><a href="../../about/">About</a><a href="https://ko-fi.com/bencepo" target="_blank" rel="noopener">Ko-fi</a><a href="https://www.curseforge.com/members/bencepo/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://www.youtube.com/@Bencepo" target="_blank" rel="noopener">YouTube</a><a href="../../privacy/">Privacy</a><a href="../../impressum/">Impressum</a></nav>
+  <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
+</div></footer><!--/@footer-->
+<script src="../../assets/site.js?v=0e556522"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let edit = false;
+  const cats = [
+    { n: "Primary Attributes", s: [["Strength","48"],["Agility","112"],["Stamina","97"],["Intellect","61"],["Spirit","66"],["Movement Speed","100%"]] },
+    { n: "Melee", s: [["Damage","81-104"],["Speed","2.40"],["Power","388"],["Hit","3.0%"],["Crit","14.2%"]] },
+    { n: "Spell", s: [["Bonus Damage","12"],["Bonus Healing","24"],["Hit","0.0%"],["Crit","5.1%"],["Mana Regen","22"]] },
+    { n: "Defenses", s: [["Armor","2780"],["Defense","170"],["Dodge","11.4%"],["Parry","0.0%"],["Block","0.0%"]] }
+  ].map(c => ({ ...c, on: true, name: true, s: c.s.map(([n, v]) => ({ n, v, on: true })) }));
+  function render(){
+    const p = $("stPanel"); p.className = "stpanel" + (edit ? " edit" : "");
+    p.innerHTML = cats.map((c, ci) => `<div class="stcat ${c.on ? "" : "gone"} ${c.name ? "" : "hidenm"}">
+      <div class="h"><span class="stctl"><input type="checkbox" data-c="${ci}" ${c.on ? "checked" : ""} title="Show category"><input type="checkbox" data-cn="${ci}" ${c.name ? "checked" : ""} title="Show the name"></span><span class="t">${c.n}</span><span class="spacer"></span><span class="stctl"><button data-cu="${ci}">▲</button><button data-cd="${ci}">▼</button></span></div>
+      ${c.s.map((s, si) => `<div class="strow ${s.on ? "" : "gone"}"><span class="stctl"><input type="checkbox" data-s="${ci}.${si}" ${s.on ? "checked" : ""}></span><span class="n">${s.n}</span><span class="v">${s.v}</span><span class="stctl"><button data-su="${ci}.${si}">▲</button><button data-sd="${ci}.${si}">▼</button></span></div>`).join("")}
+    </div>`).join("");
+  }
+  const mv = (a, i, d) => { const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; };
+  $("stPanel").addEventListener("click", ev => {
+    const t = ev.target, d = t.dataset; if (!Object.keys(d).length) return;
+    if (d.c) cats[d.c].on = t.checked;
+    if (d.cn) cats[d.cn].name = t.checked;
+    if (d.s) { const [c, s] = d.s.split(".").map(Number); cats[c].s[s].on = t.checked; }
+    if (d.cu) mv(cats, +d.cu, -1); if (d.cd) mv(cats, +d.cd, 1);
+    if (d.su) { const [c, s] = d.su.split(".").map(Number); mv(cats[c].s, s, -1); }
+    if (d.sd) { const [c, s] = d.sd.split(".").map(Number); mv(cats[c].s, s, 1); }
+    render();
+  });
+  $("stEdit").onclick = () => { edit = !edit; $("stEdit").classList.toggle("gold", edit);
+    $("stHint").textContent = edit ? "Untick what you do not need, move rows with the arrows. Click the gear again to finish." : "Hidden rows are gone. Your panel, your order."; render(); };
+  render();
+})();
+</script>
+</body>
+</html>
