@@ -75,10 +75,10 @@
   };
   document.addEventListener("DOMContentLoaded", B.oldAnchors);
 
-  // Keys 1 to 9 open the addons in the bar, like an action bar.
+  // Keys 1 to 9 and 0 (the tenth) open the addons in the bar, like an action bar.
   document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    const a = /^[1-9]$/.test(e.key) && document.querySelectorAll(".abar a")[e.key - 1];
+    const a = /^[0-9]$/.test(e.key) && document.querySelectorAll(".abar a")[(+e.key || 10) - 1];
     if (a) a.click();
   });
 

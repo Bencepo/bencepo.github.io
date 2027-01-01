@@ -7,7 +7,8 @@
     const a = addons.find(x => x.id === id) || addons[0];
     picks.forEach(b => b.setAttribute("aria-pressed", b.dataset.id === a.id));
     $("fb").style.setProperty("--card", a.color);
-    $("fbBug").href = a.bug; $("fbIdea").href = a.cf + "#comments"; $("fbLog").href = "../" + a.id + "/changelog/";
+    $("fbBug").href = a.bug; $("fbIdea").href = a.cf ? a.cf + "#comments" : a.bug;
+    $("fbWhere").textContent = a.cf ? "Write your idea as a comment on CurseForge." : "Write your idea on GitHub."; $("fbLog").href = "../" + a.id + "/changelog/";
     $("fbTitle").textContent = "New in " + a.name + " " + a.version;
     $("fbNews").replaceChildren(...a.news.map(t => Object.assign(document.createElement("li"), { textContent: t })));
   }

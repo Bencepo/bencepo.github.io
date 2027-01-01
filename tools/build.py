@@ -18,6 +18,7 @@ CL = ROOT / "tools" / "changelogs"
 
 # Game versions and languages under the title (2.1). Only WoW Forever is tested in game so far.
 _ALL = "WoW Forever, Retail, Mists Classic, Burning Crusade Anniversary, Classic Era"
+LANGUAGES = {"vendorfloor": "English, Deutsch, Русский", "mindlessgrind": "English"}  # others: English, Deutsch
 PLAYS_ON = {
     "trinketdock": _ALL,
     "spikespotter": _ALL,
@@ -83,6 +84,13 @@ ADDONS = [
          tag="Profession cooldowns at a glance",
          blurb="Hover the minimap button for the transmute, Mooncloth and Salt Shaker timers of all your characters. Click it to see which crafts you have the mats for, get an alert when one is ready, and a shopping list for the rest.",
          wago="https://addons.wago.io/addons/profcd"),
+    dict(key="mindlessgrind", group="combat", shot=640, dir="mindlessgrind", repo="MindlessGrind",
+         pending=True,  # CurseForge has not approved the project yet: no links there. Remove the line once its page is up.
+         points=["One key for the whole grind, every class", "Learns from the way you play", "Kill streaks with a ring and rising tones"],
+         accent="#f5785c", name="Mindless Grind", slug="mindless-grind", cf=1923869,
+         tag="One button that learns how you play",
+         blurb="Press one key again and again: Mindless Grind picks the next step, from buffs, pet or Stealth to the target and the fight. It reads your talents, learns from your own fights and counts your kill streaks. For all nine classes, in beta.",
+         wago="https://addons.wago.io/addons/mindlessgrind"),
 ]
 A = {a["key"]: a for a in ADDONS}
 GOLD = "#e0b45a"  # the Bencepo accent of the home page and the legal pages
@@ -125,6 +133,9 @@ ASSET_V = hashlib.md5(b"".join(p.read_bytes() for p in sorted((ROOT / "assets").
 
 
 def cf_url(a): return f"https://www.curseforge.com/wow/addons/{a.get('slug', a['key'])}"
+
+
+def bug_url(a): return f"https://github.com/Bencepo/{a.get('repo', a['name'])}/issues/new/choose"
 
 
 def esc(s): return html.escape(str(s), quote=True)
@@ -173,7 +184,7 @@ def latest(key):
 def beta(key):
     """The version of a beta newer than the newest release, or an empty string."""
     v = versions(key)
-    return v[0] if v and "-" in v[0] else ""
+    return v[0] if v and "-" in v[0] and v[0] != latest(key) else ""
 
 
 def version_label(key):
@@ -182,7 +193,7 @@ def version_label(key):
 
 def adir(a):
     """Folder of an addon's pages. Bonanza's old address /leveltrail/ is the run viewer."""
-    return a["name"].lower()
+    return a.get("dir") or a["name"].lower()
 
 
 def side(a):
@@ -271,11 +282,11 @@ GROUPS = [("gold", "Gold"), ("combat", "Combat"), ("ui", "Interface")]
 
 def home():
     chips = '<div class="filter" role="group" aria-label="Filter">' + "".join(f'<button type="button" data-g="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in [("all", "All")] + GROUPS) + "</div>"
-    cards = "".join(f'''<article class="acard" data-g="{a["group"]}" style="--card:{side(a)}"><a class="cover" href="{adir(a)}/"><img src="assets/icons/{a["key"]}-256.png" alt="" width="104" height="104"><h2>{a["name"]}</h2><p>{esc(a["tag"])}</p></a><div class="links"><a href="{cf_url(a)}"{EXT}>CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a><span>{esc(version_label(a["key"]))}</span></div></article>''' for a in ADDONS)
+    cards = "".join(f'''<article class="acard" data-g="{a["group"]}" style="--card:{side(a)}"><a class="cover" href="{adir(a)}/"><img src="assets/icons/{a["key"]}-256.png" alt="" width="104" height="104"><h2>{a["name"]}</h2><p>{esc(a["tag"])}</p></a><div class="links">{"" if a.get("pending") else f'<a href="{cf_url(a)}"{EXT}>CurseForge</a>'}<a href="{a["wago"]}"{EXT}>Wago</a><span>{esc(version_label(a["key"]))}</span></div></article>''' for a in ADDONS)
     js = '''<script>(function(){const b=[...document.querySelectorAll(".filter button")],c=[...document.querySelectorAll(".acard")];
 b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));c.forEach(k=>k.hidden=x.dataset.g!=="all"&&k.dataset.g!==x.dataset.g)})})();</script>'''
     body = f'''<main class="wrap plain homepage">{chips}<div class="cards">{cards}</div></main>'''
-    return page("Bencepo Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns and more.",
+    return page("Bencepo Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns, one-button grinding and more.",
                 "home", "", body, scripts=js)
 
 
@@ -311,10 +322,10 @@ def latest_changes(key, n=4):
 
 def feedback_page():
     picks = "".join(f'<button type="button" data-id="{adir(a)}" aria-pressed="false" style="--card:{side(a)}"><img src="../assets/icons/{a["key"]}-128.png" alt="" width="64" height="64"><span>{a["name"]}</span></button>' for a in ADDONS)
-    data = [dict(id=adir(a), name=a["name"], color=side(a), cf=cf_url(a), bug=f"https://github.com/Bencepo/{a['name']}/issues/new/choose", version=latest(a["key"]), news=latest_changes(a["key"])) for a in ADDONS]
+    data = [dict(id=adir(a), name=a["name"], color=side(a), cf="" if a.get("pending") else cf_url(a), bug=bug_url(a), version=latest(a["key"]), news=latest_changes(a["key"])) for a in ADDONS]
     body = f'''<main class="wrap plain"><h1 class="sr">Feedback</h1><div class="picks" role="group" aria-label="Which addon?">{picks}</div>
 <div class="fb" id="fb"><div class="two"><a class="big" id="fbBug" href="https://github.com/Bencepo"{EXT}>{ic("bug")}<b>Something is broken</b><span>Report it on GitHub. What did you do, what happened?</span></a>
-<a class="big" id="fbIdea" href="{CF_ALL}"{EXT}>{ic("sparkle")}<b>Something is missing</b><span>Write your idea as a comment on CurseForge.</span></a></div>
+<a class="big" id="fbIdea" href="{CF_ALL}"{EXT}>{ic("sparkle")}<b>Something is missing</b><span id="fbWhere">Write your idea as a comment on CurseForge.</span></a></div>
 <section class="panel news" aria-live="polite"><h2 id="fbTitle">New in the latest version</h2><ul id="fbNews"></ul><p><a id="fbLog" href="../">Full changelog</a></p></section></div></main>
 <script type="application/json" id="addonData">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'''
     return "feedback", page("Feedback · Bencepo Addons", "Report a bug or suggest a feature for a Bencepo addon.", "feedback", "../", body, scripts=script("feedback", "../"))
@@ -323,7 +334,7 @@ def feedback_page():
 def support_page():
     icons = "".join(f'<img src="../assets/icons/{a["key"]}-128.png" alt="" width="64" height="64">' for a in ADDONS)
     body = f'''<main class="wrap plain"><h1 class="sr">Support</h1>
-<a class="kofi" href="{KOFI}"{EXT}><span class="nine">{icons}</span><b>Buy me a coffee on Ko-fi</b><span>All nine addons are free and stay free, without ads. A tip keeps fixes and new features coming.</span><span class="go-btn">Open Ko-fi</span></a>
+<a class="kofi" href="{KOFI}"{EXT}><span class="nine">{icons}</span><b>Buy me a coffee on Ko-fi</b><span>All addons are free and stay free, without ads. A tip keeps fixes and new features coming.</span><span class="go-btn">Open Ko-fi</span></a>
 <h2 class="mid">Helps too, costs nothing</h2>
 <div class="two"><a class="big" href="{YOUTUBE}"{EXT}>{ic("play")}<b>Subscribe on YouTube</b><span>New videos and shorts about the addons.</span></a>
 <a class="big" href="{CF_ALL}"{EXT}>{ic("star")}<b>Comment on CurseForge</b><span>Say what works for you. Others find the addons that way.</span></a></div></main>'''
@@ -359,10 +370,11 @@ def addon_pages(key, features, settings, demo=None, notes="", news=None):
         base = "../../" if slug else "../"
         def href(s): return f"{base}{d}/{s + '/' if s else ''}"
         tabs_ = "".join(f'<a href="{href(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in tabs)
-        bar = "".join(f'<a href="{base}{adir(b)}/" style="--c:{side(b)}"{" aria-current=true" if b is a else ""}><img src="{base}assets/icons/{b["key"]}-128.png" alt="" width="60" height="60"><i aria-hidden="true">{n}</i><span>{b["name"]}</span></a>' for n, b in enumerate(ADDONS, 1))
+        bar = "".join(f'<a href="{base}{adir(b)}/" style="--c:{side(b)}"{" aria-current=true" if b is a else ""}><img src="{base}assets/icons/{b["key"]}-128.png" alt="" width="60" height="60"><i aria-hidden="true">{n % 10}</i><span>{b["name"]}</span></a>' for n, b in enumerate(ADDONS, 1))
         if slug:  # texts are written for a page one level deep
             main = re.sub(r'(["\'(])\.\./(?=media/|assets/)', r"\1../../", main)
             js = re.sub(r'(["\'`(])\.\./(?=media/|assets/)', r"\1../../", js)
+        get = f'<a class="dark" href="{a["wago"]}"{EXT}>Get the beta on Wago</a>' if a.get("pending") else f'<a class="dark" href="{cf_url(a)}"{EXT}>Get it on CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a>'
         heading = f"<h1>{a['name']}</h1>" if not slug else f'<p class="h1"><a href="{base}{d}/">{a["name"]}</a></p>'
         body = f'''<div class="ap"><main class="ap-grid">
 <section class="ap-side{" sub" if slug else ""}"><div>
@@ -370,8 +382,8 @@ def addon_pages(key, features, settings, demo=None, notes="", news=None):
   <p class="ap-tag">{esc(a["tag"])}</p>
   <nav class="ap-tabs" aria-label="{a["name"]}">{tabs_}</nav>
   {aside}
-  <div class="ap-get"><a class="dark" href="{cf_url(a)}"{EXT}>Get it on CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a></div>
-  <p class="ap-meta"><span>{esc(version_label(key))}</span><a href="https://github.com/Bencepo/{a["name"]}/issues/new/choose"{EXT}>Report a bug</a><a href="{KOFI}"{EXT}>Ko-fi</a></p>
+  <div class="ap-get">{get}</div>
+  <p class="ap-meta"><span>{esc(version_label(key))}</span><a href="{bug_url(a)}"{EXT}>Report a bug</a><a href="{KOFI}"{EXT}>Ko-fi</a></p>
 </div></section>
 <section class="ap-main{"" if slug else " stage"}">{main}</section></main>
 <nav class="abar" aria-label="All addons">{bar}</nav></div>'''
@@ -382,7 +394,7 @@ def addon_pages(key, features, settings, demo=None, notes="", news=None):
         (folder / "index.html").write_text(page(t, desc, key, base, body, f"<style>{css}</style>" if css else "", f"<script>{js}</script>" if js else "", icon=key), encoding="utf-8")
 
     lines = "".join(f"<li>{esc(x)}</li>" for x in a["points"])
-    runs = f'<p class="runs"><b>Runs on</b> {esc(PLAYS_ON.get(key, "WoW Forever"))}. {"English, Deutsch, Русский" if key == "vendorfloor" else "English, Deutsch"}.</p>'
+    runs = f'<p class="runs"><b>Runs on</b> {esc(PLAYS_ON.get(key, "WoW Forever"))}. {LANGUAGES.get(key, "English, Deutsch")}.</p>'
     go = [("demo/", "Try it")] if demo else [("new/", news[0])] if news else []
     if video_url(key): go.append((video_url(key), "Watch the video"))
     buttons = "".join(f'<a class="btn{"" if n else " primary"}" href="{h}"{EXT if h.startswith("http") else ""}>{t}</a>' for n, (h, t) in enumerate(go))
@@ -928,6 +940,109 @@ SS_JS = '''
 SS_NOTE = '''<div class="note"><b style="color:var(--gold2)">Where it found real culprits.</b> On the author's own setup: a fishing helper and an auction helper at about 60 ms on every loot, an equipment manager at 27 ms on every combat start and end, a quest data collector at 20 ms on every quest kill. After disabling them the loot stutter was gone.</div>'''
 
 
+# Mindless Grind: one key, a symbol, streaks
+MG_DEMO = '''
+<div class="grid2">
+  <div class="panel mgdemo">
+    <div class="mgcls" role="group" aria-label="Class"><button type="button" class="sm" data-c="rogue" aria-pressed="true">Rogue</button><button type="button" class="sm" data-c="hunter" aria-pressed="false">Hunter</button><button type="button" class="sm" data-c="warrior" aria-pressed="false">Warrior</button></div>
+    <div class="mgstage">
+      <div class="mgsym" id="mgSym">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="55"/><circle class="r" id="mgRing" cx="60" cy="60" r="55" pathLength="100"/></svg>
+        <span class="mgic" id="mgIc"><span class="ic" id="mgI"></span></span>
+        <img id="mgSkull" src="../media/mindlessgrind/skull.png" alt="" hidden><img class="eye" src="../media/mindlessgrind/eye.png" alt="" hidden><img class="eye b" src="../media/mindlessgrind/eye.png" alt="" hidden>
+        <b id="mgX"></b><i>E</i>
+      </div>
+      <div class="mgnext" id="mgNext">Stealth</div>
+      <div class="mgsay" id="mgSay" aria-live="polite"></div>
+    </div>
+    <div class="mghp"><i id="mgHp"></i></div>
+    <button type="button" class="btn primary mgkey" id="mgKey">Press E</button>
+    <div class="row mgfoot"><label><input type="checkbox" id="mgSound" checked> Rising tones</label><button type="button" class="sm" id="mgReceipt">Receipt</button></div>
+  </div>
+  <div class="panel" style="padding:18px">
+    <h2>How it plays</h2>
+    <ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">
+      <li style="margin:7px 0">Press E or the button, again and again. Every press does the next step.</li>
+      <li style="margin:7px 0">From the second kill on, your streak shows and the ring runs down. Here it lasts 8 seconds, in game 30.</li>
+      <li style="margin:7px 0">Every kill sounds a half step higher, one octave at most.</li>
+      <li style="margin:7px 0">Something happens at ten in a row.</li>
+    </ul>
+    <div class="mgcard" id="mgCard" hidden><b class="display">Mindless Grind</b><dl><dt>Kills</dt><dd id="mgK">0</dd><dt>Longest streak</dt><dd id="mgB">x0</dd><dt>Presses</dt><dd id="mgP">0</dd><dt>Thoughts</dt><dd>0</dd></dl><span>Thank you for not thinking.</span></div>
+  </div>
+</div>'''
+MG_CSS = '''
+.mgdemo{padding:18px;background:linear-gradient(180deg,#2a1611,#0c0705);border-color:#6b3a2c}
+.mgcls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.mgcls [aria-pressed=true]{background:var(--side);color:#1a0d08;border-color:var(--side)}
+.mgstage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0 14px}
+.mgsym{position:relative;width:120px;height:120px}
+.mgsym svg{position:absolute;inset:0;transform:rotate(-90deg);z-index:2}
+.mgsym circle{fill:none;stroke:var(--side);stroke-width:6}.mgsym .t{opacity:.28}.mgsym .r{stroke-dasharray:100}
+.mgic{position:absolute;inset:8px;border-radius:50%;display:grid;place-items:center;background:#8a3a26}
+.mgic .ic{width:50px;height:50px;background:#fff}
+.mgsym #mgSkull{position:absolute;inset:5px;width:110px;height:110px}
+.mgsym .eye{position:absolute;width:21px;height:21px;left:35.8px;top:46px}.mgsym .eye.b{left:63.3px}
+.mgsym [hidden]{display:none}
+.mgsym.spin .eye{animation:mgspin 1.4s ease-in-out}@keyframes mgspin{to{transform:rotate(-360deg)}}
+.mgsym b{position:absolute;z-index:3;right:-22px;top:-8px;font-size:30px;color:#fff;text-shadow:0 0 4px #000,0 2px 4px #000}
+.mgsym i{position:absolute;z-index:3;bottom:-8px;left:0;right:0;text-align:center;font-style:normal;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 4px #000,0 2px 4px #000}
+.mgnext{margin-top:8px;font-weight:700;font-size:18px}.mgsay{min-height:26px;color:var(--side);text-align:center}
+.mghp{height:10px;border:1px solid #6b3a2c;border-radius:5px;overflow:hidden;background:#120906;max-width:260px;margin:0 auto 16px}.mghp i{display:block;height:100%;width:100%;background:#c23b2b;transition:width .12s}
+.mgkey{display:block;width:100%;max-width:260px;margin:0 auto;user-select:none;touch-action:manipulation}
+.mgfoot{justify-content:space-between;margin-top:16px;align-items:center}
+.mgcard{margin:18px auto 0;max-width:250px;padding:14px 16px;text-align:center;background:#14100e;border:1px solid #4a3a30;border-top:2px solid var(--side);border-radius:6px}
+.mgcard[hidden]{display:none}.mgcard>b{color:var(--side)}.mgcard>span{color:var(--muted);font-size:14px}
+.mgcard dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0;padding:10px 0;border:dashed #4a3a30;border-width:1px 0;text-align:left}.mgcard dt{color:var(--muted)}.mgcard dd{margin:0;text-align:right}
+'''
+MG_JS = '''
+(function(){
+  const $ = id => document.getElementById(id), LAST = 8000;
+  const LOOPS = {
+    rogue: [["Stealth", "eye_off", "#4b4360"], ["Find a target", "target", "#7a3326"], ["Pick Pocket", "coin", "#80661f"], ["Ambush", "sword", "#7b2230", 40], ["Sinister Strike", "flame", "#8a3a26", 20], ["Sinister Strike", "flame", "#8a3a26", 20], ["Eviscerate", "droplet", "#8a1f2b", 20]],
+    hunter: [["Find a target", "target", "#7a3326"], ["Serpent Sting", "droplet", "#3d6b2c", 25], ["Arcane Shot", "sparkle", "#4a3a8a", 25], ["Multi-Shot", "layers", "#7a5a22", 30], ["Arcane Shot", "sparkle", "#4a3a8a", 20]],
+    warrior: [["Find a target", "target", "#7a3326"], ["Charge", "pulse", "#80661f", 15], ["Mortal Strike", "sword", "#7b2230", 35], ["Overpower", "flame", "#8a3a26", 25], ["Heroic Strike", "sword", "#8a4a26", 25]] };
+  const QUIPS = { 10: "Ten. Your brain may leave now.", 25: "Twenty-five. Nobody is steering.", 50: "Fifty. The key is doing its best.", 100: "One hundred. Blink twice if you are fine." };
+  let loop = LOOPS.rogue, at = 0, hp = 100, kills = 0, streak = 0, best = 0, was = 0, presses = 0, ends = 0, ctx, sayT, skullT;
+  const say = t => { $("mgSay").textContent = t; clearTimeout(sayT); sayT = setTimeout(() => $("mgSay").textContent = "", 3500); };
+  const skull = on => { [$("mgSkull"), ...document.querySelectorAll(".mgsym .eye")].forEach(e => e.hidden = !on); $("mgIc").hidden = on; $("mgSym").classList.toggle("spin", on); };
+  function tone(n){
+    if (!$("mgSound").checked) return;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    const t = ctx.currentTime, f = 392 * 2 ** (Math.min(n - 1, 12) / 12);
+    for (const [m, v, d] of [[1, .12, .5], [4, .035, .15]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d); }
+  }
+  function draw(){
+    const s = loop[at];
+    $("mgNext").textContent = s[0]; $("mgIc").style.background = s[2]; $("mgI").style.setProperty("--i", "url(/assets/ui/" + s[1] + ".png)");
+    $("mgHp").style.width = hp + "%"; $("mgX").textContent = streak > 1 ? "x" + streak : "";
+    $("mgK").textContent = kills; $("mgB").textContent = "x" + best; $("mgP").textContent = presses;
+  }
+  function kill(){
+    if (!streak) was = best;
+    kills++; streak++; best = Math.max(best, streak); ends = performance.now() + LAST; tone(streak);
+    if (QUIPS[streak]) { say(QUIPS[streak]); skull(true); clearTimeout(skullT); skullT = setTimeout(() => skull(false), 3000); }
+    else if (was >= 5 && streak === was - 2) say("3 to beat your best");
+    else if (was >= 5 && streak === was + 1) say("New best: x" + streak);
+  }
+  function press(){
+    presses++; hp = Math.max(hp - (loop[at][3] || 0), 0); at++;
+    if (at >= loop.length) { kill(); at = 0; hp = 100; }
+    draw();
+  }
+  $("mgKey").onclick = press;
+  document.addEventListener("keydown", e => { if (e.key.toLowerCase() === "e" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) press(); });
+  document.querySelectorAll(".mgcls button").forEach(b => b.onclick = () => { document.querySelectorAll(".mgcls button").forEach(x => x.setAttribute("aria-pressed", x === b)); loop = LOOPS[b.dataset.c]; at = 0; hp = 100; draw(); });
+  $("mgReceipt").onclick = () => { $("mgCard").hidden = !$("mgCard").hidden; };
+  (function tick(){
+    const left = Math.max(ends - performance.now(), 0);
+    if (streak && !left) { streak = 0; draw(); }
+    $("mgRing").style.strokeDashoffset = streak > 1 ? 100 - left / LAST * 100 : 0;
+    requestAnimationFrame(tick);
+  })();
+  draw();
+})();
+'''
+
+
 def lst(items):
     return '<ul class="ticks" style="list-style:none;padding:0;margin:0;color:var(--muted)">' + "".join(f'<li style="padding-left:22px;position:relative;margin:7px 0"><span style="position:absolute;left:2px;color:var(--gold);font-size:11px;top:4px">◆</span>{md_inline(x)}</li>' for x in items) + "</ul>"
 
@@ -1129,6 +1244,26 @@ def build():
         "**Minimap button**, **Show other characters**, **Chat notice when ready**.",
         "`/pcd minimap` toggles the button, `/pcd forget <name>` removes a character.",
     ]), demo=(PC_DEMO, PC_CSS, PC_JS))
+
+    addon_pages("mindlessgrind", [
+        ("✦", "The whole loop", "Not just a rotation: get ready, find a target, open, fight, next. One press casts at most one spell."),
+        ("⚔", "All nine classes", "Reads your talents, picks the priority list of your tree and adds the spells your talents bring. Respec, level up or change your weapon and it follows."),
+        ("✎", "Learns from you", "Fight by hand for a while and it makes a list from your own spells and order. The data stays on your computer."),
+        ("⧗", "Learns your fights", "Damage over time and Hunter's Mark only when your enemies live long enough for them, Cleave and the like only when your last fights had several enemies at once."),
+        ("☠", "Kill streaks", "Your kills in a row on the symbol, a ring that runs down until the streak ends, and a tone that climbs with every kill. At 10, 25, 50 and 100 the skull looks up."),
+        ("♛", "Ranks and a receipt", "Silly titles for your kills in total, and a receipt for every session: a line in the chat, a click opens it."),
+        ("◎", "Next small goal", "Now and then a short word: kills to your next level, or to your best streak."),
+        ("◆", "Vendor hint", "One hint for full bags, worn gear and little ammunition, out of combat."),
+        ("▢", "Out of the way", "A small round symbol shows the next spell and your key. It comes when you press and fades when you stop."),
+        ("⌘", "No new key bindings", "Drop its macro on your action bar and keep your key. It checks that the macro is there, also after Stealth or a form swapped the bar."),
+    ], lst([
+        "Its own **settings window**: `/mindless`, the minimap button, or a right-click on the symbol.",
+        "**Loop**: macro or key, your build, a switch for every spell and buff.",
+        "**Streaks**: how long a streak lasts, the sound of a kill (rising tones, game sounds or your own), goals, vendor hint and receipt.",
+        "**Look**: size, opacity and colour of the symbol, or hide it while the macro is on your bar. Place it in the game's Edit Mode.",
+        "`/mindless test` shows a streak, `/mindless receipt` the receipt.",
+    ]), demo=(MG_DEMO, MG_CSS, MG_JS), notes='''<div class="note"><b style="color:var(--gold2)">What it does not do.</b> Nothing is cast, targeted or moved without your key press, and you loot yourself. Heals, shields and Mend Pet stay yours: in combat the game does not let addons read health, so the fight is a fixed priority list.</div>
+<div class="note"><b style="color:var(--gold2)">This is a beta.</b> How does it play for you? <a href="https://github.com/Bencepo/MindlessGrind/issues/new/choose" target="_blank" rel="noopener">Tell me</a> your class, your build and what <code>/mindless debug</code> prints.</div>''')
 
     addon_pages("vendorfloor", [
         ("◩", "Buy", "The game's categories and filters, a search box with suggestions, and each item with its usual and its cheapest price. One auction per click, or stackable goods by amount."),
