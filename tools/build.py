@@ -3,9 +3,8 @@
 
 - index.html, 404.html, videos/, feedback/, support/, about/, privacy/, impressum/ and every addon's folder
   (overview, features/, demo/, settings/, changelog/) are generated completely.
-- leveltrail/ and vendorfloor/ledger/ (viewers for exports, no longer linked; they stay until the addons show these numbers in game) are hand-written; only the parts between
-  <!--@header-->...<!--/@header-->, <!--@footer-->...<!--/@footer--> and
-  <!--@changelog-->...<!--/@changelog--> are replaced.
+- leveltrail/ and vendorfloor/ledger/ were the viewers for addon exports until Jan 2027. Now each is a short note that
+  leads to the addon's page: released versions (Bonanza 2.1.0, VendorFloor 2.2.0 and older) still send players there.
 
 Changelogs come from tools/changelogs/<addon>.md (copy each addon's CHANGELOG.md there).
 Run: python3 tools/build.py
@@ -192,7 +191,7 @@ def version_label(key):
 
 
 def adir(a):
-    """Folder of an addon's pages. Bonanza's old address /leveltrail/ is the run viewer."""
+    """Folder of an addon's pages. Bonanza's old address /leveltrail/ is a note (closed_page)."""
     return a.get("dir") or a["name"].lower()
 
 
@@ -1053,14 +1052,34 @@ def lst(items):
 PRIVACY = [
     ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
     ("Hosting.", "The site is hosted on GitHub Pages (GitHub Inc., USA). When you open a page, GitHub processes your IP address and technical data (browser, time) to deliver it and to keep the service secure. I have no access to these logs. Legal basis: Art. 6 (1) (f) GDPR, my interest in a reliable website. GitHub is certified under the EU-US Data Privacy Framework."),
-    ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. When you open an addon export on this site, the counter also notes that an import happened and for which addon, never what is in it. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
-    ("Tools in your browser.", "The Bonanza and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
+    ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
+    ("Earlier viewers for addon exports.", "Until 1 January 2027 two pages of this website showed exports of Bonanza and VendorFloor. They read them in your browser only, nothing was uploaded. If you used them, your last import may still be in your browser's local storage; you can delete it any time by clearing the site data in your browser."),
     ("Earlier price sharing through this website.", "Until 8 December 2026 VendorFloor prices could also be uploaded on a share page of this website to a service I ran on Cloudflare. That page and the service are switched off, and the data received was deleted."),
     ("Sharing prices in the VendorFloor addon (optional).", "VendorFloor can also exchange prices directly in the game, without this website. It only does so after you agree in the game (a question at the auction house, or Settings > \"Share prices in game\"), and you can switch it off there at any time. Then your game sends, over a hidden in-game addon channel of your faction, the auction prices you saw (item, median and lowest price, day) and the items VendorFloor found most often for you, and receives the same from other players. No gold, purchases or ledger. The messages travel through Blizzard's game servers like any addon message, and the receiving players' games see your character name as the sender. I run no server for this and receive nothing. VendorFloor keeps other players only as a scrambled code, not by name, and deletes their prices after 7 days and finds after 14 days. Legal basis: your consent, Art. 6 (1) (a) GDPR."),
     ("Links.", "Links to CurseForge, Wago, GitHub, YouTube and Ko-fi lead to other sites with their own privacy policies. Nothing is loaded from them until you click."),
     ("Your rights.", "You have the right to access, rectification, erasure, restriction of processing, data portability and to object (Art. 15–21 GDPR), and to lodge a complaint with a supervisory authority, for example Die Landesbeauftragte für den Datenschutz Niedersachsen. Write to me at bencepo.addons@gmail.com."),
 ]
-PRIVACY_DATE = "As of 8 December 2026."
+PRIVACY_DATE = "As of 1 January 2027."
+
+
+# ---- the former viewers for addon exports: a note for players whose version still sends them here ----
+CLOSED = [
+    ("leveltrail", "leveltrail", "../", "This page no longer reads exports. From its next update on, Bonanza shows in the game which dungeons pay off and how long your last levels took. Your recorded run stays saved in the addon."),
+    ("vendorfloor", "vendorfloor/ledger", "../../", "This page no longer reads exports. Your profit per day, your best items and what sells are in the game: VendorFloor, Sell > Statistics."),
+]
+
+
+def closed_page(key, base, text):
+    a = A[key]
+    body = f'''<main class="wrap" style="max-width:820px">
+  <section class="section" style="text-align:center">
+    <img src="{base}assets/icons/{key}-128.png" alt="" width="96" height="96">
+    <h1 class="goldtext" style="font-size:40px">The export viewer has closed</h1>
+    <div class="panel" style="margin-top:18px"><p>{esc(text)}</p><p><a href="{base}{adir(a)}/">To the {a["name"]} page</a></p></div>
+  </section>
+</main>'''
+    return page(f"{a['name']} · Export viewer closed", "The viewer for addon exports has closed.", "-", base, body,
+                extra_head='<meta name="robots" content="noindex">', icon=key)
 
 
 def legal_doc(title, eyebrow, body):
@@ -1298,18 +1317,10 @@ def build():
     for sub, html_ in (("privacy", privacy_page()), ("impressum", impressum_page()), ("vendorfloor/share", share_page())):
         (ROOT / sub).mkdir(parents=True, exist_ok=True); (ROOT / sub / "index.html").write_text(html_, encoding="utf-8")
 
-    # tool pages: replace marked blocks
-    for key, folder, base in (("leveltrail", "leveltrail", "../"), ("vendorfloor", "vendorfloor/ledger", "../../")):
-        p = ROOT / folder / "index.html"
-        s = p.read_text(encoding="utf-8")
-        s = re.sub(r'assets/site\.(css|js)(\?v=\w+)?"', lambda m: f'assets/site.{m.group(1)}?v={ASSET_V}"', s)
-        s = re.sub(r"<!--@header-->.*?<!--/@header-->", lambda m: f"<!--@header-->{header("-", base)}<!--/@header-->", s, flags=re.S)
-        s = re.sub(r"<!--@footer-->.*?<!--/@footer-->", lambda m: f"<!--@footer-->{footer(base)}<!--/@footer-->", s, flags=re.S)
-        s = re.sub(r"<!--@changelog-->.*?<!--/@changelog-->", lambda m: f"<!--@changelog-->{changelog(key)}<!--/@changelog-->", s, flags=re.S)
-        s = re.sub(r"<!--@version-->.*?<!--/@version-->", lambda m: f"<!--@version-->v{latest(key)}<!--/@version-->", s, flags=re.S)
-        s = re.sub(r"<body[^>]*>", f'<body style="--accent:{A[key]["accent"]};--side:{side(A[key])}">', s, count=1)
-        s = s.replace('<meta name="theme-color" content="#0b0a09">', '<meta name="theme-color" content="#110e0b">')
-        p.write_text(menuize(s), encoding="utf-8")
+    # the former viewers for addon exports
+    for key, folder, base, text in CLOSED:
+        (ROOT / folder).mkdir(parents=True, exist_ok=True)
+        (ROOT / folder / "index.html").write_text(closed_page(key, base, text), encoding="utf-8")
     print("built")
 
 

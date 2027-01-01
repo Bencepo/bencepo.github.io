@@ -1,32 +1,7 @@
-/* Bencepo addons – shared helpers. Only network call: a cookie-free count of page views and imports (GoatCounter). */
+/* Bencepo addons – shared helpers. Only network call: a cookie-free count of page views (GoatCounter). */
 "use strict";
 (function () {
   const B = window.BENCEPO = window.BENCEPO || {};
-
-  // Which addon wrote this export? Returns "leveltrail", "vendorfloor" or null.
-  B.detect = function (text) {
-    text = String(text || "").trim();
-    const a = text.indexOf("{"), b = text.lastIndexOf("}");
-    if (a < 0 || b < a) return null;
-    let d; try { d = JSON.parse(text.slice(a, b + 1)); } catch (e) { return null; }
-    if (d && (d.levelTrail || d.bencepoExport) && d.char) return "leveltrail";
-    if (d && d.vendorFloor && d.total) return "vendorfloor";
-    return null;
-  };
-
-  // Hand an export over to its tool page (same site, sessionStorage only).
-  const HANDOFF = "bencepo.handoff";
-  B.handoff = function (kind, text, base) {
-    try { sessionStorage.setItem(HANDOFF, JSON.stringify({ kind, text })); } catch (e) {}
-    location.href = (base || "") + (kind === "vendorfloor" ? "vendorfloor/ledger" : kind) + "/#imported";
-  };
-  B.takeHandoff = function (kind) {
-    try {
-      const v = JSON.parse(sessionStorage.getItem(HANDOFF) || "null");
-      if (v && v.kind === kind) { sessionStorage.removeItem(HANDOFF); return v.text; }
-    } catch (e) {}
-    return null;
-  };
 
   B.toast = function (msg) {
     let t = document.querySelector(".toast");
@@ -68,7 +43,7 @@
 
   // Links from before 3.0 pointed at sections that are pages of their own now.
   B.oldAnchors = function () {
-    const home = { "#import": "leveltrail/", "#videos": "videos/", "#community": "feedback/" };
+    const home = { "#videos": "videos/", "#community": "feedback/" };
     const addon = { "#features": "features/", "#demo": "demo/", "#changelog": "changelog/", "#new": "new/", "#community": "../feedback/" };
     const to = document.querySelector(".homepage") ? home[location.hash] : document.querySelector(".ap-main.stage") ? addon[location.hash] : null;
     if (to) location.replace(to);
@@ -90,7 +65,7 @@
   });
 
   /* Counter: one image request to GoatCounter, no cookies, no IDs, no third-party script.
-     Page views, plus an event when an export was opened (only that it happened, never its contents). */
+     Page views only. */
   const send = data => {
     if (!/\.github\.io$/.test(location.hostname) || navigator.doNotTrack === "1") return;
     try {
@@ -101,7 +76,6 @@
       });
     } catch (e) { /* counting is optional */ }
   };
-  B.countImport = addon => send({ p: "import-" + addon, t: "Import: " + addon, e: "true" });
   const count = () => send({ p: location.pathname, t: document.title, r: document.referrer, q: location.search });
   document.addEventListener("DOMContentLoaded", count);
 })();
