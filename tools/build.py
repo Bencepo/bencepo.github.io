@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site.
 
-- index.html, 404.html, addons/, set/, import/, videos/, feedback/, about/, privacy/, impressum/ and every addon's folder
+- index.html, 404.html, import/, videos/, feedback/, about/, privacy/, impressum/ and every addon's folder
   (overview, features/, demo/, settings/, changelog/) are generated completely.
 - leveltrail/ and vendorfloor/ledger/ are hand-written tool pages; only the parts between
   <!--@header-->...<!--/@header-->, <!--@footer-->...<!--/@footer--> and
@@ -29,55 +29,55 @@ PLAYS_ON = {
 
 
 ADDONS = [
-    dict(key="leveltrail", group="gold", shot=900, line="shows gold, XP and kills per hour and where to farm next.",
+    dict(key="leveltrail", group="gold", shot=900,
          points=["Gold, XP and kills per hour while you farm", "Farm spots with respawn times", "Every part can be switched off or recoloured"],
          accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692,
          tag="Leveling and farming companion",
          blurb="Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.",
          wago="https://addons.wago.io/addons/bonanza"),
-    dict(key="vendorfloor", group="gold", shot=820, line="finds auctions below what a merchant pays.",
+    dict(key="vendorfloor", group="gold", shot=820,
          points=["Vendor and disenchant finds", "Market flips far below the usual price", "One key: check, buy, collect, sell"],
          accent="#e0b45a", name="VendorFloor", cf=1797826,
          tag="Snipe, buy and sell at the auction house",
          blurb="A full auction house addon. Snipe: auctions below what a merchant pays. Buy: search, groups of what sells again, profitable crafts, shopping lists and a Waylaid planner. Sell: post at a price that knows what you paid, watch your auctions, see your statistics.",
          wago="https://addons.wago.io/addons/vendorfloor"),
-    dict(key="procflare", group="combat", shot=480, line="makes sure you never miss a proc.",
+    dict(key="procflare", group="combat", shot=480,
          points=["Big alert, sound and screen flash", "Weapon, trinket and talent procs", "Works in combat"],
          accent="#4fb2ff", name="ProcFlare", cf=1800929,
          tag="Never miss a proc",
          blurb="A big pulsing Clearcasting alert with sound and screen flash, small icons with a countdown for weapon, trinket and talent procs, one icon for missing class buffs and an optional consumables bar.",
          wago="https://addons.wago.io/addons/procflare"),
-    dict(key="swingcast", group="combat", shot=900, line="adds cast time, latency and a swing timer to your cast bar.",
+    dict(key="swingcast", group="combat", shot=900,
          points=["Spell icon, cast time, latency zone", "Swing strip for main and off hand", "Lights up while Maul or Heroic Strike is queued"],
          accent="#ff8c1a", name="SwingCast", cf=1800255,
          tag="Cast bar plus swing timer",
          blurb="Adds spell icon, cast time, latency zone and a swing timer to the standard cast bar. The strip lights up while Maul, Heroic Strike or Cleave is queued.",
          wago="https://addons.wago.io/addons/swingcast"),
-    dict(key="stattrim", group="ui", shot=500, line="hides the stats you do not care about.",
+    dict(key="stattrim", group="ui", shot=500,
          points=["Hide stats or whole categories", "Merge and reorder them", "Edit right in the character window"],
          accent="#1ec93c", name="StatTrim", cf=1801407,
          tag="A tidy character window",
          blurb="Hide, merge and reorder categories and stats right inside the character window, with item levels on your gear and profiles per character or spec. Works in combat.",
          wago="https://addons.wago.io/addons/stattrim"),
-    dict(key="transmogsweep", group="gold", shot=820, line="lists the looks you are missing, cheapest first.",
+    dict(key="transmogsweep", group="gold", shot=820,
          points=["Uncollected looks, cheapest first", "Gallery or list", "One click per purchase"],
          accent="#a335ee", name="TransmogSweep", cf=1816987,
          tag="Collect transmogs from the auction house",
          blurb="Every transmog appearance on the auction house you have not collected yet, cheapest first, as a tab in the auction house window. Also completes transmog sets and finds the recipes, pets, mounts and toys you are missing. Buy them top to bottom with one button.",
          wago="https://addons.wago.io/addons/transmogsweep"),
-    dict(key="trinketdock", group="combat", shot=520, line="swaps your trinkets, queued in combat.",
+    dict(key="trinketdock", group="combat", shot=520,
          points=["Use both trinkets by click or key", "Hover to swap from your bags", "Queued in combat, swapped right after"],
          accent="#4fc2f7", name="TrinketDock", cf=1818466,
          tag="A light trinket menu",
          blurb="Two buttons for your trinkets and a flyout to swap them. In combat or while casting the swap is queued and done the moment you are free. Swap rules for mounted and rested put the right trinket on by themselves.",
          wago="https://addons.wago.io/addons/trinketdock"),
-    dict(key="spikespotter", group="ui", shot=820, line="finds the addon behind the stutter.",
+    dict(key="spikespotter", group="ui", shot=820,
          points=["Catches short FPS drops", "Ranks the addons that used those frames", "Copy the report for a bug report"],
          accent="#e5392d", name="SpikeSpotter", cf=1818471,
          tag="Find the addon behind the stutter",
          blurb="Short FPS drops when you kill, loot or pull? SpikeSpotter asks the game's own addon profiler which addons used those frames and ranks them, with a report and plain tips for each addon.",
          wago="https://addons.wago.io/addons/spikespotter"),
-    dict(key="profcd", group="gold", shot=820, line="tracks profession cooldowns on all your characters.",
+    dict(key="profcd", group="gold", shot=820,
          points=["Every cooldown of every character", "Mats in bags, in bank or missing", "A second account can be linked"],
          accent="#1ec83c", name="ProfCD", cf=1818860,
          tag="Profession cooldowns at a glance",
@@ -190,12 +190,12 @@ def side(a):
     return {"#a335ee": "#c17df7", "#e5392d": "#f26a5e"}.get(a["accent"], a["accent"])
 
 
-NAV = [("addons", "Addons"), ("set", "Sets"), ("import", "Import"), ("videos", "Videos"), ("feedback", "Feedback")]
+NAV = [("", "Addons"), ("import", "Import"), ("videos", "Videos"), ("feedback", "Feedback")]
 
 
 def header(active, base):
-    section = "import" if active == "import" else "addons" if active in A else active
-    links = "".join(f'<a href="{base}{k}/"{" aria-current=page class=on" if k == section else ""}>{n}</a>' for k, n in NAV)
+    section = "" if active in A or active == "home" else active or "-"
+    links = "".join(f'<a href="{base + k + "/" if k else base or "./"}"{" aria-current=page class=on" if k == section else ""}>{n}</a>' for k, n in NAV)
     return f'''<header class="top"><div class="wrap">
   <a class="brand" href="{base or "./"}"><img src="{base}assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
@@ -262,56 +262,6 @@ def addon_data(base):
         ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
 
-# ---------------------------------------------------------------- home: a game screen with the addons on it
-SCENE = '''<svg class="scene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10222f"/><stop offset=".55" stop-color="#28566a"/><stop offset=".78" stop-color="#c98a55"/></linearGradient></defs>
-<rect width="1440" height="900" fill="url(#sky)"/>
-<path d="M0 470 L140 360 L230 430 L360 290 L470 420 L580 350 L720 470 L850 400 L960 460 L1120 330 L1230 420 L1340 350 L1440 430 V900 H0Z" fill="#2c5263"/>
-<path d="M0 560 L120 480 L260 560 L400 470 L560 575 L700 530 L860 590 L1040 500 L1180 580 L1320 490 L1440 560 V900 H0Z" fill="#1d3b49"/>
-<path d="M0 650 C240 600 420 660 640 640 S1080 600 1440 660 V900 H0Z" fill="#132a35"/>
-<g fill="#0c1d26"><path d="M60 720 l34-150 34 150z M110 740 l40-190 40 190z M1290 730 l38-180 38 180z M1350 750 l34-150 34 150z M230 730 l24-100 24 100z M1220 730 l24-104 24 104z"/><path d="M0 720 C300 690 500 740 760 730 S1200 700 1440 730 V900 H0Z"/></g>
-</svg>'''
-
-HOME_ON = {"vendorfloor", "transmogsweep", "procflare", "swingcast", "leveltrail", "profcd"}
-
-
-def slot(key, ghost, inner, cls=""):
-    """One place on the home screen: the addon's window when it is on, a dashed outline when it is off."""
-    a = A[key]
-    on = " on" if key in HOME_ON else ""
-    return (f'<div class="slot {cls}{on}" data-addon="{adir(a)}" style="--c:{side(a)}"><div class="win">{inner}</div>'
-            f'<button class="ghost" type="button">+ {ghost}</button></div>')
-
-
-def home():
-    def row(l, r, cls=""): return f'<div class="wr {cls}"><span>{l}</span><b>{r}</b></div>'
-    def find(name, copper, text): return f'<button type="button" class="wr" data-profit="{copper}"><span>{name}</span><b>+{text}</b></button>'
-    look = {"Chest": "M8 3 L3 7 L5 11 L7 10 V21 H17 V10 L19 11 L21 7 L16 3 C15 6 9 6 8 3Z", "Helm": "M5 20 V11 A7 7 0 0 1 19 11 V20 H14 V13 H10 V20Z",
-            "Boots": "M6 3 H12 V14 L20 17 V21 H6Z", "Shield": "M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6Z"}
-    looks_ = "".join(f'<button type="button" aria-pressed="false" aria-label="{n}, {p}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="{look[n]}"/></svg>{p}</button>'
-                     for n, p in (("Helm", "12s"), ("Chest", "40s"), ("Boots", "95s"), ("Shield", "1g 10s")))
-    left = (slot("vendorfloor", "Auction finds", '<h2>VendorFloor <small id="vfSum"></small></h2>' + find("Linen Cloth x20", 120, "1g 20s") + find("Iron Bar x10", 86, "86s") + find("Silk Cloth x20", 74, "74s"))
-            + slot("transmogsweep", "Missing looks", f'<h2>TransmogSweep</h2><div class="looksrow">{looks_}</div>')
-            + slot("spikespotter", "FPS drops", '<h2>SpikeSpotter</h2><div class="spikes" aria-hidden="true">' + "".join(f'<i style="height:{h}%"></i>' for h in (26, 38, 30, 100, 34, 22, 28)) + '</div>' + row("Found the stutter", "126 ms")))
-    center = ('<h1>Switch them on.<br>See what changes.</h1>'
-              + slot("procflare", "Proc alert", '<svg aria-hidden="true" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#1266b4" stroke="#a9dcff" stroke-width="4"/><path d="M60 20 L67 53 L100 60 L67 67 L60 100 L53 67 L20 60 L53 53Z" fill="#eaf7ff"/></svg><div class="cc">Clearcasting <span id="ccT">12</span></div>', "proc")
-              + slot("swingcast", "Cast bar and swing timer", '<div class="cast"><i id="castFill"></i><span>Frostbolt</span><b id="castT">1.9 / 3.0</b></div><div class="swing"><i id="swingFill"></i></div>', "bar")
-              + slot("trinketdock", "Trinkets", '<button type="button" class="trk t1" aria-label="Top trinket"></button><button type="button" class="trk t2" aria-label="Bottom trinket"></button>', "dockslot"))
-    right = (slot("leveltrail", "Gold and XP per hour", '<svg aria-hidden="true" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#0d2a22" stroke="#e0b45a" stroke-width="4"/><circle cx="40" cy="40" r="22" fill="none" stroke="#3d8a6b" stroke-width="2"/><path class="beam" d="M40 40 L40 6 A34 34 0 0 1 70 24Z" fill="#4fbf92" opacity=".7"/><circle cx="54" cy="28" r="4" fill="#ffc65c"/><circle cx="25" cy="50" r="4" fill="#b28cff"/></svg><div><h2>Bonanza</h2>' + row("Gold / h", '<span id="gph">18g 40s</span>') + row("XP / h", '<span id="xph">24.3k</span>') + '</div>', "radar")
-             + slot("profcd", "Profession cooldowns", "<h2>ProfCD</h2>" + row("Transmute", "Ready", "ok") + row("Mooncloth", "22h 06m") + row("Salt Shaker", "1d 04h"))
-             + slot("stattrim", "Character stats", "<h2>StatTrim</h2>" + "".join(f'<button type="button" class="wr stat" aria-pressed="false"><span>{n}</span><b>{v}</b></button>' for n, v in (("Crit chance", "22.7%"), ("Attack power", "260"), ("Resistances", "15")))))
-    dock = "".join(f'<button type="button" data-addon="{adir(a)}" aria-pressed="{"true" if a["key"] in HOME_ON else "false"}" data-line="{esc(a["line"])}" data-name="{a["name"]}"><img src="assets/icons/{a["key"]}-128.png" alt="" width="58" height="58"><span>{a["name"]}</span></button>' for a in ADDONS)
-    p = A["procflare"]
-    body = f'''<main class="live">
-{SCENE}
-<div class="screen"><div class="col">{left}</div><div class="col mid">{center}</div><div class="col">{right}</div></div>
-<section class="dock" aria-label="Addons"><div class="dockrow">{dock}</div>
-<div class="dockinfo"><p aria-live="polite"><b id="curName">{p["name"]}</b> <span id="curLine">{esc(p["line"])}</span></p><a class="btn red" id="curOpen" href="procflare/">Open ProcFlare</a><button type="button" id="allBtn">All on</button></div></section>
-</main>'''
-    return page("Bencepo · Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns and more.",
-                "", "", body, scripts=script("home", ""), cls="home")
-
-
 # ---------------------------------------------------------------- pages of their own
 def simple(slug, title, lead, body, desc, extra="", h1_extra=""):
     html_ = page(f"{title} · Bencepo Addons", desc, slug, "../", f'<main class="wrap plain"><h1>{title}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{body}</main>', scripts=extra)
@@ -321,35 +271,14 @@ def simple(slug, title, lead, body, desc, extra="", h1_extra=""):
 GROUPS = [("gold", "Gold"), ("combat", "Combat"), ("ui", "Interface")]
 
 
-def addons_page():
+def home():
     chips = '<div class="filter" role="group" aria-label="Filter">' + "".join(f'<button type="button" data-g="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>' for k, n in [("all", "All")] + GROUPS) + "</div>"
-    cards = "".join(f'''<article class="acard" data-g="{a["group"]}" style="--card:{side(a)}"><a class="cover" href="../{adir(a)}/"><img src="../assets/icons/{a["key"]}-256.png" alt="" width="104" height="104"><h2>{a["name"]}</h2><p>{esc(a["tag"])}</p></a><div class="links"><a href="{cf_url(a)}"{EXT}>CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a><span>{esc(version_label(a["key"]))}</span></div></article>''' for a in ADDONS)
+    cards = "".join(f'''<article class="acard" data-g="{a["group"]}" style="--card:{side(a)}"><a class="cover" href="{adir(a)}/"><img src="assets/icons/{a["key"]}-256.png" alt="" width="104" height="104"><h2>{a["name"]}</h2><p>{esc(a["tag"])}</p></a><div class="links"><a href="{cf_url(a)}"{EXT}>CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a><span>{esc(version_label(a["key"]))}</span></div></article>''' for a in ADDONS)
     js = '''<script>(function(){const b=[...document.querySelectorAll(".filter button")],c=[...document.querySelectorAll(".acard")];
 b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));c.forEach(k=>k.hidden=x.dataset.g!=="all"&&k.dataset.g!==x.dataset.g)})})();</script>'''
-    return simple("addons", "Addons", "", chips + f'<div class="cards">{cards}</div>', "All addons by Bencepo for WoW Forever, free on CurseForge and Wago.", js)
-
-
-# positions in the trees of the set page (percent) and the lines between addons
-TREE = {"leveltrail": (50, 30), "vendorfloor": (27, 56), "profcd": (73, 56), "transmogsweep": (50, 83), "procflare": (50, 30), "swingcast": (27, 64), "trinketdock": (73, 64), "stattrim": (50, 30), "spikespotter": (50, 64)}
-TREE_LINES = {"gold": [("leveltrail", "vendorfloor"), ("leveltrail", "profcd"), ("vendorfloor", "transmogsweep")], "combat": [("procflare", "swingcast"), ("procflare", "trinketdock")], "ui": [("stattrim", "spikespotter")]}
-PRESETS = [("Gold maker", ["leveltrail", "vendorfloor", "profcd"]), ("Melee", ["procflare", "swingcast", "trinketdock"]), ("Collector", ["transmogsweep", "vendorfloor"]), ("All nine", [a["key"] for a in ADDONS])]
-
-
-def set_page():
-    def line(p, q):
-        (x1, y1), (x2, y2) = TREE[p], TREE[q]
-        return f'<path vector-effect="non-scaling-stroke" data-a="{adir(A[p])}" data-b="{adir(A[q])}" d="M{x1} {y1} L{x2} {y2}"/>'
-    trees = ""
-    for g, name in GROUPS:
-        members = [a for a in ADDONS if a["group"] == g]
-        nodes = "".join(f'<button type="button" class="node" data-id="{adir(a)}" aria-pressed="false" style="left:{TREE[a["key"]][0]}%;top:{TREE[a["key"]][1]}%"><img src="../assets/icons/{a["key"]}-256.png" alt="" width="86" height="86"><span>{a["name"]}</span></button>' for a in members)
-        trees += f'<section class="tree {g}"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">{"".join(line(p, q) for p, q in TREE_LINES[g])}</svg><h2>{name} <span data-count="{g}">0/{len(members)}</span></h2>{nodes}</section>'
-    presets = "".join(f'<button type="button" data-set="{",".join(adir(A[k]) for k in ks)}" aria-pressed="false">{n}</button>' for n, ks in PRESETS)
-    body = f'''<main class="wide"><div class="sethead"><h1>Build your addon set</h1><div class="filter" role="group" aria-label="Ready-made sets">{presets}</div></div>
-<div class="trees">{trees}</div>
-<section class="setbar" aria-label="Your set"><p aria-live="polite"><b id="lastName"></b> <span id="lastTag"></span> <a id="lastOpen" href="../addons/">Open page</a></p><div id="picked"></div><button type="button" class="primary" id="getBtn">Get these addons</button><button type="button" id="shareBtn">Share set</button></section></main>
-<dialog id="getBox" aria-labelledby="getTitle"><h2 id="getTitle">Your set</h2><div id="getList"></div><button type="button" id="getClose">Close</button></dialog>'''
-    return "set", page("Build your addon set · Bencepo Addons", "Pick the addons that fit your character and share the set as a link.", "set", "../", body + addon_data("../"), scripts=script("set", "../"))
+    body = f'''<main class="wrap plain homepage"><div class="masthead"><img src="assets/icons/bencepo-256.png" alt="" width="120" height="120"><h1>Bencepo Addons</h1><p>Free addons for World of Warcraft: Forever</p></div>{chips}<div class="cards">{cards}</div></main>'''
+    return page("Bencepo Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns and more.",
+                "home", "", body, scripts=js)
 
 
 def import_page():
@@ -397,12 +326,12 @@ def about_page():
         ("◈", "Light and quiet", "No work while nothing happens. Each release gets a performance review and a code check with the WoW API annotations."),
         ("▢", "Private by design", "The web pages read your export in the browser. No accounts, no uploads, no cookies."),
         ("⚒", "Made for Forever", "Built around Forever's limits, such as the hidden combat log and secret values, instead of pretending they are not there."),
-    ]) + f'''<section class="panel tip"><h2>Support the addons</h2><p>All addons and pages are free and stay free, without ads. A privacy-friendly counter only tallies page views. If they save you time in game, a tip keeps new features and fixes coming.</p><a class="btn primary" href="{KOFI}"{EXT}>Support on Ko-fi</a></section>'''
+    ]) + f'''<section class="panel tip"><h2>Support the addons</h2><p>All addons and pages are free and stay free, without ads. A privacy-friendly counter only tallies page views and imports. If they save you time in game, a tip keeps new features and fixes coming.</p><a class="btn primary" href="{KOFI}"{EXT}>Support on Ko-fi</a></section>'''
     return simple("about", "Small on purpose", "Built by a player who tests every change in game.", body, "How the Bencepo addons are built.")
 
 
 def not_found():
-    return page("Page not found · Bencepo Addons", "This page does not exist.", "", "/", '<main class="wrap plain"><h1>This page does not exist</h1><p class="center"><a class="btn primary" href="/addons/">All addons</a></p></main>')
+    return page("Page not found · Bencepo Addons", "This page does not exist.", "", "/", '<main class="wrap plain"><h1>This page does not exist</h1><p class="center"><a class="btn primary" href="/">All addons</a></p></main>')
 
 
 # ---------------------------------------------------------------- addon pages: one shell, one topic per page
@@ -999,7 +928,7 @@ def lst(items):
 PRIVACY = [
     ("", "This website is run by Benjamin Rieckhoff, Schaufelder Straße 5, 30167 Hannover, Germany, bencepo.addons@gmail.com (\"I\"). Everything on it is free. I collect as little as possible."),
     ("Hosting.", "The site is hosted on GitHub Pages (GitHub Inc., USA). When you open a page, GitHub processes your IP address and technical data (browser, time) to deliver it and to keep the service secure. I have no access to these logs. Legal basis: Art. 6 (1) (f) GDPR, my interest in a reliable website. GitHub is certified under the EU-US Data Privacy Framework."),
-    ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
+    ("Page counter.", "Each page sends one request to GoatCounter (goatcounter.com) to count visits: page, referrer, screen size and country. When you open an addon export on this site, the counter also notes that an import happened and for which addon, never what is in it. No cookies, no IDs, no IP address stored by GoatCounter. Legal basis: Art. 6 (1) (f) GDPR, my interest in knowing which pages are read."),
     ("Tools in your browser.", "The Bonanza and VendorFloor pages read the exports you paste in your browser only. Nothing is uploaded. Your last import is kept in your browser's local storage so the next page can show it; you can delete it any time by clearing the site data in your browser."),
     ("Earlier price sharing through this website.", "Until 8 December 2026 VendorFloor prices could also be uploaded on a share page of this website to a service I ran on Cloudflare. That page and the service are switched off, and the data received was deleted."),
     ("Sharing prices in the VendorFloor addon (optional).", "VendorFloor can also exchange prices directly in the game, without this website. It only does so after you agree in the game (a question at the auction house, or Settings > \"Share prices in game\"), and you can switch it off there at any time. Then your game sends, over a hidden in-game addon channel of your faction, the auction prices you saw (item, median and lowest price, day) and the items VendorFloor found most often for you, and receives the same from other players. No gold, purchases or ledger. The messages travel through Blizzard's game servers like any addon message, and the receiving players' games see your character name as the sender. I run no server for this and receive nothing. VendorFloor keeps other players only as a scrambled code, not by name, and deletes their prices after 7 days and finds after 14 days. Legal basis: your consent, Art. 6 (1) (a) GDPR."),
@@ -1057,7 +986,7 @@ def share_page():
 def build():
     for name, html_ in (("index.html", home()), ("404.html", not_found())):
         (ROOT / name).write_text(html_, encoding="utf-8")
-    for slug, html_ in (addons_page(), set_page(), import_page(), videos_page(), feedback_page(), about_page()):
+    for slug, html_ in (import_page(), videos_page(), feedback_page(), about_page()):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(html_, encoding="utf-8")
 
     addon_pages("leveltrail", [

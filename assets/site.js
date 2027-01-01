@@ -1,4 +1,4 @@
-/* Bencepo addons – shared helpers. Only network call: a cookie-free page view count (GoatCounter). */
+/* Bencepo addons – shared helpers. Only network call: a cookie-free count of page views and imports (GoatCounter). */
 "use strict";
 (function () {
   const B = window.BENCEPO = window.BENCEPO || {};
@@ -68,9 +68,9 @@
 
   // Links from before 3.0 pointed at sections that are pages of their own now.
   B.oldAnchors = function () {
-    const home = { "#import": "import/", "#addons": "addons/", "#videos": "videos/", "#community": "feedback/" };
+    const home = { "#import": "import/", "#videos": "videos/", "#community": "feedback/" };
     const addon = { "#features": "features/", "#demo": "demo/", "#changelog": "changelog/", "#new": "new/", "#community": "../feedback/" };
-    const to = document.querySelector(".live") ? home[location.hash] : document.querySelector(".ap-main.stage") ? addon[location.hash] : null;
+    const to = document.querySelector(".homepage") ? home[location.hash] : document.querySelector(".ap-main.stage") ? addon[location.hash] : null;
     if (to) location.replace(to);
   };
   document.addEventListener("DOMContentLoaded", B.oldAnchors);
@@ -89,21 +89,19 @@
     if (on) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
   });
 
-  /* Page view counter: one image request to GoatCounter, no cookies, no IDs, no third-party script. */
-  const count = () => {
-    const h = location.hostname;
-    if (!/\.github\.io$/.test(h) || navigator.doNotTrack === "1") return;
+  /* Counter: one image request to GoatCounter, no cookies, no IDs, no third-party script.
+     Page views, plus an event when an export was opened (only that it happened, never its contents). */
+  const send = data => {
+    if (!/\.github\.io$/.test(location.hostname) || navigator.doNotTrack === "1") return;
     try {
-      const q = new URLSearchParams({
-        p: location.pathname,
-        t: document.title,
-        r: document.referrer,
-        q: location.search,
+      new Image().src = "https://bencepo.goatcounter.com/count?" + new URLSearchParams({
+        ...data,
         s: [screen.width, screen.height, devicePixelRatio || 1].join(","),
         rnd: Math.random().toString(36).slice(2)
       });
-      new Image().src = "https://bencepo.goatcounter.com/count?" + q.toString();
     } catch (e) { /* counting is optional */ }
   };
+  B.countImport = addon => send({ p: "import-" + addon, t: "Import: " + addon, e: "true" });
+  const count = () => send({ p: location.pathname, t: document.title, r: document.referrer, q: location.search });
   document.addEventListener("DOMContentLoaded", count);
 })();
