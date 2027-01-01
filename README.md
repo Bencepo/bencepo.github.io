@@ -3,7 +3,7 @@
 Web pages for Bencepo's World of Warcraft: Forever addons.
 
 - [Home](https://bencepo.github.io/): all addons, filtered by purpose.
-- [Videos](https://bencepo.github.io/videos/), [Feedback](https://bencepo.github.io/feedback/), [About](https://bencepo.github.io/about/).
+- [Videos](https://bencepo.github.io/videos/), [Feedback](https://bencepo.github.io/feedback/), [Support](https://bencepo.github.io/support/), [About](https://bencepo.github.io/about/).
 - One folder per addon (`/bonanza/`, `/vendorfloor/`, `/procflare/` and so on) with an overview and the pages `features/`, `demo/`, `settings/` and `changelog/`. Keys 1 to 9 switch between the addons.
 - Viewers for exports of released addon versions, no longer linked: `/leveltrail/` and `/vendorfloor/ledger/`. They go once the addons show these numbers in game.
 

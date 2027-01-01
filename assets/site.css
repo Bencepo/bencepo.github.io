@@ -219,7 +219,7 @@ details summary:hover{color:var(--gold2)}
 .badge.got .ic{color:#2a1a06}
 .badge .ic{color:var(--goldd)}
 .tblwrap td{white-space:nowrap}
-@media(max-width:640px){.mast{padding-top:22px}.mast nav{margin-top:14px}.mast nav a{font-size:18px;padding:12px 14px}.vgrid{grid-template-columns:minmax(0,1fr)}.vid.first{grid-column:auto}.vid.first b{font-size:22px}.vid .play,.vid.first .play{width:36px;height:36px;bottom:8px}.vid .play{right:8px}.vid.first .play{left:10px}.vid .play .ic,.vid.first .play .ic{width:16px;height:16px}.shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){
   header.top .wrap{gap:6px}
   .kpis{grid-template-columns:1fr 1fr}
   .recgrid{grid-template-columns:1fr 1fr}
@@ -339,8 +339,8 @@ header.top .wrap{max-width:none;padding:0 32px}
 .nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--text);text-decoration:none;font-size:16px;font-weight:600;border-radius:var(--r)}
 .nav a:hover{background:var(--panel);color:var(--text)}
 .nav a.on{box-shadow:inset 0 -3px 0 var(--accent)}
-footer.site{border-top:1px solid var(--line);padding:18px 0 22px;color:var(--muted);font-size:13px}
-footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
+footer.site{border-top:1px solid var(--line);padding:18px 0 22px;color:var(--muted);font-size:13px;text-align:center}
+footer.site nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}
 footer.site nav a{color:var(--text);text-decoration:none;font-size:15px;padding:9px 0}
 footer.site nav a:hover{text-decoration:underline}
 footer.site p{margin:6px 0 0}
@@ -465,10 +465,16 @@ h2.mid{font-size:24px;margin:44px 0 18px}
 .news h2{margin:0 0 14px;font-size:22px;text-align:center}
 .news ul{margin:0;padding-left:20px;font-size:16px;color:#d5cab3}.news li{margin:9px 0}
 .news p{text-align:center;margin:18px 0 0;font-size:16px}
+.kofi{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 28px 40px;border-radius:20px;background:var(--accent);color:#14110e;text-align:center;text-decoration:none;font-size:19px;line-height:1.45}
+.kofi:hover{color:#14110e;filter:brightness(1.06)}
+.kofi .nine{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:8px}
+.kofi .nine img{border-radius:50%;width:64px;height:64px}
+.kofi b{font:700 clamp(28px,4vw,46px)/1.1 var(--display)}
+.kofi>span:nth-of-type(2){max-width:560px}
+.kofi .go-btn{margin-top:8px;padding:14px 34px;border-radius:12px;background:#14110e;color:#fff;font-size:19px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .big{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 26px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:#c9bda4;text-decoration:none;font-size:16px}
 .big .ic{width:34px;height:34px}.big b{color:var(--text);font-size:21px}
-.tip{margin-top:20px;text-align:center}.tip p{max-width:640px;margin:0 auto 18px;font-size:16px;color:#c9bda4}
 
 @media(max-width:1100px){.abar{--bar:84px;gap:8px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.ap{--bar:84px}.abar a{flex:0 0 58px}.abar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.abar img{width:54px;height:54px}}
 @media(min-width:601px) and (max-width:1100px){.abar{justify-content:center}}
@@ -483,3 +489,19 @@ h2.mid{font-size:24px;margin:44px 0 18px}
 }
 @media(max-width:640px){.ap-tabs{gap:0 11px}.ap-tabs a{font-size:14px}.brand span.bt{display:none}.nav{margin-left:auto;gap:0}.nav a{padding:0 7px;font-size:15px}.plain{padding-top:30px}.picks{grid-template-columns:repeat(3,minmax(0,1fr))}.picks button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media(max-width:640px){
+  .mast{padding-top:22px}
+  .mast nav{margin-top:14px}
+  .mast nav{gap:2px}
+  .mast nav a{font-size:17px;padding:12px 9px}
+  .kofi{padding:28px 18px}
+  .kofi .nine img{width:44px;height:44px}
+  .vgrid{grid-template-columns:minmax(0,1fr)}
+  .vid.first{grid-column:auto}
+  .vid.first b{font-size:22px}
+  .vid .play,.vid.first .play{width:36px;height:36px;bottom:8px}
+  .vid .play{right:8px}
+  .vid.first .play{left:10px}
+  .vid .play .ic,.vid.first .play .ic{width:16px;height:16px}
+  .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

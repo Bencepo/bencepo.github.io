@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site.
 
-- index.html, 404.html, videos/, feedback/, about/, privacy/, impressum/ and every addon's folder
+- index.html, 404.html, videos/, feedback/, support/, about/, privacy/, impressum/ and every addon's folder
   (overview, features/, demo/, settings/, changelog/) are generated completely.
 - leveltrail/ and vendorfloor/ledger/ (viewers for exports, no longer linked; they stay until the addons show these numbers in game) are hand-written; only the parts between
   <!--@header-->...<!--/@header-->, <!--@footer-->...<!--/@footer--> and
@@ -190,15 +190,15 @@ def side(a):
     return {"#a335ee": "#c17df7", "#e5392d": "#f26a5e"}.get(a["accent"], a["accent"])
 
 
-NAV = [("", "Addons"), ("videos", "Videos"), ("feedback", "Feedback")]
+NAV = [("", "Addons"), ("videos", "Videos"), ("feedback", "Feedback"), ("support", "Support")]
 
 
 def header(active, base):
-    """The three main pages carry the name large with the sections under it, all other pages a slim bar."""
+    """The main pages carry the name large with the sections under it, all other pages a slim bar."""
     section = "" if active in A or active == "home" else active or "-"
     links = "".join(f'<a href="{base + k + "/" if k else base or "./"}"{" aria-current=page class=on" if k == section else ""}>{n}</a>' for k, n in NAV)
     home_ = base or "./"
-    if active in ("home", "videos", "feedback"):
+    if active in ("home", "videos", "feedback", "support"):
         tag, inner = ("h1", "Bencepo Addons") if active == "home" else ("p", f'<a href="{home_}">Bencepo Addons</a>')
         return f'''<header class="mast"><div class="name"><img src="{base}assets/icons/bencepo-256.png" alt="" width="104" height="104"><{tag}>{inner}</{tag}></div>
   <nav aria-label="Main">{links}</nav></header>'''
@@ -217,7 +217,7 @@ EXT = ' target="_blank" rel="noopener"'
 
 def footer(base):
     return f'''<footer class="site"><div class="wrap">
-  <nav aria-label="More"><a href="{base}about/">About</a><a href="{KOFI}"{EXT}>Ko-fi</a><a href="{CF_ALL}"{EXT}>CurseForge</a><a href="{YOUTUBE}"{EXT}>YouTube</a><a href="{base}privacy/">Privacy</a><a href="{base}impressum/">Impressum</a></nav>
+  <nav aria-label="More"><a href="{base}about/">About</a><a href="{CF_ALL}"{EXT}>CurseForge</a><a href="{YOUTUBE}"{EXT}>YouTube</a><a href="{base}privacy/">Privacy</a><a href="{base}impressum/">Impressum</a></nav>
   <p>By Bencepo. Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Headings use Cinzel (SIL Open Font License).</p>
 </div></footer>'''
 
@@ -320,13 +320,23 @@ def feedback_page():
     return "feedback", page("Feedback · Bencepo Addons", "Report a bug or suggest a feature for a Bencepo addon.", "feedback", "../", body, scripts=script("feedback", "../"))
 
 
+def support_page():
+    icons = "".join(f'<img src="../assets/icons/{a["key"]}-128.png" alt="" width="64" height="64">' for a in ADDONS)
+    body = f'''<main class="wrap plain"><h1 class="sr">Support</h1>
+<a class="kofi" href="{KOFI}"{EXT}><span class="nine">{icons}</span><b>Buy me a coffee on Ko-fi</b><span>All nine addons are free and stay free, without ads. A tip keeps fixes and new features coming.</span><span class="go-btn">Open Ko-fi</span></a>
+<h2 class="mid">Helps too, costs nothing</h2>
+<div class="two"><a class="big" href="{YOUTUBE}"{EXT}>{ic("play")}<b>Subscribe on YouTube</b><span>New videos and shorts about the addons.</span></a>
+<a class="big" href="{CF_ALL}"{EXT}>{ic("star")}<b>Comment on CurseForge</b><span>Say what works for you. Others find the addons that way.</span></a></div></main>'''
+    return "support", page("Support · Bencepo Addons", "Support the free Bencepo addons for WoW Forever on Ko-fi.", "support", "../", body)
+
+
 def about_page():
     body = feats([
         ("✦", "Buttons, not commands", "Every setting lives in the options window or behind the minimap button. Chat commands exist, but you never need them."),
         ("◈", "Light and quiet", "No work while nothing happens. Each release gets a performance review and a code check with the WoW API annotations."),
         ("▢", "Private by design", "No accounts and no cookies on this site. In game, sharing prices or farm spots with other players is off until you allow it."),
         ("⚒", "Made for Forever", "Built around Forever's limits, such as the hidden combat log and secret values, instead of pretending they are not there."),
-    ]) + f'''<section class="panel tip"><h2>Support the addons</h2><p>All addons and pages are free and stay free, without ads. A privacy-friendly counter only tallies page views. If they save you time in game, a tip keeps new features and fixes coming.</p><a class="btn primary" href="{KOFI}"{EXT}>Support on Ko-fi</a></section>'''
+    ])
     return simple("about", "Small on purpose", "Built by a player who tests every change in game.", body, "How the Bencepo addons are built.")
 
 
@@ -986,7 +996,7 @@ def share_page():
 def build():
     for name, html_ in (("index.html", home()), ("404.html", not_found())):
         (ROOT / name).write_text(html_, encoding="utf-8")
-    for slug, html_ in (videos_page(), feedback_page(), about_page()):
+    for slug, html_ in (videos_page(), feedback_page(), support_page(), about_page()):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(html_, encoding="utf-8")
 
     addon_pages("leveltrail", [
