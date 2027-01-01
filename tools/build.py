@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the static site.
 
-- index.html, 404.html, import/, videos/, feedback/, about/, privacy/, impressum/ and every addon's folder
+- index.html, 404.html, videos/, feedback/, about/, privacy/, impressum/ and every addon's folder
   (overview, features/, demo/, settings/, changelog/) are generated completely.
-- leveltrail/ and vendorfloor/ledger/ are hand-written tool pages; only the parts between
+- leveltrail/ and vendorfloor/ledger/ (viewers for exports, no longer linked; they stay until the addons show these numbers in game) are hand-written; only the parts between
   <!--@header-->...<!--/@header-->, <!--@footer-->...<!--/@footer--> and
   <!--@changelog-->...<!--/@changelog--> are replaced.
 
@@ -33,7 +33,7 @@ ADDONS = [
          points=["Gold, XP and kills per hour while you farm", "Farm spots with respawn times", "Every part can be switched off or recoloured"],
          accent="#7fbf3f", name="Bonanza", slug="bonanza", cf=1798692,
          tag="Leveling and farming companion",
-         blurb="Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters. It also records your leveling run: paste the export into the page and see it split by split.",
+         blurb="Formerly LevelTrail. Gold, XP and kills per hour in one slim bar, your loot by value, grinding spots with measured respawns and the rested XP of all your characters.",
          wago="https://addons.wago.io/addons/bonanza"),
     dict(key="vendorfloor", group="gold", shot=820,
          points=["Vendor and disenchant finds", "Market flips far below the usual price", "One key: check, buy, collect, sell"],
@@ -190,14 +190,20 @@ def side(a):
     return {"#a335ee": "#c17df7", "#e5392d": "#f26a5e"}.get(a["accent"], a["accent"])
 
 
-NAV = [("", "Addons"), ("import", "Import"), ("videos", "Videos"), ("feedback", "Feedback")]
+NAV = [("", "Addons"), ("videos", "Videos"), ("feedback", "Feedback")]
 
 
 def header(active, base):
+    """The three main pages carry the name large with the sections under it, all other pages a slim bar."""
     section = "" if active in A or active == "home" else active or "-"
     links = "".join(f'<a href="{base + k + "/" if k else base or "./"}"{" aria-current=page class=on" if k == section else ""}>{n}</a>' for k, n in NAV)
+    home_ = base or "./"
+    if active in ("home", "videos", "feedback"):
+        tag, inner = ("h1", "Bencepo Addons") if active == "home" else ("p", f'<a href="{home_}">Bencepo Addons</a>')
+        return f'''<header class="mast"><div class="name"><img src="{base}assets/icons/bencepo-256.png" alt="" width="104" height="104"><{tag}>{inner}</{tag}></div>
+  <nav aria-label="Main">{links}</nav></header>'''
     return f'''<header class="top"><div class="wrap">
-  <a class="brand" href="{base or "./"}"><img src="{base}assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo</span></a>
+  <a class="brand" href="{home_}"><img src="{base}assets/icons/bencepo-64.png" alt=""><span class="bt">Bencepo Addons</span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
 </div></header>'''
 
@@ -254,14 +260,6 @@ def script(name, base):
     return f'<script src="{base}assets/{name}.js?v={ASSET_V}"></script>'
 
 
-def addon_data(base):
-    """The addons as JSON for the pages that are built in the browser."""
-    return '<script type="application/json" id="addonData">' + json.dumps([
-        dict(id=adir(a), name=a["name"], tag=a["tag"], color=side(a), group=a["group"], icon=f"{base}assets/icons/{a['key']}-128.png",
-             page=f"{base}{adir(a)}/", cf=cf_url(a), wago=a["wago"], bug=f"https://github.com/Bencepo/{a['name']}/issues/new/choose") for a in ADDONS],
-        ensure_ascii=False).replace("<", "\\u003c") + "</script>"
-
-
 # ---------------------------------------------------------------- pages of their own
 def simple(slug, title, lead, body, desc, extra="", h1_extra=""):
     html_ = page(f"{title} · Bencepo Addons", desc, slug, "../", f'<main class="wrap plain"><h1>{title}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{body}</main>', scripts=extra)
@@ -276,57 +274,59 @@ def home():
     cards = "".join(f'''<article class="acard" data-g="{a["group"]}" style="--card:{side(a)}"><a class="cover" href="{adir(a)}/"><img src="assets/icons/{a["key"]}-256.png" alt="" width="104" height="104"><h2>{a["name"]}</h2><p>{esc(a["tag"])}</p></a><div class="links"><a href="{cf_url(a)}"{EXT}>CurseForge</a><a href="{a["wago"]}"{EXT}>Wago</a><span>{esc(version_label(a["key"]))}</span></div></article>''' for a in ADDONS)
     js = '''<script>(function(){const b=[...document.querySelectorAll(".filter button")],c=[...document.querySelectorAll(".acard")];
 b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute("aria-pressed",y===x));c.forEach(k=>k.hidden=x.dataset.g!=="all"&&k.dataset.g!==x.dataset.g)})})();</script>'''
-    body = f'''<main class="wrap plain homepage"><div class="masthead"><img src="assets/icons/bencepo-256.png" alt="" width="120" height="120"><h1>Bencepo Addons</h1><p>Free addons for World of Warcraft: Forever</p></div>{chips}<div class="cards">{cards}</div></main>'''
+    body = f'''<main class="wrap plain homepage">{chips}<div class="cards">{cards}</div></main>'''
     return page("Bencepo Addons for WoW Forever", "Small, fast addons for World of Warcraft: Forever: auction house, farming and leveling, procs, swing timer, transmogs, trinkets, profession cooldowns and more.",
                 "home", "", body, scripts=js)
 
 
-def import_page():
-    body = '''<div class="importgrid"><div class="panel dropzone" id="hub">
-  <label for="hubText">Paste your export or drop a text file</label>
-  <textarea id="hubText" spellcheck="false" placeholder='{"levelTrail":2,...}  or  {"vendorFloor":1,...}'></textarea>
-  <div class="row"><button class="primary" type="button" id="hubGo">Open my data</button><span class="small" id="hubKind">Detects the addon on its own.</span></div>
-  <div class="msg" id="hubMsg" role="status"></div></div>
-<div class="dests">
-  <a class="dest" href="../leveltrail/" style="--card:#7fbf3f"><img src="../assets/icons/leveltrail-128.png" alt="" width="72" height="72"><span><b>Leveling run</b>Bonanza, <code>/trail</code> in game</span></a>
-  <a class="dest" href="../leveltrail/#demo" style="--card:#7fbf3f"><span><b>Demo character</b>See the page without an export</span></a>
-  <a class="dest" href="../vendorfloor/ledger/"><img src="../assets/icons/vendorfloor-128.png" alt="" width="72" height="72"><span><b>Auction ledger</b>VendorFloor exports</span></a>
-</div></div>'''
-    return simple("import", "Import", "Your export is read in your browser. Nothing is uploaded.", body, "Paste a Bonanza or VendorFloor export and see your leveling run or your auction ledger.", script("import", "../"))
+# YouTube: one video per addon and the shorts shown on the videos page (addon, video id, title)
+VIDEOS = [("vendorfloor", "y4uKmUKY5hA", "Your own auction house sniper"), ("procflare", "Vy-qvAZDVQk", "Never miss a proc"), ("leveltrail", "ENghujUnzVM", "Gold and XP farming"),
+          ("transmogsweep", "et-KgDfl250", "Every look you are missing"), ("profcd", "VmYl_pNQ4Ls", "Profession cooldowns")]
+SHORTS = [("profcd", "tNBb5zBJVCM", "You forgot your transmute again"), ("procflare", "eHCjZQ0c7zY", "You just missed a free cast"), ("vendorfloor", "OmwU9OgsD6k", "The vendor pays more than the auction house?!"),
+          ("swingcast", "zE11MGQ7QIY", "Bear tanks: stop wasting your Maul"), ("transmogsweep", "hJHAYLoNFZ8", "Every transmog you're missing"), ("stattrim", "oHSdIn8cMNU", "Why does your Rogue need Spell Healing?")]
 
 
-CLIPS = [("leveltrail", "v2-card", "mp4"), ("procflare", "v2-preview", "mp4"), ("transmogsweep", "demo", "gif"), ("stattrim", "demo", "gif")]
+def video_url(key):
+    return next((f"https://youtu.be/{v}" for k, v, _ in VIDEOS if k == key), None)
 
 
 def videos_page():
-    clips = ""
-    for key, name, kind in CLIPS:
-        src = f"../media/{key}/{name}.{kind}"
-        media = (f'<video src="{src}" poster="../media/{key}/{name}.jpg" muted loop playsinline controls preload="none"></video>' if kind == "mp4"
-                 else f'<img src="{src}" alt="{A[key]["name"]} recorded in WoW Forever" loading="lazy">')
-        clips += f'<figure>{media}<figcaption><a href="../{adir(A[key])}/">{A[key]["name"]}</a></figcaption></figure>'
-    body = f'''<a class="vidwide" href="{VIDEO_20}"{EXT}><img src="../assets/video/addons-2-0.jpg" alt="Bencepo Addons 2.0: nine addons, one update. Opens on YouTube" width="1280" height="720"><span class="play" aria-hidden="true">{ic("play")}</span><span class="dur">2:01</span></a>
-<p class="center"><a class="btn" href="{YOUTUBE}"{EXT}>More videos on YouTube</a></p>
-<h2 class="mid">Recorded in WoW Forever</h2><div class="clips">{clips}</div>'''
-    return simple("videos", "Videos", "Nothing from YouTube loads on this page. The video opens there.", body, "Videos and in-game clips of the Bencepo addons for WoW Forever.")
+    play = f'<span class="play" aria-hidden="true">{ic("play")}</span>'
+    vids = "".join(f'<a class="vid" href="https://youtu.be/{v}"{EXT} style="--card:{side(A[k])}"><span class="pic"><img src="../media/{k}/v2-action.jpg" alt="" loading="lazy" width="1920" height="1080">{play}</span><b>{A[k]["name"]}</b><span>{esc(t)}</span></a>' for k, v, t in VIDEOS)
+    shorts = "".join(f'<a class="short" href="https://www.youtube.com/shorts/{v}"{EXT} style="--card:{side(A[k])}"><img src="../assets/icons/{k}-256.png" alt="" loading="lazy" width="112" height="112"><b>{esc(t)}</b><span>{A[k]["name"]}</span></a>' for k, v, t in SHORTS)
+    body = f'''<main class="wrap plain"><h1 class="sr">Videos</h1>
+<div class="vgrid"><a class="vid first" href="{VIDEO_20}"{EXT}><span class="pic"><img src="../assets/video/addons-2-0.jpg" alt="" width="1280" height="720">{play}</span><b>I made 9 free WoW Forever addons</b><span>All nine in two minutes</span></a>{vids}</div>
+<h2 class="mid">Shorts</h2><div class="shorts">{shorts}</div>
+<p class="center more"><a class="btn" href="{YOUTUBE}"{EXT}>All videos on YouTube</a></p></main>'''
+    return "videos", page("Videos · Bencepo Addons", "Videos and shorts about the Bencepo addons for WoW Forever.", "videos", "../", body)
+
+
+def latest_changes(key, n=4):
+    """The first points of the newest version, as plain text."""
+    text = (CL / f"{key}.md").read_text(encoding="utf-8")
+    block = re.split(r"^##\s+", text, flags=re.M)[1:]
+    block = next((b for b in block if b.startswith(latest(key))), block[0])
+    return [re.sub(r"[*`]|\[([^\]]*)\]\([^)]*\)", lambda m: m[1] or "", x) for x in re.findall(r"^\s*-\s+(.*)$", block, re.M)[:n]]
 
 
 def feedback_page():
-    picks = "".join(f'<button type="button" data-id="{adir(a)}" aria-pressed="false"><img src="../assets/icons/{a["key"]}-128.png" alt="" width="64" height="64"><span>{a["name"]}</span></button>' for a in ADDONS)
-    v = A["vendorfloor"]
-    body = f'''<h2 class="mid">Which addon?</h2><div class="picks">{picks}</div>
-<div class="two"><a class="big" id="fbBug" href="https://github.com/Bencepo/VendorFloor/issues/new/choose"{EXT}>{ic("bug")}<b>Report a bug</b><span>GitHub form. Say what you did, what happened, and add the BugSack error if there is one.</span></a>
-<a class="big" id="fbIdea" href="{cf_url(v)}#comments"{EXT}>{ic("sparkle")}<b>Suggest a feature</b><span>Comment on CurseForge. It reaches me directly.</span></a></div>{addon_data("../")}'''
-    return simple("feedback", "Feedback", "Every addon is tested in game before it ships, but Forever changes often. Tell me what breaks and what you miss.", body, "Report a bug or suggest a feature for a Bencepo addon.", script("feedback", "../"))
+    picks = "".join(f'<button type="button" data-id="{adir(a)}" aria-pressed="false" style="--card:{side(a)}"><img src="../assets/icons/{a["key"]}-128.png" alt="" width="64" height="64"><span>{a["name"]}</span></button>' for a in ADDONS)
+    data = [dict(id=adir(a), name=a["name"], color=side(a), cf=cf_url(a), bug=f"https://github.com/Bencepo/{a['name']}/issues/new/choose", version=latest(a["key"]), news=latest_changes(a["key"])) for a in ADDONS]
+    body = f'''<main class="wrap plain"><h1 class="sr">Feedback</h1><div class="picks" role="group" aria-label="Which addon?">{picks}</div>
+<div class="fb" id="fb"><div class="two"><a class="big" id="fbBug" href="https://github.com/Bencepo"{EXT}>{ic("bug")}<b>Something is broken</b><span>Report it on GitHub. What did you do, what happened?</span></a>
+<a class="big" id="fbIdea" href="{CF_ALL}"{EXT}>{ic("sparkle")}<b>Something is missing</b><span>Write your idea as a comment on CurseForge.</span></a></div>
+<section class="panel news" aria-live="polite"><h2 id="fbTitle">New in the latest version</h2><ul id="fbNews"></ul><p><a id="fbLog" href="../">Full changelog</a></p></section></div></main>
+<script type="application/json" id="addonData">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'''
+    return "feedback", page("Feedback · Bencepo Addons", "Report a bug or suggest a feature for a Bencepo addon.", "feedback", "../", body, scripts=script("feedback", "../"))
 
 
 def about_page():
     body = feats([
         ("✦", "Buttons, not commands", "Every setting lives in the options window or behind the minimap button. Chat commands exist, but you never need them."),
         ("◈", "Light and quiet", "No work while nothing happens. Each release gets a performance review and a code check with the WoW API annotations."),
-        ("▢", "Private by design", "The web pages read your export in the browser. No accounts, no uploads, no cookies."),
+        ("▢", "Private by design", "No accounts and no cookies on this site. In game, sharing prices or farm spots with other players is off until you allow it."),
         ("⚒", "Made for Forever", "Built around Forever's limits, such as the hidden combat log and secret values, instead of pretending they are not there."),
-    ]) + f'''<section class="panel tip"><h2>Support the addons</h2><p>All addons and pages are free and stay free, without ads. A privacy-friendly counter only tallies page views and imports. If they save you time in game, a tip keeps new features and fixes coming.</p><a class="btn primary" href="{KOFI}"{EXT}>Support on Ko-fi</a></section>'''
+    ]) + f'''<section class="panel tip"><h2>Support the addons</h2><p>All addons and pages are free and stay free, without ads. A privacy-friendly counter only tallies page views. If they save you time in game, a tip keeps new features and fixes coming.</p><a class="btn primary" href="{KOFI}"{EXT}>Support on Ko-fi</a></section>'''
     return simple("about", "Small on purpose", "Built by a player who tests every change in game.", body, "How the Bencepo addons are built.")
 
 
@@ -342,18 +342,16 @@ def addon_pages(key, features, settings, demo=None, notes="", news=None):
     tabs = [("", "Overview"), ("features", "Features")]
     if demo: tabs.append(("demo", "Try it"))
     if news: tabs.append(("new", news[0]))
-    if key == "leveltrail": tabs.append(("../leveltrail", "Your run"))
     tabs += [("settings", "Settings"), ("changelog", "Changelog")]
     num = ADDONS.index(a)
 
     def write(slug, title, main, css="", js="", aside=""):
         base = "../../" if slug else "../"
-        def href(s): return f"{base}leveltrail/" if s.startswith("..") else f"{base}{d}/{s + '/' if s else ''}"
+        def href(s): return f"{base}{d}/{s + '/' if s else ''}"
         tabs_ = "".join(f'<a href="{href(s)}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in tabs)
         bar = "".join(f'<a href="{base}{adir(b)}/" style="--c:{side(b)}"{" aria-current=true" if b is a else ""}><img src="{base}assets/icons/{b["key"]}-128.png" alt="" width="60" height="60"><i aria-hidden="true">{n}</i><span>{b["name"]}</span></a>' for n, b in enumerate(ADDONS, 1))
         if slug:  # texts are written for a page one level deep
             main = re.sub(r'(["\'(])\.\./(?=media/|assets/)', r"\1../../", main)
-            main = main.replace('href="ledger/"', 'href="../ledger/"')
             js = re.sub(r'(["\'`(])\.\./(?=media/|assets/)', r"\1../../", js)
         heading = f"<h1>{a['name']}</h1>" if not slug else f'<p class="h1"><a href="{base}{d}/">{a["name"]}</a></p>'
         body = f'''<div class="ap"><main class="ap-grid">
@@ -375,9 +373,11 @@ def addon_pages(key, features, settings, demo=None, notes="", news=None):
 
     lines = "".join(f"<li>{esc(x)}</li>" for x in a["points"])
     runs = f'<p class="runs"><b>Runs on</b> {esc(PLAYS_ON.get(key, "WoW Forever"))}. {"English, Deutsch, Русский" if key == "vendorfloor" else "English, Deutsch"}.</p>'
-    go = ("demo", "Try it") if demo else ("../leveltrail/#demo", "See a demo run") if key == "leveltrail" else ("new", "New in 2.2")
+    go = [("demo/", "Try it")] if demo else [("new/", news[0])] if news else []
+    if video_url(key): go.append((video_url(key), "Watch the video"))
+    buttons = "".join(f'<a class="btn{"" if n else " primary"}" href="{h}"{EXT if h.startswith("http") else ""}>{t}</a>' for n, (h, t) in enumerate(go))
     img = f'<img class="shot" src="../media/{key}/stage.webp" alt="{a["name"]}: {esc(a["tag"])}" style="width:{a["shot"]}px">'
-    write("", a["name"], f'{img}<p><a class="btn primary" href="{go[0]}{"" if "#" in go[0] else "/"}">{go[1]}</a></p>{runs}', aside=f'<ul class="ap-points">{lines}</ul>')
+    write("", a["name"], f'{img}<p class="go">{buttons}</p>{runs}', aside=f'<ul class="ap-points">{lines}</ul>')
     write("features", "Features", f"<h1>What it does</h1>{feats(features)}{notes}")
     if demo:
         clips = "".join(f'<video src="../media/{key}/{v.name}" poster="../media/{key}/{v.stem}.jpg" muted loop playsinline controls preload="none"></video>' for v in sorted((ROOT / "media" / key).glob("v2-*.mp4")))
@@ -986,7 +986,7 @@ def share_page():
 def build():
     for name, html_ in (("index.html", home()), ("404.html", not_found())):
         (ROOT / name).write_text(html_, encoding="utf-8")
-    for slug, html_ in (import_page(), videos_page(), feedback_page(), about_page()):
+    for slug, html_ in (videos_page(), feedback_page(), about_page()):
         (ROOT / slug).mkdir(exist_ok=True); (ROOT / slug / "index.html").write_text(html_, encoding="utf-8")
 
     addon_pages("leveltrail", [
@@ -995,14 +995,13 @@ def build():
         ("⚗", "Gathering", "Zones with herbs, ore and skinning your skill can take, by the gold per hour you measured there. Click a zone for a round through its nodes."),
         ("◆", "Loot by value", "What you looted this session, sorted by auction or vendor value."),
         ("◷", "Rested XP", "All your characters with level, rested XP and the time until full."),
-        ("▤", "Your run on the web", "Time per level, XP sources, deaths, gear and records. Type `/trail`, copy the export and paste it on this site."),
     ], lst([
-        "**Minimap button**: left-click the settings, right-click the export, shift-click the tracker window.",
+        "**Minimap button**: left-click the settings, right-click the bar on and off.",
         "**Small card**: round radar, square or simple, with glow, beam, rings and colours of your choice.",
         "**Farming**: start on kill or loot, hyperspawn limit, value items at auction or vendor price.",
         "**Share spots** and **Share gathering nodes** with other players, each switchable.",
-        "`/trail` opens the export, already selected: Ctrl+C.",
-    ]))
+        "`/bz` shows or hides the bar, `/bz loot`, `/bz spots` and `/bz rested` open the windows.",
+    ]), notes='<h2>Recorded in WoW Forever</h2><video src="../media/leveltrail/v2-card.mp4" poster="../media/leveltrail/v2-card.jpg" muted loop playsinline controls preload="none"></video>')
 
     addon_pages("procflare", [
         ("✦", "Clearcasting you cannot miss", "Big pulsing icon above your character while the buff is up, with the seconds left, a sound and a short flash at the screen edges. Omen of Clarity, Arcane Concentration and Elemental Focus, and Shadow Trance from Nightfall for warlocks."),
@@ -1149,8 +1148,7 @@ def build():
         ("◈", "Buy 75 of them", "Set a number for goods that do not stack, too. The button counts along and stops when you have them."),
         ("⚖", "Waylaid, counted right", "The planner takes only writs your level allows, counts what is in your bags and says what you pay first and what comes back."),
         ("◷", "Number go up", "The profit of today's purchases, and if you like of the last 7 days and of all time."),
-    ]) + '''<p class="small" style="margin-top:14px">Coming from 2.0? Profit is called Snipe now, Crafting moved to Buy, watchlist and Market Flips to Buy &gt; Groups. Your entries and limits are kept. Something wrong? Please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report it</a>.</p>
-    <p class="small">Copied a ledger export in game? <a href="ledger/">Open the ledger page</a>.</p>'''))
+    ]) + '''<p class="small" style="margin-top:14px">Coming from 2.0? Profit is called Snipe now, Crafting moved to Buy, watchlist and Market Flips to Buy &gt; Groups. Your entries and limits are kept. Something wrong? Please <a href="https://github.com/Bencepo/VendorFloor/issues/new/choose" target="_blank" rel="noopener">report it</a>.</p>'''))
 
     for sub, html_ in (("privacy", privacy_page()), ("impressum", impressum_page()), ("vendorfloor/share", share_page())):
         (ROOT / sub).mkdir(parents=True, exist_ok=True); (ROOT / sub / "index.html").write_text(html_, encoding="utf-8")
@@ -1160,7 +1158,7 @@ def build():
         p = ROOT / folder / "index.html"
         s = p.read_text(encoding="utf-8")
         s = re.sub(r'assets/site\.(css|js)(\?v=\w+)?"', lambda m: f'assets/site.{m.group(1)}?v={ASSET_V}"', s)
-        s = re.sub(r"<!--@header-->.*?<!--/@header-->", lambda m: f"<!--@header-->{header("import", base)}<!--/@header-->", s, flags=re.S)
+        s = re.sub(r"<!--@header-->.*?<!--/@header-->", lambda m: f"<!--@header-->{header("-", base)}<!--/@header-->", s, flags=re.S)
         s = re.sub(r"<!--@footer-->.*?<!--/@footer-->", lambda m: f"<!--@footer-->{footer(base)}<!--/@footer-->", s, flags=re.S)
         s = re.sub(r"<!--@changelog-->.*?<!--/@changelog-->", lambda m: f"<!--@changelog-->{changelog(key)}<!--/@changelog-->", s, flags=re.S)
         s = re.sub(r"<!--@version-->.*?<!--/@version-->", lambda m: f"<!--@version-->v{latest(key)}<!--/@version-->", s, flags=re.S)

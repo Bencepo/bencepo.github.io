@@ -68,7 +68,7 @@
 
   // Links from before 3.0 pointed at sections that are pages of their own now.
   B.oldAnchors = function () {
-    const home = { "#import": "import/", "#videos": "videos/", "#community": "feedback/" };
+    const home = { "#import": "leveltrail/", "#videos": "videos/", "#community": "feedback/" };
     const addon = { "#features": "features/", "#demo": "demo/", "#changelog": "changelog/", "#new": "new/", "#community": "../feedback/" };
     const to = document.querySelector(".homepage") ? home[location.hash] : document.querySelector(".ap-main.stage") ? addon[location.hash] : null;
     if (to) location.replace(to);

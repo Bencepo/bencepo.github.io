@@ -1,14 +1,15 @@
-/* Feedback: the two buttons lead to the chosen addon. /feedback/#procflare chooses one. */
+/* Feedback: choose an addon, the buttons lead to its GitHub form and comments, next to them what its latest version changed.
+   /feedback/#procflare chooses one. */
 "use strict";
 (function () {
-  const addons = JSON.parse(document.getElementById("addonData").textContent), picks = [...document.querySelectorAll(".picks button")];
+  const $ = id => document.getElementById(id), addons = JSON.parse($("addonData").textContent), picks = [...document.querySelectorAll(".picks button")];
   function choose(id) {
     const a = addons.find(x => x.id === id) || addons[0];
     picks.forEach(b => b.setAttribute("aria-pressed", b.dataset.id === a.id));
-    document.getElementById("fbBug").href = a.bug;
-    document.getElementById("fbIdea").href = a.cf + "#comments";
-    document.querySelector("#fbBug b").textContent = "Report a bug in " + a.name;
-    document.querySelector("#fbIdea b").textContent = "Suggest a feature for " + a.name;
+    $("fb").style.setProperty("--card", a.color);
+    $("fbBug").href = a.bug; $("fbIdea").href = a.cf + "#comments"; $("fbLog").href = "../" + a.id + "/changelog/";
+    $("fbTitle").textContent = "New in " + a.name + " " + a.version;
+    $("fbNews").replaceChildren(...a.news.map(t => Object.assign(document.createElement("li"), { textContent: t })));
   }
   picks.forEach(b => b.onclick = () => choose(b.dataset.id));
   choose(location.hash.slice(1));
